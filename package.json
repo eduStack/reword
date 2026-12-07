@@ -1,0 +1,16 @@
+{
+  "name": "gutenberg-bookshelf",
+  "version": "1.0.0",
+  "description": "基于 Project Gutenberg 公版书的纯静态图书网站",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "fetch": "node scripts/fetch.js",
+    "build": "node scripts/build.js",
+    "all": "node scripts/fetch.js && node scripts/build.js",
+    "preview": "node scripts/preview.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
