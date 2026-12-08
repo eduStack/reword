@@ -412,9 +412,9 @@ ${rows}
 
   const content = `<div class="wrap pg-main">
 <main class="pg-content">
-<h2>排行榜</h2>
+<h2 id="rank-top">排行榜</h2>
 <p>下面是各来源平台自己的排行榜,每个来源只列总榜前 100。它们反映的是各站读者的访问或下载热度,不是本站的评选,也不等于文学价值。</p>
-<p class="rank-jump">${data.charts.map((c) => `<a href="#${esc(c.source)}">${esc(c.heading)}</a>`).join(' · ')}</p>
+<p class="rank-jump">${data.charts.map((c) => `<a href="#${esc(c.source)}">${esc(c.heading)}</a>`).join(' · ')} · <a href="#rank-top">回到顶部 ↑</a></p>
 ${sections}
 </main>
 </div>`;

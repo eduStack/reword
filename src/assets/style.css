@@ -326,15 +326,22 @@ table.biblio, table.dl-table { border-collapse: collapse; width: 100%; font-fami
 .reader-nav .btn { padding: 8px 16px; }
 
 /* ---------- 排行榜页 ---------- */
-.rank-jump { font-family: var(--sans); font-size: 0.95rem; }
-.rank-chart { margin: 26px 0 34px; scroll-margin-top: 16px; }
+/* 来源跳转条:吸顶,随时切换榜单;窄屏横向滑动保持单行(高度恒定 41px,供表头偏移) */
+.rank-jump {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--paper); border-bottom: 1px solid var(--line);
+  margin: 18px 0 0; padding: 9px 0;
+  font-family: var(--sans); font-size: 0.95rem; line-height: 22px;
+  white-space: nowrap; overflow-x: auto;
+}
+.rank-chart { margin: 26px 0 34px; scroll-margin-top: 56px; } /* 跳转时避开吸顶跳转条 */
 .rank-chart h2 small { color: var(--muted); font-size: 0.85rem; font-weight: normal; margin-left: 8px; }
 .rank-note { color: var(--muted); font-size: 0.85rem; font-family: var(--sans); margin: 4px 0 10px; }
 table.rank { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
 table.rank th, table.rank td { border-bottom: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: baseline; }
 table.rank thead th {
   color: var(--muted); font-family: var(--sans); font-size: 0.82rem; font-weight: 600;
-  background: var(--paper); position: sticky; top: 0; z-index: 5;
+  background: var(--paper); position: sticky; top: 41px; z-index: 5; /* 41px = 吸顶跳转条高度 */
 }
 table.rank .c-rank { width: 3.2em; color: var(--muted); font-variant-numeric: tabular-nums; }
 table.rank .c-by { color: var(--muted); }
