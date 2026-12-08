@@ -121,7 +121,7 @@ function buildIndexPage(catalog) {
 /** 图书详情页:书目记录 + 三种阅读入口 + 下载表 */
 function buildDetailPage(meta) {
   const hasZh = fs.existsSync(path.join(DATA_DIR, 'translations', String(meta.id), 'ch09.json')) ||
-    fs.existsSync(path.join(DATA_DIR, 'translations', String(meta.id) + '.json'));
+    fs.existsSync(path.join(ROOT, 'translations', String(meta.id) + '.json'));
   const readBase = u(`read/${meta.id}/`);
 
   const biblio = [
@@ -249,8 +249,8 @@ function main() {
     }
     fs.copyFileSync(parasFile, path.join(SITE_DIR, 'assets', 'books', `${m.id}.json`));
 
-    // 合并译文(若有)
-    const transDir = path.join(DATA_DIR, 'translations', String(m.id));
+    // 合并译文(若有);译文入库,放在仓库根 translations/ 目录
+    const transDir = path.join(ROOT, 'translations', String(m.id));
     if (fs.existsSync(transDir)) {
       const parts = fs.readdirSync(transDir).filter((f) => f.endsWith('.json')).sort();
       if (parts.length) {

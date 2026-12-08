@@ -27,7 +27,7 @@ npm run preview   # 本地预览 http://localhost:1314
 
 ## 翻译一本书
 
-译文放在 `data/translations/<id>/` 下,按章节存 `ch00.json`、`ch01.json`…(JSON 字符串数组,与原文段落逐一对齐)。构建时会合并为 `assets/translations/<id>.zh.json` 并**校验段数一致**,不一致则构建失败。无译文的书自动只提供原文模式。
+译文放在仓库根的 `translations/<id>/` 下(入库保存),按章节存 `ch00.json`、`ch01.json`…(JSON 字符串数组,与原文段落逐一对齐)。构建时合并为 `assets/translations/<id>.zh.json` 并**校验段数一致**,不一致则构建失败。无译文的书自动只提供原文模式。
 
 ## 部署
 
@@ -45,9 +45,8 @@ npm run preview   # 本地预览 http://localhost:1314
 │   ├── build.js             # 静态站生成(含三种模式阅读器)
 │   └── preview.js           # 本地预览服务器
 ├── src/assets/              # 样式与前端脚本
-├── data/
-│   ├── books/<id>/          # 元数据、正文、封面、paras.json
-│   └── translations/<id>/   # 分章 JSON 译文(全书对齐)
+├── data/books/<id>/         # 元数据、正文、封面、paras.json(不入库)
+├── translations/<id>/       # 分章 JSON 译文(入库,全书对齐)
 ├── .github/workflows/       # CI 自动部署
 └── site/                    # 生成的站点(不入库)
 ```
