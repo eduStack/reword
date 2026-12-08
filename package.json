@@ -8,6 +8,7 @@
     "fetch": "node scripts/fetch.js",
     "build": "node scripts/build.js",
     "all": "node scripts/fetch.js && node scripts/segment.js && node scripts/build.js",
+    "catalog": "node scripts/catalog.js",
     "preview": "node scripts/preview.js"
   },
   "engines": {

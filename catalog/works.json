@@ -1,0 +1,74 @@
+[
+  {
+    "workKey": "gatsby",
+    "titleNative": "The Great Gatsby",
+    "titleZh": "了不起的盖茨比",
+    "author": { "name": "F. Scott Fitzgerald", "deathYear": 1940 },
+    "lang": "en",
+    "pubYear": 1925,
+    "sources": [
+      { "source": "gutenberg", "ref": "64317" },
+      { "source": "standardebooks", "ref": "f-scott-fitzgerald_the-great-gatsby" }
+    ],
+    "status": "published",
+    "gap": "已有多个中译本",
+    "evidence": {
+      "deathYear": "Gutenberg 目录:1896-1940",
+      "pubYear": "初版 1925(人工,未交叉核对)",
+      "checkedAt": "2026-12-08"
+    },
+    "notes": "首本书,全书已译并上线(translations/64317)。译文与 Gutenberg 版逐段对齐,换版本需重新对齐。"
+  },
+  {
+    "workKey": "damnation-of-theron-ware",
+    "titleNative": "The Damnation of Theron Ware",
+    "titleZh": null,
+    "author": { "name": "Harold Frederic", "deathYear": 1898 },
+    "lang": "en",
+    "pubYear": 1896,
+    "sources": [
+      { "source": "standardebooks", "ref": "harold-frederic_the-damnation-of-theron-ware" },
+      { "source": "gutenberg", "ref": "133" }
+    ],
+    "status": "candidate",
+    "gap": "待核",
+    "evidence": {
+      "deathYear": "Gutenberg 目录:1856-1898",
+      "pubYear": "初版 1896(人工,未交叉核对)",
+      "checkedAt": "2026-12-08"
+    }
+  },
+  {
+    "workKey": "south-wind",
+    "titleNative": "South Wind",
+    "titleZh": null,
+    "author": { "name": "Norman Douglas", "deathYear": 1952 },
+    "lang": "en",
+    "pubYear": 1917,
+    "sources": [{ "source": "gutenberg", "ref": "4508" }],
+    "status": "candidate",
+    "gap": "待核",
+    "evidence": {
+      "deathYear": "Gutenberg 目录:1868-1952",
+      "pubYear": "初版 1917(人工,未交叉核对)",
+      "checkedAt": "2026-12-08"
+    }
+  },
+  {
+    "workKey": "pointed-roofs",
+    "titleNative": "Pointed Roofs",
+    "titleZh": null,
+    "author": { "name": "Dorothy Richardson", "deathYear": 1957 },
+    "lang": "en",
+    "pubYear": 1915,
+    "sources": [{ "source": "gutenberg", "ref": "3019" }],
+    "status": "candidate",
+    "gap": "待核",
+    "evidence": {
+      "deathYear": "Gutenberg 目录:1873-1957",
+      "pubYear": "初版 1915(人工,未交叉核对)",
+      "checkedAt": "2026-12-08"
+    },
+    "notes": "《朝圣》系列第一卷;其余各卷另行登记。"
+  }
+]
