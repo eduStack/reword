@@ -91,3 +91,16 @@
 - 第2章 正文第104段(original.json #265):“Stay long?”…
 - 第2章 正文第105段(original.json #266):“No, we just went to Monte Carlo and back. We went by way of Marseilles. We had …
 - 第6章 正文第9段(original.json #811):But his heart was in a constant, turbulent riot. The most grotesque and fantasti…
+
+## 补漏译文 MQM 审校记录(2026-12-08)
+
+按 docs/translation-guide.md 的五维 MQM 检核表对 15 段补漏译文逐段审校:
+10 段通过;5 段违例并已定向修订(修订人:Claude,仅动违例处,不重写):
+
+- orig#26(第1章 体#18):删"杠杆作用"学术腔、删稀释力度的"微微";
+- orig#27(第1章 体#19):补出 gruff("沙哑的男高音"→"粗哑的男高音");
+- orig#140(第1章 体#132):"accidentally"原译作"故意",反讽丢失,改"佯装失手";
+- orig#266(第2章 体#104):"private rooms"系赌场贵宾厅,原译"私人包厢"丢失赌博语境,改"赌场的包间";
+- orig#811(第6章 体#8):Critical——原译增译"像一只忘情的手臂"(原文无此意象)、误译 oblivious 为"忘情"、漏译"on the washstand",已按原文重修。
+
+其余 10 段(orig#28、137、138、139、141、261~265)判定通过:准确度、术语(与 04-03 对照表一致)、风格、文化边界、体例五维均符合指南红线。
