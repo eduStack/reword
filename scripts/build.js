@@ -58,7 +58,7 @@ ${content}
 <footer class="pg-footer">
   <div class="wrap">
     <p><strong>${esc(CONFIG.siteTitle)}</strong> — 本站收录的所有图书均为<strong>公有领域(Public Domain)作品</strong>,原文来源包括 <a href="https://www.gutenberg.org" rel="noopener" target="_blank">Project Gutenberg</a> 等公有领域书目。</p>
-    <p>中文译文由 AI 辅助翻译,仅供学习交流,可能存在偏差,以原文为准。部分电子书文件由 gutenberg.org 官方服务器提供。</p>
+    <p>本站收录公有领域(Public Domain)图书,提供英文原文、中文译文与逐段双语对照阅读。部分英文电子书文件由 gutenberg.org 官方服务器提供。</p>
   </div>
 </footer>
 </body>
@@ -77,14 +77,14 @@ function buildIndexPage(catalog) {
   const items = catalog
     .map((m, i) => {
       const href = u(`books/${m.id}/`);
-      const dl = `下载:<a href="https://www.gutenberg.org/ebooks/${m.id}.epub.noimages" target="_blank" rel="noopener">EPUB</a> · <a href="https://www.gutenberg.org/ebooks/${m.id}.kf8.images" target="_blank" rel="noopener">Kindle</a> · <a href="https://www.gutenberg.org/cache/epub/${m.id}/pg${m.id}.txt" target="_blank" rel="noopener">Plain Text</a>`;
+      const dl = `下载:<a href="https://www.gutenberg.org/ebooks/${m.id}.epub.noimages" target="_blank" rel="noopener">英文 EPUB</a> · <a href="https://www.gutenberg.org/ebooks/${m.id}.kf8.images" target="_blank" rel="noopener">Kindle</a> · <a href="https://www.gutenberg.org/cache/epub/${m.id}/pg${m.id}.txt" target="_blank" rel="noopener">英文 TXT</a>${m.hasZh ? ` · <a href="${u(`downloads/${m.id}.epub`)}">中文 EPUB</a> · <a href="${u(`downloads/${m.id}.zh.txt`)}">中文 TXT</a>` : ''}`;
       return `<li class="pg-book">
   <span class="pg-book-num">${i + 1}.</span>
   <a class="pg-book-cover" href="${href}"><img src="${u(`assets/covers/${m.id}.${m.hasCover ? 'jpg' : 'svg'}`)}" alt=""></a>
   <span class="pg-book-info">
     <a class="pg-book-title" href="${href}">${esc(m.title)}</a>
     <span class="pg-book-author">— ${esc(m.author)}</span>
-    <span class="pg-book-meta">语言:英语 · 编号 #${m.id} · 已收录 AI 中文全译</span>
+    <span class="pg-book-meta">语言:英语 · 编号 #${m.id} · 已附中文全译</span>
     <span class="pg-book-dl">${dl}</span>
   </span>
 </li>`;
@@ -103,7 +103,7 @@ function buildIndexPage(catalog) {
     <h2>最新发布</h2>
     <ul class="pg-booklist">${items}</ul>
     <h2>关于本站</h2>
-    <p>本站收录<strong>公有领域</strong>经典图书(原文来源包括 Project Gutenberg 等),提供<strong>英文原文、AI 中文全译、逐段双语对照</strong>三种在线阅读方式。</p>
+    <p>本站收录<strong>公有领域</strong>经典图书(原文来源包括 Project Gutenberg 等),提供<strong>英文原文、中文全译、逐段双语对照</strong>三种在线阅读方式。</p>
   </main>
   <aside class="pg-side">
     <h3>在线阅读</h3>
@@ -120,14 +120,13 @@ function buildIndexPage(catalog) {
 
 /** 图书详情页:书目记录 + 三种阅读入口 + 下载表 */
 function buildDetailPage(meta) {
-  const hasZh = fs.existsSync(path.join(DATA_DIR, 'translations', String(meta.id), 'ch09.json')) ||
-    fs.existsSync(path.join(ROOT, 'translations', String(meta.id) + '.json'));
+  const hasZh = !!meta.hasZh; // 由 main() 在合并译文时设置
   const readBase = u(`read/${meta.id}/`);
 
   const biblio = [
     ['作者', esc(meta.author)],
     ['书名', esc(meta.title)],
-    ['语言', '英语(附 AI 中文全译)'],
+    ['语言', '英语(附中文全译)'],
     ['主题', esc(meta.subjects.slice(0, 3).join('; ') || '—')],
     ['电子书编号', `#${meta.id}`],
     ['发布日期', esc(meta.year || '—')],
@@ -157,19 +156,25 @@ function buildDetailPage(meta) {
     <h2>在线阅读</h2>
     <div class="read-modes">
       <a class="read-mode" href="${readBase}?mode=en"><strong>英文原文</strong><small>The Great Gatsby, original text</small></a>
-      <a class="read-mode" href="${readBase}?mode=zh"><strong>中文译文</strong><small>AI 全译 · 逐段对应</small></a>
+      <a class="read-mode" href="${readBase}?mode=zh"><strong>中文译文</strong><small>中文全译 · 逐段对应</small></a>
       <a class="read-mode read-mode-primary" href="${readBase}?mode=both"><strong>双语对照</strong><small>左右互照 · 推荐</small></a>
     </div>
 
     <h2>书目记录</h2>
     <table class="biblio">${biblio}</table>
 
-    <h2>下载本书 <small>(由 gutenberg.org 提供)</small></h2>
+    <h2>下载本书 <small>(英文原文,由 gutenberg.org 提供)</small></h2>
     <table class="dl-table">
       <tr><th>格式</th><th>说明</th><th></th></tr>
       ${downloads}
     </table>
-    <p class="pg-note">中文译文为 AI 辅助翻译的原创译文,版权归本站所有,仅供学习交流;译文可能存在偏差,以英文原文为准。</p>
+    ${hasZh ? `<h2>下载中文译本 <small>(由 reword 生成)</small></h2>
+    <table class="dl-table">
+      <tr><th>格式</th><th>说明</th><th></th></tr>
+      <tr><td><a href="${u(`downloads/${meta.id}.epub`)}">EPUB</a></td><td>电子书,含封面与章节目录</td><td><a href="${u(`downloads/${meta.id}.epub`)}">下载</a></td></tr>
+      <tr><td><a href="${u(`downloads/${meta.id}.zh.txt`)}">Plain Text UTF-8</a></td><td>纯文本</td><td><a href="${u(`downloads/${meta.id}.zh.txt`)}">下载</a></td></tr>
+    </table>` : ''}
+    <p class="pg-note">中文译文版权归 reword 所有,仅供学习交流;译文如有疑义,以英文原文为准。</p>
   </div>
   <div class="pg-detail-cover">
     <img src="${u(`assets/covers/${meta.id}.${meta.hasCover ? 'jpg' : 'svg'}`)}" alt="${esc(meta.title)} 封面">
@@ -250,11 +255,12 @@ function main() {
     fs.copyFileSync(parasFile, path.join(SITE_DIR, 'assets', 'books', `${m.id}.json`));
 
     // 合并译文(若有);译文入库,放在仓库根 translations/ 目录
+    let zh = null;
     const transDir = path.join(ROOT, 'translations', String(m.id));
     if (fs.existsSync(transDir)) {
       const parts = fs.readdirSync(transDir).filter((f) => f.endsWith('.json')).sort();
       if (parts.length) {
-        const zh = [].concat(...parts.map((f) => JSON.parse(fs.readFileSync(path.join(transDir, f), 'utf8'))));
+        zh = [].concat(...parts.map((f) => JSON.parse(fs.readFileSync(path.join(transDir, f), 'utf8'))));
         const en = JSON.parse(fs.readFileSync(parasFile, 'utf8'));
         if (zh.length !== en.paragraphs.length) {
           console.error(`⚠ 译文段落数(${zh.length})与原文(${en.paragraphs.length})不符: #${m.id}`);
@@ -263,6 +269,17 @@ function main() {
         fs.writeFileSync(path.join(SITE_DIR, 'assets', 'translations', `${m.id}.zh.json`), JSON.stringify(zh));
         m.hasZh = true;
       }
+    }
+
+    // 生成中文译本下载(TXT + EPUB)
+    if (zh) {
+      const ebook = require('./lib/ebook.js');
+      const { paragraphs } = JSON.parse(fs.readFileSync(parasFile, 'utf8'));
+      const coverBuf = m.hasCover ? fs.readFileSync(path.join(bookDir, 'cover.jpg')) : null;
+      const dlDir = path.join(SITE_DIR, 'downloads');
+      fs.mkdirSync(dlDir, { recursive: true });
+      fs.writeFileSync(path.join(dlDir, `${m.id}.zh.txt`), ebook.buildTxt({ title: m.title, author: m.author, paragraphs, zh }), 'utf8');
+      fs.writeFileSync(path.join(dlDir, `${m.id}.epub`), ebook.buildEpub({ id: m.id, title: m.title, author: m.author, paragraphs, zh, cover: coverBuf }));
     }
 
     if (m.hasCover) {

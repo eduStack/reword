@@ -1,6 +1,6 @@
 # reword
 
-公有领域经典图书阅读站,版式仿 Gutenberg 经典界面。所有图书均为公有领域作品(原文来源包括 [Project Gutenberg](https://www.gutenberg.org) 等),附 **AI 中文全译**,支持英文原文 / 中文译文 / 双语对照三种阅读模式。零运行时依赖(Node 内置模块),部署于 GitHub Pages,域名 reword.page。
+公有领域经典图书阅读站,版式仿 Gutenberg 经典界面。所有图书均为公有领域作品(原文来源包括 [Project Gutenberg](https://www.gutenberg.org) 等),附**中文全译**,支持英文原文 / 中文译文 / 双语对照三种阅读模式。零运行时依赖(Node 内置模块),部署于 GitHub Pages,域名 reword.page。
 
 ## 功能
 
@@ -33,7 +33,7 @@ npm run preview   # 本地预览 http://localhost:1314
 
 推送到 `main` 后,GitHub Actions 自动执行 抓取 → 构建(按仓库名设置子路径)→ 部署 Pages。站点:`https://edustack.github.io/reword/`。
 
-> 译文为 AI 辅助翻译的原创译文,仅供学习交流,以原文为准。
+> 译文版权归 reword 所有,仅供学习交流,以原文为准。
 
 ## 目录结构
 

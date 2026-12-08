@@ -19,6 +19,7 @@ const MIME = {
   '.jpeg': 'image/jpeg',
   '.png': 'image/png',
   '.txt': 'text/plain; charset=utf-8',
+  '.epub': 'application/epub+zip',
   '.ico': 'image/x-icon'
 };
 
