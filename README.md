@@ -31,6 +31,8 @@ npm run build -- --base=/reword/   # 按子路径构建
 
 中文译文放在 `translations/<id>/`,按章存为 `ch00.json`、`ch01.json`…(字符串数组),须与原文段落一一对应;段数不一致时构建失败。没有译书的书只提供原文阅读。
 
+**想为某本书贡献译文?** 见 [翻译贡献指南](docs/translation-guide.md):一套从《了不起的盖茨比》出版级译本沉淀的 AI 风格迁移翻译流水线(建档 → 校准 → 切片翻译 → 五维审校),以及译稿接入站点的格式契约与自检清单。
+
 取自 Project Gutenberg 的书可先用 `node scripts/fetch.js` 与 `node scripts/segment.js` 取到 `data/books/<id>/`(元数据、正文、切分好的段落),再整理进 `works/`。
 
 ```json
