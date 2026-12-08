@@ -172,6 +172,249 @@ function loadFadedPage() {
   return exists(file) ? readJson(file) : null;
 }
 
+// ---------- 来源榜单快照(由后台任务 catalog-job 生成) ----------
+
+const FP_LIST_NAMES = {
+  Christmas: '圣诞',
+  "Modern Library's 100 Best Novels": 'Modern Library 百佳小说',
+  "Governor General's Literary Award": '总督文学奖',
+  'James Tait Black Memorial Prize': '詹姆斯·泰特·布莱克纪念奖',
+  'Pulitzer Prize': '普利策奖',
+  "Guardian's 100 Best Nonfiction Books of All Time": '《卫报》百佳非虚构',
+  "Guardian's 100 Greatest Novels of All Time (2003)": '《卫报》百佳小说(2003)',
+  'New Canadian Library': '加拿大文库'
+};
+
+function loadRankings() {
+  const read = (name) => {
+    const file = path.join(SNAP, 'rankings', name + '.json');
+    return exists(file) ? readJson(file) : null;
+  };
+  const r = {
+    gutenbergTop: read('gutenberg-top'),
+    gutenbergDownloads: read('gutenberg-downloads'),
+    se: read('standardebooks-popularity'),
+    aozora: read('aozora-2022'),
+    fpTop: read('fadedpage-top'),
+    fpLists: read('fadedpage-lists')
+  };
+  r.any = Object.values(r).some(Boolean);
+  return r;
+}
+
+const normRank = (s) =>
+  String(s).normalize('NFKC').toLowerCase().replace(/[　\s]+/g, ' ').replace(/[«»“”‘’"'´]/g, '').trim();
+const sameTitle = (a, b) =>
+  a === b || [a.startsWith(b + ' '), b.startsWith(a + ' '), a.startsWith(b + ':'), b.startsWith(a + ':')].some(Boolean);
+function surnameOf(w) {
+  if (w.hints && w.hints.surname) return w.hints.surname;
+  const parts = String(w.author.name).replace(/,/g, '').trim().split(/\s+/);
+  return /[一-鿿]/.test(w.author.name) ? w.author.name.replace(/\s/g, '') : parts[parts.length - 1];
+}
+
+/** 把榜单快照里的名次与下载量挂到一部作品上(只在内存中,不写回注册表) */
+function popularityOf(w, r) {
+  const p = {};
+  for (const s of w.sources || []) {
+    if (s.source === 'gutenberg') {
+      const id = String(s.ref);
+      if (r.gutenbergDownloads && r.gutenbergDownloads.downloads && r.gutenbergDownloads.downloads[id] != null) {
+        p.pgDownloads = r.gutenbergDownloads.downloads[id];
+      }
+      const hit = r.gutenbergTop && r.gutenbergTop.books.find((b) => b.id === id);
+      if (hit) p.pgRank30 = hit.rank;
+    } else if (s.source === 'standardebooks' && r.se) {
+      const hit = r.se.order.find((x) => x.repo === s.ref);
+      if (hit) p.seRank = hit.rank;
+    } else if (s.source === 'aozora' && r.aozora) {
+      const hit = r.aozora.xhtml.find((x) => x.card === s.ref);
+      if (hit) {
+        p.aozoraRank = hit.rank;
+        p.aozoraAccess = hit.count;
+      }
+    } else if (s.source === 'fadedpage' && r.fpTop) {
+      const idx = r.fpTop.rows.findIndex((x) => x.pid === String(s.ref));
+      if (idx >= 0) {
+        p.fpRank = idx + 1;
+        p.fpDownloads = r.fpTop.rows[idx].downloads;
+      }
+    }
+  }
+  if (r.fpLists && r.fpLists.lists) {
+    const lists = [];
+    for (const [name, rows] of Object.entries(r.fpLists.lists)) {
+      const hit = rows.find(
+        (x) =>
+          (w.sources || []).some((s) => s.source === 'fadedpage' && String(s.ref) === String(x.pid)) ||
+          (sameTitle(normRank(x.title), normRank(w.titleNative)) &&
+            String(x.author || '').toLowerCase().includes(surnameOf(w).toLowerCase()))
+      );
+      if (hit) lists.push(FP_LIST_NAMES[name] || name);
+    }
+    if (lists.length) p.fpLists = lists;
+  }
+  return p;
+}
+
+const fmtNum = (n) => Number(n).toLocaleString('zh-CN');
+
+function heatCell(p) {
+  const out = [];
+  if (p.pgDownloads != null) out.push(`Gutenberg 下载 ${fmtNum(p.pgDownloads)}`);
+  if (p.pgRank30) out.push(`Gutenberg 30 日榜第 ${p.pgRank30}`);
+  if (p.seRank) out.push(`Standard Ebooks 第 ${p.seRank}`);
+  if (p.aozoraRank) out.push(`青空 2022 榜第 ${p.aozoraRank}`);
+  if (p.fpDownloads != null) out.push(`Faded Page 下载 ${fmtNum(p.fpDownloads)}`);
+  if (p.fpRank) out.push(`Faded Page 下载榜第 ${p.fpRank}`);
+  if (p.fpLists && p.fpLists.length) out.push('书单:' + p.fpLists.join('、'));
+  return out.join('<br>') || '—';
+}
+
+/** 生成 catalog/RANKINGS.md:各来源榜单,已在目录索引中的书标 ★ */
+function renderRankings(list, r) {
+  const now = new Date().toISOString().slice(0, 10);
+  const maps = { gutenberg: new Set(), standardebooks: new Set(), aozora: new Set(), fadedpage: new Set() };
+  for (const w of list) for (const s of w.sources || []) if (maps[s.source]) maps[s.source].add(String(s.ref));
+  const star = (source, key) => (maps[source].has(String(key)) ? '★' : '');
+  const fpByTitle = (row) =>
+    list.some(
+      (w) =>
+        !(w.sources || []).some((s) => s.source === 'fadedpage') &&
+        sameTitle(normRank(row.title), normRank(w.titleNative)) &&
+        String(row.author || '').toLowerCase().includes(surnameOf(w).toLowerCase())
+    );
+  const table = (head, rows) => [`| ${head.join(' | ')} |`, `|${head.map(() => '---').join('|')}|`, ...rows.map((r) => `| ${r.join(' | ')} |`), ''];
+
+  const out = [
+    '# reword 来源榜单',
+    '',
+    `> 生成于 ${now},由 \`node scripts/catalog.js build\` 生成。★ 表示该书已在目录索引(\`catalog/INDEX.md\`)中。`,
+    '> 榜单只反映各站读者自己的访问或下载热度,不等于文学价值。',
+    ''
+  ];
+  if (r.gutenbergTop) {
+    out.push('## Project Gutenberg:近 30 天电子书 Top 100', '', `> 取于 ${r.gutenbergTop.fetchedAt}。`, '');
+    out.push(
+      ...table(
+        ['名次', '作品', '作者', '30 天下载', ''],
+        r.gutenbergTop.books.map((b) => [b.rank, b.title, cell(b.by), b.count == null ? '' : fmtNum(b.count), star('gutenberg', b.id)])
+      )
+    );
+    out.push(`作者榜前十:${r.gutenbergTop.authors.slice(0, 10).map((a) => `${a.name}(${a.count == null ? '' : fmtNum(a.count)})`).join('、')}。`, '');
+  }
+  if (r.se) {
+    out.push(`## Standard Ebooks:${r.se.note || '人气排序'}`, '', `> 取于 ${r.se.fetchedAt};共 ${r.se.order.length} 种,下面列前 100。`, '');
+    out.push(...table(['名次', '书目', ''], r.se.order.slice(0, 100).map((x) => [x.rank, x.repo, star('standardebooks', x.repo)])));
+  }
+  if (r.aozora) {
+    out.push('## 青空文库:2022 年访问榜(XHTML 版,前 100)', '', `> ${r.aozora.note};取于 ${r.aozora.fetchedAt}。`, '');
+    out.push(
+      ...table(
+        ['名次', '作品', '作者', '访问数', ''],
+        r.aozora.xhtml.slice(0, 100).map((x) => [x.rank, x.title + (x.subtitle ? '——' + x.subtitle : ''), x.author, fmtNum(x.count), star('aozora', x.card)])
+      )
+    );
+  }
+  if (r.fpTop) {
+    out.push('## Faded Page:累计下载榜(前 100)', '', `> ${r.fpTop.note};取于 ${r.fpTop.fetchedAt}。`, '');
+    out.push(
+      ...table(
+        ['名次', '作品', '作者', '初版', '累计下载', ''],
+        r.fpTop.rows.slice(0, 100).map((x) => [x.rank, x.title, x.author, x.year || '', fmtNum(x.downloads), star('fadedpage', x.pid) || (fpByTitle(x) ? '★' : '')])
+      )
+    );
+  }
+  if (r.fpLists && r.fpLists.lists) {
+    out.push('## Faded Page:获奖与经典书单', '', `> 取于 ${r.fpLists.fetchedAt}。`, '');
+    for (const [name, rows] of Object.entries(r.fpLists.lists)) {
+      out.push(`### ${FP_LIST_NAMES[name] || name}(${rows.length} 本)`, '');
+      out.push(...table(['作品', '作者', '初版', ''], rows.map((x) => [x.title, x.author || '', x.year || '', star('fadedpage', x.pid) || (fpByTitle(x) ? '★' : '')])));
+    }
+  }
+  return out.join('\n');
+}
+
+function cmdRankings() {
+  const r = loadRankings();
+  if (!r.any) {
+    console.log('尚无榜单快照。运行后台任务(node scripts/catalog-job.js)后会取到。');
+    return;
+  }
+  const list = evaluateAll(loadWorks(), r);
+  const marks = { gutenberg: new Set(), standardebooks: new Set(), aozora: new Set(), fadedpage: new Set() };
+  for (const w of list) for (const s of w.sources || []) if (marks[s.source]) marks[s.source].add(String(s.ref));
+  const mark = (source, key) => (marks[source].has(String(key)) ? ' ★' : '');
+  const show = (label, rows, f) => {
+    if (!rows || !rows.length) return;
+    console.log(`\n${label}(共 ${rows.length} 条,列前 20):`);
+    rows.slice(0, 20).forEach((x, i) => console.log('  ' + String(i + 1).padStart(3) + '  ' + f(x)));
+  };
+  show('Gutenberg 近 30 天', r.gutenbergTop && r.gutenbergTop.books, (b) => `${b.title} — ${b.by}(${b.count == null ? '' : fmtNum(b.count)})${mark('gutenberg', b.id)}`);
+  show('Standard Ebooks 人气', r.se && r.se.order, (x) => x.repo + mark('standardebooks', x.repo));
+  show('青空文库 2022 年', r.aozora && r.aozora.xhtml, (x) => `${x.title} — ${x.author}(${fmtNum(x.count)})${mark('aozora', x.card)}`);
+  show('Faded Page 累计下载', r.fpTop && r.fpTop.rows, (x) => `${x.title} — ${x.author}(${fmtNum(x.downloads)})${mark('fadedpage', x.pid)}`);
+  const hits = list.filter((w) => Object.keys(w.popularity || {}).length).length;
+  console.log(`\n目录索引中有 ${hits} 部作品挂上了榜单信息;完整榜单见 catalog/RANKINGS.md。★ 表示已在目录索引中`);
+}
+
+/** 把榜单快照导出为站点"排行榜"页的数据(src/data/rankings.json):每个来源只取总榜前 100 */
+function exportRankings() {
+  const r = loadRankings();
+  if (!r.any) {
+    console.log('尚无榜单快照可导出。先运行后台任务:node scripts/catalog-job.js --stage=rankings');
+    process.exitCode = 1;
+    return false;
+  }
+  const charts = [];
+  if (r.gutenbergTop) {
+    charts.push({
+      source: 'gutenberg',
+      heading: 'Project Gutenberg',
+      label: '近 30 天电子书 Top 100',
+      note: '该站不发布总榜,此处为最近 30 天的下载榜。',
+      fetchedAt: r.gutenbergTop.fetchedAt,
+      countName: '30 天下载',
+      rows: r.gutenbergTop.books.slice(0, 100).map((b) => ({ rank: b.rank, title: b.title, by: b.by, count: b.count, ref: String(b.id), url: b.id ? `https://www.gutenberg.org/ebooks/${b.id}` : '' }))
+    });
+  }
+  if (r.se && r.se.note === '全站人气排序') {
+    charts.push({
+      source: 'standardebooks',
+      heading: 'Standard Ebooks',
+      label: '全站人气排序(前 100)',
+      note: '',
+      fetchedAt: r.se.fetchedAt,
+      countName: '',
+      rows: r.se.order.slice(0, 100).map((x) => ({ rank: x.rank, title: x.title, by: x.by, ref: x.repo.replace('_', '/'), url: `https://standardebooks.org/ebooks/${x.repo.replace('_', '/')}` }))
+    });
+  }
+  if (r.aozora) {
+    charts.push({
+      source: 'aozora',
+      heading: '青空文库',
+      label: '2022 年访问榜(前 100)',
+      note: r.aozora.note + '。',
+      fetchedAt: r.aozora.fetchedAt,
+      countName: '访问数',
+      rows: r.aozora.xhtml.slice(0, 100).map((x) => ({ rank: x.rank, title: x.subtitle ? `${x.title} ${x.subtitle}` : x.title, by: x.author, count: x.count, ref: x.card, url: `https://www.aozora.gr.jp/${x.card}` }))
+    });
+  }
+  if (r.fpTop) {
+    charts.push({
+      source: 'fadedpage',
+      heading: 'Faded Page',
+      label: '累计下载榜(前 100)',
+      note: r.fpTop.note + '。',
+      fetchedAt: r.fpTop.fetchedAt,
+      countName: '累计下载',
+      rows: r.fpTop.rows.slice(0, 100).map((x) => ({ rank: x.rank, title: x.title, by: x.author, year: x.year, count: x.downloads, ref: String(x.pid), url: `https://www.fadedpage.com/showbook.php?pid=${x.pid}` }))
+    });
+  }
+  writeJson(path.join(ROOT, 'src', 'data', 'rankings.json'), { exportedAt: new Date().toISOString().slice(0, 10), charts });
+  console.log(`已导出 ${charts.length} 个榜单到 src/data/rankings.json:` + charts.map((c) => `\n  ${c.heading}:${c.label},${c.rows.length} 条`).join(''));
+  return true;
+}
+
 // ---------- 检索 ----------
 
 const FIND_TARGETS = [
@@ -250,10 +493,11 @@ function validate(works) {
   return errors;
 }
 
-function evaluateAll(works) {
+function evaluateAll(works, rankings = loadRankings()) {
   return works.map((w) => ({
     ...w,
-    copyright: copyright.evaluate({ deathYear: w.author && w.author.deathYear, pubYear: w.pubYear })
+    copyright: copyright.evaluate({ deathYear: w.author && w.author.deathYear, pubYear: w.pubYear }),
+    popularity: popularityOf(w, rankings)
   }));
 }
 
@@ -273,7 +517,8 @@ function rightLabel(c) {
   return `受限(${blocked.join('、')})`;
 }
 
-function renderMarkdown(list) {
+function renderMarkdown(list, r = loadRankings()) {
+  const hasRank = r.any && list.some((w) => Object.keys(w.popularity || {}).length > 0);
   const now = new Date().toISOString().slice(0, 10);
   const year = new Date().getFullYear();
   const ok = list.filter((w) => w.copyright.status === 'pd').length;
@@ -318,14 +563,27 @@ function renderMarkdown(list) {
     out.push(`- 受限作品中最早可入库的:${next}。`);
   }
   out.push(`- 来源目录快照(data/catalogs,不入库):${snaps}。`);
+  if (r.any) {
+    const charts = [
+      ['Gutenberg 近 30 天榜', r.gutenbergTop],
+      ['Gutenberg 各书累计下载', r.gutenbergDownloads],
+      ['Standard Ebooks 人气排序', r.se],
+      ['青空文库 2022 年访问榜', r.aozora],
+      ['Faded Page 累计下载榜', r.fpTop],
+      ['Faded Page 书单', r.fpLists]
+    ]
+      .filter(([, v]) => v)
+      .map(([n, v]) => `${n}(${v.fetchedAt})`);
+    out.push(`- 来源榜单快照:${charts.join(';')}。完整榜单见 catalog/RANKINGS.md。`);
+  }
   out.push('');
 
   const langs = [...new Set(list.map((w) => w.lang))].sort((a, b) => a.localeCompare(b));
   for (const lang of langs) {
     out.push(`## ${LANG_NAMES[lang]}(${lang})`);
     out.push('');
-    out.push('| 优先 | 作品 | 作者(卒年) | 出版 | 版权 | 可入库 | 来源 | 核验 | 状态 | 中译缺口 |');
-    out.push('|:-:|---|---|---|---|---|---|---|---|---|');
+    out.push(`| 优先 | 作品 | 作者(卒年) | 出版 | 版权 | 可入库 | 来源 | 核验 | 状态 | 中译缺口 |${hasRank ? ' 热度 / 榜单 |' : ''}`);
+    out.push(`|:-:|---|---|---|---|---|---|---|---|---|${hasRank ? '---|' : ''}`);
     const issues = [];
     const rows = list
       .filter((x) => x.lang === lang)
@@ -336,7 +594,7 @@ function renderMarkdown(list) {
       const src = (w.sources || []).map(sourceLabel).join('<br>') || '待定位';
       const verifiedTag = w.evidence && w.evidence.wikidata ? 'Wikidata' : '待核验';
       out.push(
-        `| ${w.tier == null ? '' : w.tier} | ${title} | ${cell(w.author.name)}(${w.author.deathYear}) | ${w.pubYear} | ${rightLabel(w.copyright)} | ${avail} | ${src} | ${verifiedTag} | ${STATUS_NAMES[w.status]} | ${cell(w.gap || '')} |`
+        `| ${w.tier == null ? '' : w.tier} | ${title} | ${cell(w.author.name)}(${w.author.deathYear}) | ${w.pubYear} | ${rightLabel(w.copyright)} | ${avail} | ${src} | ${verifiedTag} | ${STATUS_NAMES[w.status]} | ${cell(w.gap || '')} |${hasRank ? ' ' + heatCell(w.popularity) + ' |' : ''}`
       );
       if (w.issues && w.issues.length) issues.push(`- ${w.titleNative}:${w.issues.join(';')}`);
     }
@@ -355,9 +613,11 @@ function build() {
     process.exitCode = 1;
     return false;
   }
-  const list = evaluateAll(works);
+  const rankings = loadRankings();
+  const list = evaluateAll(works, rankings);
   writeJson(path.join(DIR, 'index.json'), list);
-  writeAtomic(path.join(DIR, 'INDEX.md'), renderMarkdown(list));
+  writeAtomic(path.join(DIR, 'INDEX.md'), renderMarkdown(list, rankings));
+  if (rankings.any) writeAtomic(path.join(DIR, 'RANKINGS.md'), renderRankings(list, rankings));
   const ok = list.filter((w) => w.copyright.status === 'pd').length;
   console.log(`目录索引已生成:${list.length} 部,现在可入库 ${ok} 部,受限 ${list.length - ok} 部`);
   return true;
@@ -392,6 +652,12 @@ async function main() {
     case 'check':
       cmdCheck(arg || '');
       break;
+    case 'rankings':
+      cmdRankings();
+      break;
+    case 'export-rankings':
+      exportRankings();
+      break;
     case 'find':
       if (!arg) {
         console.error('用法: node scripts/catalog.js find <关键词>');
@@ -399,7 +665,7 @@ async function main() {
       } else cmdFind(arg);
       break;
     default:
-      console.log('用法: node scripts/catalog.js fetch | build | check <workKey> | find <关键词>');
+      console.log('用法: node scripts/catalog.js fetch | build | check <workKey> | find <关键词> | rankings | export-rankings');
       if (cmd) process.exitCode = 1;
   }
 }
@@ -407,7 +673,7 @@ async function main() {
 module.exports = {
   ROOT, DIR, SNAP, SOURCES, LANG_NAMES, STATUS_NAMES,
   exists, readJson, writeAtomic, writeJson,
-  loadPg, loadSe, loadAozora, loadFadedPage, latestDeathYear,
+  loadPg, loadSe, loadAozora, loadFadedPage, latestDeathYear, loadRankings, popularityOf, exportRankings,
   loadWorks, saveWorks, validate, evaluateAll, build
 };
 

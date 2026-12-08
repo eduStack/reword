@@ -9,6 +9,7 @@
 - **版权门禁**:构建时按"美国 ∩ 中国"判定,不是公有领域的作品无法上线;每本书的页面写明卒年、初版年份、来源与许可
 - **阅读器**:章节目录、按句分页、方向键翻页、进度记忆、字号调节;电脑、平板、手机自适应
 - **中文电子书**:有译文的书自动生成中文 TXT 与 EPUB 下载
+- **排行榜**:各来源平台自己的总榜前 100,只反映各站读者的访问与下载热度
 
 ## 本地开发
 
@@ -63,9 +64,11 @@ npm run catalog -- check <workKey>  # 查看一部作品的版权判定
 npm run catalog -- find <关键词>     # 在来源目录快照中检索书名/作者
 npm run catalog -- fetch            # 重新取来源目录快照(Gutenberg、Standard Ebooks)
 node scripts/catalog-job.js --dry-run   # 查看后台建目录任务的进度
+npm run catalog -- rankings         # 查看各来源的榜单
+npm run catalog -- export-rankings  # 把榜单导出为站点"排行榜"页的数据
 ```
 
-后台任务只拉取目录页与元数据,不下载原书、不翻译;用法与停止方式见 `docs/public-domain-sources.md` 第 10 节。
+后台任务只拉取目录页、榜单与元数据,不下载原书、不翻译;用法与停止方式见 `docs/public-domain-sources.md` 第 10 节。
 
 ## 部署
 
@@ -89,7 +92,7 @@ node scripts/catalog-job.js --dry-run   # 查看后台建目录任务的进度
 │   └── lib/                 # 版权规则、HTTP 客户端、电子书生成
 ├── src/
 │   ├── assets/              # 样式与前端脚本
-│   ├── data/sources.json    # 来源页数据
+│   ├── data/                # 来源页与排行榜页的数据
 │   └── pages/about.html     # 关于页正文
 ├── data/                    # 抓取的原始数据与目录快照(不入库)
 ├── docs/public-domain-sources.md  # 调研、版权规则与推进策略

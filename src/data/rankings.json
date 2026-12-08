@@ -1,0 +1,3245 @@
+{
+ "exportedAt": "2026-12-08",
+ "charts": [
+  {
+   "source": "gutenberg",
+   "heading": "Project Gutenberg",
+   "label": "近 30 天电子书 Top 100",
+   "note": "该站不发布总榜,此处为最近 30 天的下载榜。",
+   "fetchedAt": "2026-12-08",
+   "countName": "30 天下载",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Pride and Prejudice",
+     "by": "Jane Austen",
+     "count": 150171,
+     "ref": "1342",
+     "url": "https://www.gutenberg.org/ebooks/1342"
+    },
+    {
+     "rank": 2,
+     "title": "Frankenstein; or, The modern Prometheus",
+     "by": "Mary Wollstonecraft Shelley",
+     "count": 137776,
+     "ref": "84",
+     "url": "https://www.gutenberg.org/ebooks/84"
+    },
+    {
+     "rank": 3,
+     "title": "Moby Dick; Or, The Whale",
+     "by": "Herman Melville",
+     "count": 111369,
+     "ref": "2701",
+     "url": "https://www.gutenberg.org/ebooks/2701"
+    },
+    {
+     "rank": 4,
+     "title": "Alice's Adventures in Wonderland",
+     "by": "Lewis Carroll",
+     "count": 103863,
+     "ref": "11",
+     "url": "https://www.gutenberg.org/ebooks/11"
+    },
+    {
+     "rank": 5,
+     "title": "The Adventures of Sherlock Holmes",
+     "by": "Arthur Conan Doyle",
+     "count": 71097,
+     "ref": "1661",
+     "url": "https://www.gutenberg.org/ebooks/1661"
+    },
+    {
+     "rank": 6,
+     "title": "Dracula",
+     "by": "Bram Stoker",
+     "count": 60569,
+     "ref": "345",
+     "url": "https://www.gutenberg.org/ebooks/345"
+    },
+    {
+     "rank": 7,
+     "title": "The Complete Works of William Shakespeare",
+     "by": "William Shakespeare",
+     "count": 49769,
+     "ref": "100",
+     "url": "https://www.gutenberg.org/ebooks/100"
+    },
+    {
+     "rank": 8,
+     "title": "A Tale of Two Cities",
+     "by": "Charles Dickens",
+     "count": 48396,
+     "ref": "98",
+     "url": "https://www.gutenberg.org/ebooks/98"
+    },
+    {
+     "rank": 9,
+     "title": "Romeo and Juliet",
+     "by": "William Shakespeare",
+     "count": 47524,
+     "ref": "1513",
+     "url": "https://www.gutenberg.org/ebooks/1513"
+    },
+    {
+     "rank": 10,
+     "title": "Middlemarch",
+     "by": "George Eliot",
+     "count": 45949,
+     "ref": "145",
+     "url": "https://www.gutenberg.org/ebooks/145"
+    },
+    {
+     "rank": 11,
+     "title": "The Picture of Dorian Gray",
+     "by": "Oscar Wilde",
+     "count": 44735,
+     "ref": "174",
+     "url": "https://www.gutenberg.org/ebooks/174"
+    },
+    {
+     "rank": 12,
+     "title": "The Great Gatsby",
+     "by": "F. Scott Fitzgerald",
+     "count": 43583,
+     "ref": "64317",
+     "url": "https://www.gutenberg.org/ebooks/64317"
+    },
+    {
+     "rank": 13,
+     "title": "The strange case of Dr. Jekyll and Mr. Hyde",
+     "by": "Robert Louis Stevenson",
+     "count": 43022,
+     "ref": "43",
+     "url": "https://www.gutenberg.org/ebooks/43"
+    },
+    {
+     "rank": 14,
+     "title": "Jane Eyre: An Autobiography",
+     "by": "Charlotte Brontë",
+     "count": 41732,
+     "ref": "1260",
+     "url": "https://www.gutenberg.org/ebooks/1260"
+    },
+    {
+     "rank": 15,
+     "title": "The Prince",
+     "by": "Niccolò Machiavelli",
+     "count": 41131,
+     "ref": "1232",
+     "url": "https://www.gutenberg.org/ebooks/1232"
+    },
+    {
+     "rank": 16,
+     "title": "Walden, and On The Duty Of Civil Disobedience",
+     "by": "Henry David Thoreau",
+     "count": 38769,
+     "ref": "205",
+     "url": "https://www.gutenberg.org/ebooks/205"
+    },
+    {
+     "rank": 17,
+     "title": "Metamorphosis",
+     "by": "Franz Kafka",
+     "count": 38604,
+     "ref": "5200",
+     "url": "https://www.gutenberg.org/ebooks/5200"
+    },
+    {
+     "rank": 18,
+     "title": "Crime and Punishment",
+     "by": "Fyodor Dostoyevsky",
+     "count": 38204,
+     "ref": "2554",
+     "url": "https://www.gutenberg.org/ebooks/2554"
+    },
+    {
+     "rank": 19,
+     "title": "Meditations",
+     "by": "Emperor of Rome Marcus Aurelius",
+     "count": 36074,
+     "ref": "2680",
+     "url": "https://www.gutenberg.org/ebooks/2680"
+    },
+    {
+     "rank": 20,
+     "title": "Great Expectations",
+     "by": "Charles Dickens",
+     "count": 35676,
+     "ref": "1400",
+     "url": "https://www.gutenberg.org/ebooks/1400"
+    },
+    {
+     "rank": 21,
+     "title": "A Room with a View",
+     "by": "E. M. Forster",
+     "count": 35341,
+     "ref": "2641",
+     "url": "https://www.gutenberg.org/ebooks/2641"
+    },
+    {
+     "rank": 22,
+     "title": "The Count of Monte Cristo",
+     "by": "Alexandre Dumas and Auguste Maquet",
+     "count": 35271,
+     "ref": "1184",
+     "url": "https://www.gutenberg.org/ebooks/1184"
+    },
+    {
+     "rank": 23,
+     "title": "War and Peace",
+     "by": "graf Leo Tolstoy",
+     "count": 35239,
+     "ref": "2600",
+     "url": "https://www.gutenberg.org/ebooks/2600"
+    },
+    {
+     "rank": 24,
+     "title": "The Yellow Wallpaper",
+     "by": "Charlotte Perkins Gilman",
+     "count": 35105,
+     "ref": "1952",
+     "url": "https://www.gutenberg.org/ebooks/1952"
+    },
+    {
+     "rank": 25,
+     "title": "Little Women; Or, Meg, Jo, Beth, and Amy",
+     "by": "Louisa May Alcott",
+     "count": 34183,
+     "ref": "37106",
+     "url": "https://www.gutenberg.org/ebooks/37106"
+    },
+    {
+     "rank": 26,
+     "title": "The Legend of Sleepy Hollow",
+     "by": "Washington Irving",
+     "count": 33783,
+     "ref": "41",
+     "url": "https://www.gutenberg.org/ebooks/41"
+    },
+    {
+     "rank": 27,
+     "title": "A Christmas Carol in Prose; Being a Ghost Story of Christmas",
+     "by": "Charles Dickens",
+     "count": 33159,
+     "ref": "46",
+     "url": "https://www.gutenberg.org/ebooks/46"
+    },
+    {
+     "rank": 28,
+     "title": "The Adventures of Tom Sawyer, Complete",
+     "by": "Mark Twain",
+     "count": 33110,
+     "ref": "74",
+     "url": "https://www.gutenberg.org/ebooks/74"
+    },
+    {
+     "rank": 29,
+     "title": "The Importance of Being Earnest: A Trivial Comedy for Serious People",
+     "by": "Oscar Wilde",
+     "count": 31463,
+     "ref": "844",
+     "url": "https://www.gutenberg.org/ebooks/844"
+    },
+    {
+     "rank": 30,
+     "title": "The Blue Castle: a novel",
+     "by": "L. M. Montgomery",
+     "count": 31351,
+     "ref": "67979",
+     "url": "https://www.gutenberg.org/ebooks/67979"
+    },
+    {
+     "rank": 31,
+     "title": "A Modest Proposal",
+     "by": "Jonathan Swift",
+     "count": 31081,
+     "ref": "1080",
+     "url": "https://www.gutenberg.org/ebooks/1080"
+    },
+    {
+     "rank": 32,
+     "title": "Wuthering Heights",
+     "by": "Emily Brontë",
+     "count": 29811,
+     "ref": "768",
+     "url": "https://www.gutenberg.org/ebooks/768"
+    },
+    {
+     "rank": 33,
+     "title": "The Enchanted April",
+     "by": "Elizabeth Von Arnim",
+     "count": 29370,
+     "ref": "16389",
+     "url": "https://www.gutenberg.org/ebooks/16389"
+    },
+    {
+     "rank": 34,
+     "title": "The Odyssey",
+     "by": "Homer",
+     "count": 29233,
+     "ref": "1727",
+     "url": "https://www.gutenberg.org/ebooks/1727"
+    },
+    {
+     "rank": 35,
+     "title": "Cranford",
+     "by": "Elizabeth Cleghorn Gaskell",
+     "count": 28831,
+     "ref": "394",
+     "url": "https://www.gutenberg.org/ebooks/394"
+    },
+    {
+     "rank": 36,
+     "title": "The Wonderful Wizard of Oz",
+     "by": "L. Frank Baum",
+     "count": 27489,
+     "ref": "55",
+     "url": "https://www.gutenberg.org/ebooks/55"
+    },
+    {
+     "rank": 37,
+     "title": "Leviathan",
+     "by": "Thomas Hobbes",
+     "count": 27444,
+     "ref": "3207",
+     "url": "https://www.gutenberg.org/ebooks/3207"
+    },
+    {
+     "rank": 38,
+     "title": "The Expedition of Humphry Clinker",
+     "by": "T. Smollett",
+     "count": 27201,
+     "ref": "2160",
+     "url": "https://www.gutenberg.org/ebooks/2160"
+    },
+    {
+     "rank": 39,
+     "title": "History of Tom Jones, a Foundling",
+     "by": "Henry Fielding",
+     "count": 27123,
+     "ref": "6593",
+     "url": "https://www.gutenberg.org/ebooks/6593"
+    },
+    {
+     "rank": 40,
+     "title": "Adventures of Huckleberry Finn",
+     "by": "Mark Twain",
+     "count": 27031,
+     "ref": "76",
+     "url": "https://www.gutenberg.org/ebooks/76"
+    },
+    {
+     "rank": 41,
+     "title": "Anne of Green Gables",
+     "by": "L. M. Montgomery",
+     "count": 26808,
+     "ref": "45",
+     "url": "https://www.gutenberg.org/ebooks/45"
+    },
+    {
+     "rank": 42,
+     "title": "The International Development of China",
+     "by": "Yat-sen Sun",
+     "count": 26781,
+     "ref": "45188",
+     "url": "https://www.gutenberg.org/ebooks/45188"
+    },
+    {
+     "rank": 43,
+     "title": "The Adventures of Ferdinand Count Fathom — Complete",
+     "by": "T. Smollett",
+     "count": 26687,
+     "ref": "6761",
+     "url": "https://www.gutenberg.org/ebooks/6761"
+    },
+    {
+     "rank": 44,
+     "title": "A Doll's House : a play",
+     "by": "Henrik Ibsen",
+     "count": 26645,
+     "ref": "2542",
+     "url": "https://www.gutenberg.org/ebooks/2542"
+    },
+    {
+     "rank": 45,
+     "title": "Ulysses",
+     "by": "James Joyce",
+     "count": 26570,
+     "ref": "4300",
+     "url": "https://www.gutenberg.org/ebooks/4300"
+    },
+    {
+     "rank": 46,
+     "title": "The Scarlet Letter",
+     "by": "Nathaniel Hawthorne",
+     "count": 26390,
+     "ref": "25344",
+     "url": "https://www.gutenberg.org/ebooks/25344"
+    },
+    {
+     "rank": 47,
+     "title": "Treasure Island",
+     "by": "Robert Louis Stevenson",
+     "count": 26222,
+     "ref": "120",
+     "url": "https://www.gutenberg.org/ebooks/120"
+    },
+    {
+     "rank": 48,
+     "title": "The Adventures of Roderick Random",
+     "by": "T. Smollett",
+     "count": 26148,
+     "ref": "4085",
+     "url": "https://www.gutenberg.org/ebooks/4085"
+    },
+    {
+     "rank": 49,
+     "title": "Twenty years after",
+     "by": "Alexandre Dumas and Auguste Maquet",
+     "count": 26000,
+     "ref": "1259",
+     "url": "https://www.gutenberg.org/ebooks/1259"
+    },
+    {
+     "rank": 50,
+     "title": "The Time Machine",
+     "by": "H. G. Wells",
+     "count": 25893,
+     "ref": "35",
+     "url": "https://www.gutenberg.org/ebooks/35"
+    },
+    {
+     "rank": 51,
+     "title": "Grimms' Fairy Tales",
+     "by": "Jacob Grimm and Wilhelm Grimm",
+     "count": 25474,
+     "ref": "2591",
+     "url": "https://www.gutenberg.org/ebooks/2591"
+    },
+    {
+     "rank": 52,
+     "title": "Narrative of the Life of Frederick Douglass, an American Slave",
+     "by": "Frederick Douglass",
+     "count": 24987,
+     "ref": "23",
+     "url": "https://www.gutenberg.org/ebooks/23"
+    },
+    {
+     "rank": 53,
+     "title": "The Confessions of St. Augustine",
+     "by": "Saint of Hippo Augustine",
+     "count": 24838,
+     "ref": "3296",
+     "url": "https://www.gutenberg.org/ebooks/3296"
+    },
+    {
+     "rank": 54,
+     "title": "My Life — Volume 1",
+     "by": "Richard Wagner",
+     "count": 24597,
+     "ref": "5197",
+     "url": "https://www.gutenberg.org/ebooks/5197"
+    },
+    {
+     "rank": 55,
+     "title": "The Brothers Karamazov",
+     "by": "Fyodor Dostoyevsky",
+     "count": 23702,
+     "ref": "28054",
+     "url": "https://www.gutenberg.org/ebooks/28054"
+    },
+    {
+     "rank": 56,
+     "title": "The King James Version of the Bible",
+     "by": "",
+     "count": 23397,
+     "ref": "10",
+     "url": "https://www.gutenberg.org/ebooks/10"
+    },
+    {
+     "rank": 57,
+     "title": "Thus Spake Zarathustra: A Book for All and None",
+     "by": "Friedrich Wilhelm Nietzsche",
+     "count": 23259,
+     "ref": "1998",
+     "url": "https://www.gutenberg.org/ebooks/1998"
+    },
+    {
+     "rank": 58,
+     "title": "Chambers's Twentieth Century Dictionary (part 1 of 4: A-D)",
+     "by": "",
+     "count": 23241,
+     "ref": "37683",
+     "url": "https://www.gutenberg.org/ebooks/37683"
+    },
+    {
+     "rank": 59,
+     "title": "The Republic",
+     "by": "Plato",
+     "count": 22971,
+     "ref": "1497",
+     "url": "https://www.gutenberg.org/ebooks/1497"
+    },
+    {
+     "rank": 60,
+     "title": "Heart of Darkness",
+     "by": "Joseph Conrad",
+     "count": 22953,
+     "ref": "219",
+     "url": "https://www.gutenberg.org/ebooks/219"
+    },
+    {
+     "rank": 61,
+     "title": "Beowulf: An Anglo-Saxon Epic Poem",
+     "by": "",
+     "count": 22773,
+     "ref": "16328",
+     "url": "https://www.gutenberg.org/ebooks/16328"
+    },
+    {
+     "rank": 62,
+     "title": "Emma",
+     "by": "Jane Austen",
+     "count": 21949,
+     "ref": "158",
+     "url": "https://www.gutenberg.org/ebooks/158"
+    },
+    {
+     "rank": 63,
+     "title": "The King in Yellow",
+     "by": "Robert W. Chambers",
+     "count": 21779,
+     "ref": "8492",
+     "url": "https://www.gutenberg.org/ebooks/8492"
+    },
+    {
+     "rank": 64,
+     "title": "Little Women",
+     "by": "Louisa May Alcott",
+     "count": 21447,
+     "ref": "514",
+     "url": "https://www.gutenberg.org/ebooks/514"
+    },
+    {
+     "rank": 65,
+     "title": "The Works of William Shakespeare [Cambridge Edition] [Vol. 8 of 9]",
+     "by": "William Shakespeare",
+     "count": 21401,
+     "ref": "49008",
+     "url": "https://www.gutenberg.org/ebooks/49008"
+    },
+    {
+     "rank": 66,
+     "title": "Sense and Sensibility",
+     "by": "Jane Austen",
+     "count": 21245,
+     "ref": "161",
+     "url": "https://www.gutenberg.org/ebooks/161"
+    },
+    {
+     "rank": 67,
+     "title": "Beyond Good and Evil",
+     "by": "Friedrich Wilhelm Nietzsche",
+     "count": 20728,
+     "ref": "4363",
+     "url": "https://www.gutenberg.org/ebooks/4363"
+    },
+    {
+     "rank": 68,
+     "title": "On the Origin of Species By Means of Natural Selection",
+     "by": "Charles Darwin",
+     "count": 20610,
+     "ref": "1228",
+     "url": "https://www.gutenberg.org/ebooks/1228"
+    },
+    {
+     "rank": 69,
+     "title": "Second Treatise of Government",
+     "by": "John Locke",
+     "count": 20338,
+     "ref": "7370",
+     "url": "https://www.gutenberg.org/ebooks/7370"
+    },
+    {
+     "rank": 70,
+     "title": "The Art of War",
+     "by": "active 6th century B.C. Sunzi",
+     "count": 20266,
+     "ref": "132",
+     "url": "https://www.gutenberg.org/ebooks/132"
+    },
+    {
+     "rank": 71,
+     "title": "The Souls of Black Folk",
+     "by": "W. E. B. Du Bois",
+     "count": 20141,
+     "ref": "408",
+     "url": "https://www.gutenberg.org/ebooks/408"
+    },
+    {
+     "rank": 72,
+     "title": "On Liberty",
+     "by": "John Stuart Mill",
+     "count": 20089,
+     "ref": "34901",
+     "url": "https://www.gutenberg.org/ebooks/34901"
+    },
+    {
+     "rank": 73,
+     "title": "An Inquiry into the Nature and Causes of the Wealth of Nations",
+     "by": "Adam Smith",
+     "count": 20063,
+     "ref": "3300",
+     "url": "https://www.gutenberg.org/ebooks/3300"
+    },
+    {
+     "rank": 74,
+     "title": "The war of the worlds",
+     "by": "H. G. Wells",
+     "count": 19415,
+     "ref": "36",
+     "url": "https://www.gutenberg.org/ebooks/36"
+    },
+    {
+     "rank": 75,
+     "title": "Peter Pan :",
+     "by": "J. M. Barrie",
+     "count": 19106,
+     "ref": "16",
+     "url": "https://www.gutenberg.org/ebooks/16"
+    },
+    {
+     "rank": 76,
+     "title": "Les Misérables",
+     "by": "Victor Hugo",
+     "count": 18785,
+     "ref": "135",
+     "url": "https://www.gutenberg.org/ebooks/135"
+    },
+    {
+     "rank": 77,
+     "title": "The Hound of the Baskervilles",
+     "by": "Arthur Conan Doyle",
+     "count": 18220,
+     "ref": "2852",
+     "url": "https://www.gutenberg.org/ebooks/2852"
+    },
+    {
+     "rank": 78,
+     "title": "Gulliver's Travels into Several Remote Nations of the World",
+     "by": "Jonathan Swift",
+     "count": 18181,
+     "ref": "829",
+     "url": "https://www.gutenberg.org/ebooks/829"
+    },
+    {
+     "rank": 79,
+     "title": "Autobiography of Benjamin Franklin",
+     "by": "Benjamin Franklin",
+     "count": 17549,
+     "ref": "20203",
+     "url": "https://www.gutenberg.org/ebooks/20203"
+    },
+    {
+     "rank": 80,
+     "title": "Tractatus Logico-Philosophicus",
+     "by": "Ludwig Wittgenstein",
+     "count": 17436,
+     "ref": "5740",
+     "url": "https://www.gutenberg.org/ebooks/5740"
+    },
+    {
+     "rank": 81,
+     "title": "A Study in Scarlet",
+     "by": "Arthur Conan Doyle",
+     "count": 17322,
+     "ref": "244",
+     "url": "https://www.gutenberg.org/ebooks/244"
+    },
+    {
+     "rank": 82,
+     "title": "Winnie-the-Pooh",
+     "by": "A. A. Milne",
+     "count": 16797,
+     "ref": "67098",
+     "url": "https://www.gutenberg.org/ebooks/67098"
+    },
+    {
+     "rank": 83,
+     "title": "The Works of Edgar Allan Poe — Volume 2",
+     "by": "Edgar Allan Poe",
+     "count": 16727,
+     "ref": "2148",
+     "url": "https://www.gutenberg.org/ebooks/2148"
+    },
+    {
+     "rank": 84,
+     "title": "Don Quixote",
+     "by": "Miguel de Cervantes Saavedra",
+     "count": 16681,
+     "ref": "996",
+     "url": "https://www.gutenberg.org/ebooks/996"
+    },
+    {
+     "rank": 85,
+     "title": "Frankenstein; or, The modern Prometheus",
+     "by": "Mary Wollstonecraft Shelley",
+     "count": 16663,
+     "ref": "42324",
+     "url": "https://www.gutenberg.org/ebooks/42324"
+    },
+    {
+     "rank": 86,
+     "title": "White nights, and other stories",
+     "by": "Fyodor Dostoyevsky",
+     "count": 16650,
+     "ref": "36034",
+     "url": "https://www.gutenberg.org/ebooks/36034"
+    },
+    {
+     "rank": 87,
+     "title": "Anna Karenina",
+     "by": "graf Leo Tolstoy",
+     "count": 16551,
+     "ref": "1399",
+     "url": "https://www.gutenberg.org/ebooks/1399"
+    },
+    {
+     "rank": 88,
+     "title": "Don Quijote",
+     "by": "Miguel de Cervantes Saavedra",
+     "count": 16114,
+     "ref": "2000",
+     "url": "https://www.gutenberg.org/ebooks/2000"
+    },
+    {
+     "rank": 89,
+     "title": "Frankenstein; or, The modern Prometheus",
+     "by": "Mary Wollstonecraft Shelley",
+     "count": 16029,
+     "ref": "41445",
+     "url": "https://www.gutenberg.org/ebooks/41445"
+    },
+    {
+     "rank": 90,
+     "title": "The divine comedy",
+     "by": "Dante Alighieri",
+     "count": 15780,
+     "ref": "8800",
+     "url": "https://www.gutenberg.org/ebooks/8800"
+    },
+    {
+     "rank": 91,
+     "title": "Through the Looking-Glass",
+     "by": "Lewis Carroll",
+     "count": 15593,
+     "ref": "12",
+     "url": "https://www.gutenberg.org/ebooks/12"
+    },
+    {
+     "rank": 92,
+     "title": "Notes from the Underground",
+     "by": "Fyodor Dostoyevsky",
+     "count": 15174,
+     "ref": "600",
+     "url": "https://www.gutenberg.org/ebooks/600"
+    },
+    {
+     "rank": 93,
+     "title": "Dubliners",
+     "by": "James Joyce",
+     "count": 15159,
+     "ref": "2814",
+     "url": "https://www.gutenberg.org/ebooks/2814"
+    },
+    {
+     "rank": 94,
+     "title": "The Kama Sutra of Vatsyayana",
+     "by": "Vatsyayana",
+     "count": 14982,
+     "ref": "27827",
+     "url": "https://www.gutenberg.org/ebooks/27827"
+    },
+    {
+     "rank": 95,
+     "title": "The Enchiridion",
+     "by": "Epictetus",
+     "count": 14893,
+     "ref": "45109",
+     "url": "https://www.gutenberg.org/ebooks/45109"
+    },
+    {
+     "rank": 96,
+     "title": "The Secret Garden",
+     "by": "Frances Hodgson Burnett",
+     "count": 14880,
+     "ref": "113",
+     "url": "https://www.gutenberg.org/ebooks/113"
+    },
+    {
+     "rank": 97,
+     "title": "Carmilla",
+     "by": "Joseph Sheridan Le Fanu",
+     "count": 14860,
+     "ref": "10007",
+     "url": "https://www.gutenberg.org/ebooks/10007"
+    },
+    {
+     "rank": 98,
+     "title": "Calculus Made Easy",
+     "by": "Silvanus P. Thompson",
+     "count": 14756,
+     "ref": "33283",
+     "url": "https://www.gutenberg.org/ebooks/33283"
+    },
+    {
+     "rank": 99,
+     "title": "Persuasion",
+     "by": "Jane Austen",
+     "count": 14327,
+     "ref": "105",
+     "url": "https://www.gutenberg.org/ebooks/105"
+    },
+    {
+     "rank": 100,
+     "title": "Oliver Twist",
+     "by": "Charles Dickens",
+     "count": 14093,
+     "ref": "730",
+     "url": "https://www.gutenberg.org/ebooks/730"
+    }
+   ]
+  },
+  {
+   "source": "standardebooks",
+   "heading": "Standard Ebooks",
+   "label": "全站人气排序(前 100)",
+   "note": "",
+   "fetchedAt": "2026-12-08",
+   "countName": "",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Pride and Prejudice",
+     "by": "Jane Austen",
+     "ref": "jane-austen/pride-and-prejudice",
+     "url": "https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice"
+    },
+    {
+     "rank": 2,
+     "title": "Frankenstein",
+     "by": "Mary Shelley",
+     "ref": "mary-shelley/frankenstein",
+     "url": "https://standardebooks.org/ebooks/mary-shelley/frankenstein"
+    },
+    {
+     "rank": 3,
+     "title": "The Picture of Dorian Gray",
+     "by": "Oscar Wilde",
+     "ref": "oscar-wilde/the-picture-of-dorian-gray",
+     "url": "https://standardebooks.org/ebooks/oscar-wilde/the-picture-of-dorian-gray"
+    },
+    {
+     "rank": 4,
+     "title": "A Christmas Carol",
+     "by": "Charles Dickens",
+     "ref": "charles-dickens/a-christmas-carol",
+     "url": "https://standardebooks.org/ebooks/charles-dickens/a-christmas-carol"
+    },
+    {
+     "rank": 5,
+     "title": "The Adventures of Sherlock Holmes",
+     "by": "Arthur Conan Doyle",
+     "ref": "arthur-conan-doyle/the-adventures-of-sherlock-holmes",
+     "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-adventures-of-sherlock-holmes"
+    },
+    {
+     "rank": 6,
+     "title": "Dracula",
+     "by": "Bram Stoker",
+     "ref": "bram-stoker/dracula",
+     "url": "https://standardebooks.org/ebooks/bram-stoker/dracula"
+    },
+    {
+     "rank": 7,
+     "title": "Moby Dick",
+     "by": "Herman Melville",
+     "ref": "herman-melville/moby-dick",
+     "url": "https://standardebooks.org/ebooks/herman-melville/moby-dick"
+    },
+    {
+     "rank": 8,
+     "title": "Sir Nigel",
+     "by": "Arthur Conan Doyle",
+     "ref": "arthur-conan-doyle/sir-nigel",
+     "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/sir-nigel"
+    },
+    {
+     "rank": 9,
+     "title": "The Time Machine",
+     "by": "H. G. Wells",
+     "ref": "h-g-wells/the-time-machine",
+     "url": "https://standardebooks.org/ebooks/h-g-wells/the-time-machine"
+    },
+    {
+     "rank": 10,
+     "title": "Jane Eyre",
+     "by": "Charlotte Brontë",
+     "ref": "charlotte-bronte/jane-eyre",
+     "url": "https://standardebooks.org/ebooks/charlotte-bronte/jane-eyre"
+    },
+    {
+     "rank": 11,
+     "title": "The Great Gatsby",
+     "by": "F. Scott Fitzgerald",
+     "ref": "f-scott-fitzgerald/the-great-gatsby",
+     "url": "https://standardebooks.org/ebooks/f-scott-fitzgerald/the-great-gatsby"
+    },
+    {
+     "rank": 12,
+     "title": "The Cave Girl",
+     "by": "Edgar Rice Burroughs",
+     "ref": "edgar-rice-burroughs/the-cave-girl",
+     "url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/the-cave-girl"
+    },
+    {
+     "rank": 13,
+     "title": "A Fighting Man of Mars",
+     "by": "Edgar Rice Burroughs",
+     "ref": "edgar-rice-burroughs/a-fighting-man-of-mars",
+     "url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/a-fighting-man-of-mars"
+    },
+    {
+     "rank": 14,
+     "title": "Short Fiction",
+     "by": "Joseph Conrad",
+     "ref": "joseph-conrad/short-fiction",
+     "url": "https://standardebooks.org/ebooks/joseph-conrad/short-fiction"
+    },
+    {
+     "rank": 15,
+     "title": "The Gold Bag",
+     "by": "Carolyn Wells",
+     "ref": "carolyn-wells/the-gold-bag",
+     "url": "https://standardebooks.org/ebooks/carolyn-wells/the-gold-bag"
+    },
+    {
+     "rank": 16,
+     "title": "Wuthering Heights",
+     "by": "Emily Brontë",
+     "ref": "emily-bronte/wuthering-heights",
+     "url": "https://standardebooks.org/ebooks/emily-bronte/wuthering-heights"
+    },
+    {
+     "rank": 17,
+     "title": "The Strange Case of Dr. Jekyll and Mr. Hyde",
+     "by": "Robert Louis Stevenson",
+     "ref": "robert-louis-stevenson/the-strange-case-of-dr-jekyll-and-mr-hyde",
+     "url": "https://standardebooks.org/ebooks/robert-louis-stevenson/the-strange-case-of-dr-jekyll-and-mr-hyde"
+    },
+    {
+     "rank": 18,
+     "title": "The Duke of York’s Steps",
+     "by": "Henry Wade",
+     "ref": "henry-wade/the-duke-of-yorks-steps",
+     "url": "https://standardebooks.org/ebooks/henry-wade/the-duke-of-yorks-steps"
+    },
+    {
+     "rank": 19,
+     "title": "Walden",
+     "by": "Henry David Thoreau",
+     "ref": "henry-david-thoreau/walden",
+     "url": "https://standardebooks.org/ebooks/henry-david-thoreau/walden"
+    },
+    {
+     "rank": 20,
+     "title": "Treasure Island",
+     "by": "Robert Louis Stevenson",
+     "ref": "robert-louis-stevenson/treasure-island",
+     "url": "https://standardebooks.org/ebooks/robert-louis-stevenson/treasure-island"
+    },
+    {
+     "rank": 21,
+     "title": "A Study in Scarlet",
+     "by": "Arthur Conan Doyle",
+     "ref": "arthur-conan-doyle/a-study-in-scarlet",
+     "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet"
+    },
+    {
+     "rank": 22,
+     "title": "Middlemarch",
+     "by": "George Eliot",
+     "ref": "george-eliot/middlemarch",
+     "url": "https://standardebooks.org/ebooks/george-eliot/middlemarch"
+    },
+    {
+     "rank": 23,
+     "title": "The Green Mummy",
+     "by": "Fergus Hume",
+     "ref": "fergus-hume/the-green-mummy",
+     "url": "https://standardebooks.org/ebooks/fergus-hume/the-green-mummy"
+    },
+    {
+     "rank": 24,
+     "title": "A Farewell to Arms",
+     "by": "Ernest Hemingway",
+     "ref": "ernest-hemingway/a-farewell-to-arms",
+     "url": "https://standardebooks.org/ebooks/ernest-hemingway/a-farewell-to-arms"
+    },
+    {
+     "rank": 25,
+     "title": "Short Fiction",
+     "by": "John Buchan",
+     "ref": "john-buchan/short-fiction",
+     "url": "https://standardebooks.org/ebooks/john-buchan/short-fiction"
+    },
+    {
+     "rank": 26,
+     "title": "Little Women",
+     "by": "Louisa May Alcott",
+     "ref": "louisa-may-alcott/little-women",
+     "url": "https://standardebooks.org/ebooks/louisa-may-alcott/little-women"
+    },
+    {
+     "rank": 27,
+     "title": "Sense and Sensibility",
+     "by": "Jane Austen",
+     "ref": "jane-austen/sense-and-sensibility",
+     "url": "https://standardebooks.org/ebooks/jane-austen/sense-and-sensibility"
+    },
+    {
+     "rank": 28,
+     "title": "A Tale of Two Cities",
+     "by": "Charles Dickens",
+     "ref": "charles-dickens/a-tale-of-two-cities",
+     "url": "https://standardebooks.org/ebooks/charles-dickens/a-tale-of-two-cities"
+    },
+    {
+     "rank": 29,
+     "title": "The Hound of the Baskervilles",
+     "by": "Arthur Conan Doyle",
+     "ref": "arthur-conan-doyle/the-hound-of-the-baskervilles",
+     "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-hound-of-the-baskervilles"
+    },
+    {
+     "rank": 30,
+     "title": "With Edged Tools",
+     "by": "Henry Seton Merriman",
+     "ref": "henry-seton-merriman/with-edged-tools",
+     "url": "https://standardebooks.org/ebooks/henry-seton-merriman/with-edged-tools"
+    },
+    {
+     "rank": 31,
+     "title": "Emma",
+     "by": "Jane Austen",
+     "ref": "jane-austen/emma",
+     "url": "https://standardebooks.org/ebooks/jane-austen/emma"
+    },
+    {
+     "rank": 32,
+     "title": "The Wonderful Wizard of Oz",
+     "by": "L. Frank Baum",
+     "ref": "l-frank-baum/the-wonderful-wizard-of-oz",
+     "url": "https://standardebooks.org/ebooks/l-frank-baum/the-wonderful-wizard-of-oz"
+    },
+    {
+     "rank": 33,
+     "title": "The Prisoner in the Opal",
+     "by": "A. E. W. Mason",
+     "ref": "a-e-w-mason/the-prisoner-in-the-opal",
+     "url": "https://standardebooks.org/ebooks/a-e-w-mason/the-prisoner-in-the-opal"
+    },
+    {
+     "rank": 34,
+     "title": "Great Expectations",
+     "by": "Charles Dickens",
+     "ref": "charles-dickens/great-expectations",
+     "url": "https://standardebooks.org/ebooks/charles-dickens/great-expectations"
+    },
+    {
+     "rank": 35,
+     "title": "Persuasion",
+     "by": "Jane Austen",
+     "ref": "jane-austen/persuasion",
+     "url": "https://standardebooks.org/ebooks/jane-austen/persuasion"
+    },
+    {
+     "rank": 36,
+     "title": "Anne of Green Gables",
+     "by": "L. M. Montgomery",
+     "ref": "l-m-montgomery/anne-of-green-gables",
+     "url": "https://standardebooks.org/ebooks/l-m-montgomery/anne-of-green-gables"
+    },
+    {
+     "rank": 37,
+     "title": "The Secret Garden",
+     "by": "Frances Hodgson Burnett",
+     "ref": "frances-hodgson-burnett/the-secret-garden",
+     "url": "https://standardebooks.org/ebooks/frances-hodgson-burnett/the-secret-garden"
+    },
+    {
+     "rank": 38,
+     "title": "An Enquiry Concerning the Principles of Morals",
+     "by": "David Hume",
+     "ref": "david-hume/an-enquiry-concerning-the-principles-of-morals",
+     "url": "https://standardebooks.org/ebooks/david-hume/an-enquiry-concerning-the-principles-of-morals"
+    },
+    {
+     "rank": 39,
+     "title": "The War of the Worlds",
+     "by": "H. G. Wells",
+     "ref": "h-g-wells/the-war-of-the-worlds",
+     "url": "https://standardebooks.org/ebooks/h-g-wells/the-war-of-the-worlds"
+    },
+    {
+     "rank": 40,
+     "title": "The Call of the Wild",
+     "by": "Jack London",
+     "ref": "jack-london/the-call-of-the-wild",
+     "url": "https://standardebooks.org/ebooks/jack-london/the-call-of-the-wild"
+    },
+    {
+     "rank": 41,
+     "title": "The King in Yellow",
+     "by": "Robert W. Chambers",
+     "ref": "robert-w-chambers/the-king-in-yellow",
+     "url": "https://standardebooks.org/ebooks/robert-w-chambers/the-king-in-yellow"
+    },
+    {
+     "rank": 42,
+     "title": "The Murder of Roger Ackroyd",
+     "by": "Agatha Christie",
+     "ref": "agatha-christie/the-murder-of-roger-ackroyd",
+     "url": "https://standardebooks.org/ebooks/agatha-christie/the-murder-of-roger-ackroyd"
+    },
+    {
+     "rank": 43,
+     "title": "Ulysses",
+     "by": "James Joyce",
+     "ref": "james-joyce/ulysses",
+     "url": "https://standardebooks.org/ebooks/james-joyce/ulysses"
+    },
+    {
+     "rank": 44,
+     "title": "The Wealth of Nations",
+     "by": "Adam Smith",
+     "ref": "adam-smith/the-wealth-of-nations",
+     "url": "https://standardebooks.org/ebooks/adam-smith/the-wealth-of-nations"
+    },
+    {
+     "rank": 45,
+     "title": "Hamlet",
+     "by": "William Shakespeare",
+     "ref": "william-shakespeare/hamlet",
+     "url": "https://standardebooks.org/ebooks/william-shakespeare/hamlet"
+    },
+    {
+     "rank": 46,
+     "title": "Paradise Lost",
+     "by": "John Milton",
+     "ref": "john-milton/paradise-lost",
+     "url": "https://standardebooks.org/ebooks/john-milton/paradise-lost"
+    },
+    {
+     "rank": 47,
+     "title": "Short Fiction",
+     "by": "Edgar Allan Poe",
+     "ref": "edgar-allan-poe/short-fiction",
+     "url": "https://standardebooks.org/ebooks/edgar-allan-poe/short-fiction"
+    },
+    {
+     "rank": 48,
+     "title": "The Adventures of Huckleberry Finn",
+     "by": "Mark Twain",
+     "ref": "mark-twain/the-adventures-of-huckleberry-finn",
+     "url": "https://standardebooks.org/ebooks/mark-twain/the-adventures-of-huckleberry-finn"
+    },
+    {
+     "rank": 49,
+     "title": "The Mysterious Affair at Styles",
+     "by": "Agatha Christie",
+     "ref": "agatha-christie/the-mysterious-affair-at-styles",
+     "url": "https://standardebooks.org/ebooks/agatha-christie/the-mysterious-affair-at-styles"
+    },
+    {
+     "rank": 50,
+     "title": "The Autobiography of Benjamin Franklin",
+     "by": "Benjamin Franklin",
+     "ref": "benjamin-franklin/the-autobiography-of-benjamin-franklin",
+     "url": "https://standardebooks.org/ebooks/benjamin-franklin/the-autobiography-of-benjamin-franklin"
+    },
+    {
+     "rank": 51,
+     "title": "The Prophet",
+     "by": "Kahlil Gibran",
+     "ref": "kahlil-gibran/the-prophet",
+     "url": "https://standardebooks.org/ebooks/kahlil-gibran/the-prophet"
+    },
+    {
+     "rank": 52,
+     "title": "The Adventures of Tom Sawyer",
+     "by": "Mark Twain",
+     "ref": "mark-twain/the-adventures-of-tom-sawyer",
+     "url": "https://standardebooks.org/ebooks/mark-twain/the-adventures-of-tom-sawyer"
+    },
+    {
+     "rank": 53,
+     "title": "To the Lighthouse",
+     "by": "Virginia Woolf",
+     "ref": "virginia-woolf/to-the-lighthouse",
+     "url": "https://standardebooks.org/ebooks/virginia-woolf/to-the-lighthouse"
+    },
+    {
+     "rank": 54,
+     "title": "Mrs. Dalloway",
+     "by": "Virginia Woolf",
+     "ref": "virginia-woolf/mrs-dalloway",
+     "url": "https://standardebooks.org/ebooks/virginia-woolf/mrs-dalloway"
+    },
+    {
+     "rank": 55,
+     "title": "Suspense",
+     "by": "Henry Seton Merriman",
+     "ref": "henry-seton-merriman/suspense",
+     "url": "https://standardebooks.org/ebooks/henry-seton-merriman/suspense"
+    },
+    {
+     "rank": 56,
+     "title": "The Wind in the Willows",
+     "by": "Kenneth Grahame",
+     "ref": "kenneth-grahame/the-wind-in-the-willows",
+     "url": "https://standardebooks.org/ebooks/kenneth-grahame/the-wind-in-the-willows"
+    },
+    {
+     "rank": 57,
+     "title": "The Origin of Species",
+     "by": "Charles Darwin",
+     "ref": "charles-darwin/the-origin-of-species",
+     "url": "https://standardebooks.org/ebooks/charles-darwin/the-origin-of-species"
+    },
+    {
+     "rank": 58,
+     "title": "The Vultures",
+     "by": "Henry Seton Merriman",
+     "ref": "henry-seton-merriman/the-vultures",
+     "url": "https://standardebooks.org/ebooks/henry-seton-merriman/the-vultures"
+    },
+    {
+     "rank": 59,
+     "title": "Essays",
+     "by": "Ralph Waldo Emerson",
+     "ref": "ralph-waldo-emerson/essays",
+     "url": "https://standardebooks.org/ebooks/ralph-waldo-emerson/essays"
+    },
+    {
+     "rank": 60,
+     "title": "The Italian",
+     "by": "Ann Radcliffe",
+     "ref": "ann-radcliffe/the-italian",
+     "url": "https://standardebooks.org/ebooks/ann-radcliffe/the-italian"
+    },
+    {
+     "rank": 61,
+     "title": "Macbeth",
+     "by": "William Shakespeare",
+     "ref": "william-shakespeare/macbeth",
+     "url": "https://standardebooks.org/ebooks/william-shakespeare/macbeth"
+    },
+    {
+     "rank": 62,
+     "title": "The Sign of the Four",
+     "by": "Arthur Conan Doyle",
+     "ref": "arthur-conan-doyle/the-sign-of-the-four",
+     "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-sign-of-the-four"
+    },
+    {
+     "rank": 63,
+     "title": "Short Fiction",
+     "by": "Beatrix Potter",
+     "ref": "beatrix-potter/short-fiction",
+     "url": "https://standardebooks.org/ebooks/beatrix-potter/short-fiction"
+    },
+    {
+     "rank": 64,
+     "title": "The Invisible Man",
+     "by": "H. G. Wells",
+     "ref": "h-g-wells/the-invisible-man",
+     "url": "https://standardebooks.org/ebooks/h-g-wells/the-invisible-man"
+    },
+    {
+     "rank": 65,
+     "title": "David Copperfield",
+     "by": "Charles Dickens",
+     "ref": "charles-dickens/david-copperfield",
+     "url": "https://standardebooks.org/ebooks/charles-dickens/david-copperfield"
+    },
+    {
+     "rank": 66,
+     "title": "The Casebook of Sherlock Holmes",
+     "by": "Arthur Conan Doyle",
+     "ref": "arthur-conan-doyle/the-casebook-of-sherlock-holmes",
+     "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-casebook-of-sherlock-holmes"
+    },
+    {
+     "rank": 67,
+     "title": "Gulliver’s Travels",
+     "by": "Jonathan Swift",
+     "ref": "jonathan-swift/gullivers-travels",
+     "url": "https://standardebooks.org/ebooks/jonathan-swift/gullivers-travels"
+    },
+    {
+     "rank": 68,
+     "title": "Oliver Twist",
+     "by": "Charles Dickens",
+     "ref": "charles-dickens/oliver-twist",
+     "url": "https://standardebooks.org/ebooks/charles-dickens/oliver-twist"
+    },
+    {
+     "rank": 69,
+     "title": "The Memoirs of Sherlock Holmes",
+     "by": "Arthur Conan Doyle",
+     "ref": "arthur-conan-doyle/the-memoirs-of-sherlock-holmes",
+     "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-memoirs-of-sherlock-holmes"
+    },
+    {
+     "rank": 70,
+     "title": "Short Science Fiction",
+     "by": "Isaac Asimov",
+     "ref": "isaac-asimov/short-science-fiction",
+     "url": "https://standardebooks.org/ebooks/isaac-asimov/short-science-fiction"
+    },
+    {
+     "rank": 71,
+     "title": "The Importance of Being Earnest",
+     "by": "Oscar Wilde",
+     "ref": "oscar-wilde/the-importance-of-being-earnest",
+     "url": "https://standardebooks.org/ebooks/oscar-wilde/the-importance-of-being-earnest"
+    },
+    {
+     "rank": 72,
+     "title": "The Sun Also Rises",
+     "by": "Ernest Hemingway",
+     "ref": "ernest-hemingway/the-sun-also-rises",
+     "url": "https://standardebooks.org/ebooks/ernest-hemingway/the-sun-also-rises"
+    },
+    {
+     "rank": 73,
+     "title": "The Return of Sherlock Holmes",
+     "by": "Arthur Conan Doyle",
+     "ref": "arthur-conan-doyle/the-return-of-sherlock-holmes",
+     "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-return-of-sherlock-holmes"
+    },
+    {
+     "rank": 74,
+     "title": "Northanger Abbey",
+     "by": "Jane Austen",
+     "ref": "jane-austen/northanger-abbey",
+     "url": "https://standardebooks.org/ebooks/jane-austen/northanger-abbey"
+    },
+    {
+     "rank": 75,
+     "title": "Seven Pillars of Wisdom",
+     "by": "T. E. Lawrence",
+     "ref": "t-e-lawrence/seven-pillars-of-wisdom",
+     "url": "https://standardebooks.org/ebooks/t-e-lawrence/seven-pillars-of-wisdom"
+    },
+    {
+     "rank": 76,
+     "title": "The History of the Decline and Fall of the Roman Empire",
+     "by": "Edward Gibbon",
+     "ref": "edward-gibbon/the-history-of-the-decline-and-fall-of-the-roman-empire",
+     "url": "https://standardebooks.org/ebooks/edward-gibbon/the-history-of-the-decline-and-fall-of-the-roman-empire"
+    },
+    {
+     "rank": 77,
+     "title": "At the Mountains of Madness",
+     "by": "H. P. Lovecraft",
+     "ref": "h-p-lovecraft/at-the-mountains-of-madness",
+     "url": "https://standardebooks.org/ebooks/h-p-lovecraft/at-the-mountains-of-madness"
+    },
+    {
+     "rank": 78,
+     "title": "Three Men in a Boat",
+     "by": "Jerome K. Jerome",
+     "ref": "jerome-k-jerome/three-men-in-a-boat",
+     "url": "https://standardebooks.org/ebooks/jerome-k-jerome/three-men-in-a-boat"
+    },
+    {
+     "rank": 79,
+     "title": "On Liberty",
+     "by": "John Stuart Mill",
+     "ref": "john-stuart-mill/on-liberty",
+     "url": "https://standardebooks.org/ebooks/john-stuart-mill/on-liberty"
+    },
+    {
+     "rank": 80,
+     "title": "Winnie-the-Pooh",
+     "by": "A. A. Milne",
+     "ref": "a-a-milne/winnie-the-pooh",
+     "url": "https://standardebooks.org/ebooks/a-a-milne/winnie-the-pooh"
+    },
+    {
+     "rank": 81,
+     "title": "The Maltese Falcon",
+     "by": "Dashiell Hammett",
+     "ref": "dashiell-hammett/the-maltese-falcon",
+     "url": "https://standardebooks.org/ebooks/dashiell-hammett/the-maltese-falcon"
+    },
+    {
+     "rank": 82,
+     "title": "As I Lay Dying",
+     "by": "William Faulkner",
+     "ref": "william-faulkner/as-i-lay-dying",
+     "url": "https://standardebooks.org/ebooks/william-faulkner/as-i-lay-dying"
+    },
+    {
+     "rank": 83,
+     "title": "Scrambles Amongst the Alps in the Years 1860–69",
+     "by": "Edward Whymper",
+     "ref": "edward-whymper/scrambles-amongst-the-alps-in-the-years-1860-69",
+     "url": "https://standardebooks.org/ebooks/edward-whymper/scrambles-amongst-the-alps-in-the-years-1860-69"
+    },
+    {
+     "rank": 84,
+     "title": "Orlando",
+     "by": "Virginia Woolf",
+     "ref": "virginia-woolf/orlando",
+     "url": "https://standardebooks.org/ebooks/virginia-woolf/orlando"
+    },
+    {
+     "rank": 85,
+     "title": "Flatland",
+     "by": "Edwin A. Abbott",
+     "ref": "edwin-a-abbott/flatland",
+     "url": "https://standardebooks.org/ebooks/edwin-a-abbott/flatland"
+    },
+    {
+     "rank": 86,
+     "title": "The Murder at the Vicarage",
+     "by": "Agatha Christie",
+     "ref": "agatha-christie/the-murder-at-the-vicarage",
+     "url": "https://standardebooks.org/ebooks/agatha-christie/the-murder-at-the-vicarage"
+    },
+    {
+     "rank": 87,
+     "title": "An Enquiry Concerning Human Understanding",
+     "by": "David Hume",
+     "ref": "david-hume/an-enquiry-concerning-human-understanding",
+     "url": "https://standardebooks.org/ebooks/david-hume/an-enquiry-concerning-human-understanding"
+    },
+    {
+     "rank": 88,
+     "title": "Beautiful Stories from Shakespeare",
+     "by": "E. Nesbit",
+     "ref": "e-nesbit/beautiful-stories-from-shakespeare",
+     "url": "https://standardebooks.org/ebooks/e-nesbit/beautiful-stories-from-shakespeare"
+    },
+    {
+     "rank": 89,
+     "title": "The Scarlet Letter",
+     "by": "Nathaniel Hawthorne",
+     "ref": "nathaniel-hawthorne/the-scarlet-letter",
+     "url": "https://standardebooks.org/ebooks/nathaniel-hawthorne/the-scarlet-letter"
+    },
+    {
+     "rank": 90,
+     "title": "Mansfield Park",
+     "by": "Jane Austen",
+     "ref": "jane-austen/mansfield-park",
+     "url": "https://standardebooks.org/ebooks/jane-austen/mansfield-park"
+    },
+    {
+     "rank": 91,
+     "title": "The Problems of Philosophy",
+     "by": "Bertrand Russell",
+     "ref": "bertrand-russell/the-problems-of-philosophy",
+     "url": "https://standardebooks.org/ebooks/bertrand-russell/the-problems-of-philosophy"
+    },
+    {
+     "rank": 92,
+     "title": "The Turn of the Screw",
+     "by": "Henry James",
+     "ref": "henry-james/the-turn-of-the-screw",
+     "url": "https://standardebooks.org/ebooks/henry-james/the-turn-of-the-screw"
+    },
+    {
+     "rank": 93,
+     "title": "Bleak House",
+     "by": "Charles Dickens",
+     "ref": "charles-dickens/bleak-house",
+     "url": "https://standardebooks.org/ebooks/charles-dickens/bleak-house"
+    },
+    {
+     "rank": 94,
+     "title": "Short Fiction",
+     "by": "H. P. Lovecraft",
+     "ref": "h-p-lovecraft/short-fiction",
+     "url": "https://standardebooks.org/ebooks/h-p-lovecraft/short-fiction"
+    },
+    {
+     "rank": 95,
+     "title": "Romeo and Juliet",
+     "by": "William Shakespeare",
+     "ref": "william-shakespeare/romeo-and-juliet",
+     "url": "https://standardebooks.org/ebooks/william-shakespeare/romeo-and-juliet"
+    },
+    {
+     "rank": 96,
+     "title": "The Canterbury Tales",
+     "by": "Geoffrey Chaucer",
+     "ref": "geoffrey-chaucer/the-canterbury-tales",
+     "url": "https://standardebooks.org/ebooks/geoffrey-chaucer/the-canterbury-tales"
+    },
+    {
+     "rank": 97,
+     "title": "The Life and Adventures of Robinson Crusoe",
+     "by": "Daniel Defoe",
+     "ref": "daniel-defoe/the-life-and-adventures-of-robinson-crusoe",
+     "url": "https://standardebooks.org/ebooks/daniel-defoe/the-life-and-adventures-of-robinson-crusoe"
+    },
+    {
+     "rank": 98,
+     "title": "Partners in Crime",
+     "by": "Agatha Christie",
+     "ref": "agatha-christie/partners-in-crime",
+     "url": "https://standardebooks.org/ebooks/agatha-christie/partners-in-crime"
+    },
+    {
+     "rank": 99,
+     "title": "The Mystery of the Blue Train",
+     "by": "Agatha Christie",
+     "ref": "agatha-christie/the-mystery-of-the-blue-train",
+     "url": "https://standardebooks.org/ebooks/agatha-christie/the-mystery-of-the-blue-train"
+    },
+    {
+     "rank": 100,
+     "title": "Personal Memoirs of Ulysses S. Grant",
+     "by": "Ulysses S. Grant",
+     "ref": "ulysses-s-grant/personal-memoirs-of-ulysses-s-grant",
+     "url": "https://standardebooks.org/ebooks/ulysses-s-grant/personal-memoirs-of-ulysses-s-grant"
+    }
+   ]
+  },
+  {
+   "source": "aozora",
+   "heading": "青空文库",
+   "label": "2022 年访问榜(前 100)",
+   "note": "青空文库的访问排行榜已停更(页面标注 2023-01-05 最后更新),最新可用为 2022 年全年榜。",
+   "fetchedAt": "2026-12-08",
+   "countName": "访问数",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "〔雨ニモマケズ〕",
+     "by": "宮沢 賢治",
+     "count": 329655,
+     "ref": "cards/000081/card45630.html",
+     "url": "https://www.aozora.gr.jp/cards/000081/card45630.html"
+    },
+    {
+     "rank": 2,
+     "title": "走れメロス",
+     "by": "太宰 治",
+     "count": 253431,
+     "ref": "cards/000035/card1567.html",
+     "url": "https://www.aozora.gr.jp/cards/000035/card1567.html"
+    },
+    {
+     "rank": 3,
+     "title": "こころ",
+     "by": "夏目 漱石",
+     "count": 229964,
+     "ref": "cards/000148/card773.html",
+     "url": "https://www.aozora.gr.jp/cards/000148/card773.html"
+    },
+    {
+     "rank": 4,
+     "title": "山月記",
+     "by": "中島 敦",
+     "count": 214078,
+     "ref": "cards/000119/card624.html",
+     "url": "https://www.aozora.gr.jp/cards/000119/card624.html"
+    },
+    {
+     "rank": 5,
+     "title": "羅生門",
+     "by": "芥川 竜之介",
+     "count": 193606,
+     "ref": "cards/000879/card127.html",
+     "url": "https://www.aozora.gr.jp/cards/000879/card127.html"
+    },
+    {
+     "rank": 6,
+     "title": "銀河鉄道の夜",
+     "by": "宮沢 賢治",
+     "count": 170405,
+     "ref": "cards/000081/card456.html",
+     "url": "https://www.aozora.gr.jp/cards/000081/card456.html"
+    },
+    {
+     "rank": 7,
+     "title": "吾輩は猫である",
+     "by": "夏目 漱石",
+     "count": 158037,
+     "ref": "cards/000148/card789.html",
+     "url": "https://www.aozora.gr.jp/cards/000148/card789.html"
+    },
+    {
+     "rank": 8,
+     "title": "夢十夜",
+     "by": "夏目 漱石",
+     "count": 135089,
+     "ref": "cards/000148/card799.html",
+     "url": "https://www.aozora.gr.jp/cards/000148/card799.html"
+    },
+    {
+     "rank": 9,
+     "title": "やまなし",
+     "by": "宮沢 賢治",
+     "count": 132078,
+     "ref": "cards/000081/card46605.html",
+     "url": "https://www.aozora.gr.jp/cards/000081/card46605.html"
+    },
+    {
+     "rank": 10,
+     "title": "人間失格",
+     "by": "太宰 治",
+     "count": 125129,
+     "ref": "cards/000035/card301.html",
+     "url": "https://www.aozora.gr.jp/cards/000035/card301.html"
+    },
+    {
+     "rank": 11,
+     "title": "駈込み訴え",
+     "by": "太宰 治",
+     "count": 118883,
+     "ref": "cards/000035/card277.html",
+     "url": "https://www.aozora.gr.jp/cards/000035/card277.html"
+    },
+    {
+     "rank": 12,
+     "title": "注文の多い料理店",
+     "by": "宮沢 賢治",
+     "count": 117119,
+     "ref": "cards/000081/card43754.html",
+     "url": "https://www.aozora.gr.jp/cards/000081/card43754.html"
+    },
+    {
+     "rank": 13,
+     "title": "蜘蛛の糸",
+     "by": "芥川 竜之介",
+     "count": 115961,
+     "ref": "cards/000879/card92.html",
+     "url": "https://www.aozora.gr.jp/cards/000879/card92.html"
+    },
+    {
+     "rank": 14,
+     "title": "檸檬",
+     "by": "梶井 基次郎",
+     "count": 113313,
+     "ref": "cards/000074/card424.html",
+     "url": "https://www.aozora.gr.jp/cards/000074/card424.html"
+    },
+    {
+     "rank": 15,
+     "title": "坊っちゃん",
+     "by": "夏目 漱石",
+     "count": 109634,
+     "ref": "cards/000148/card752.html",
+     "url": "https://www.aozora.gr.jp/cards/000148/card752.html"
+    },
+    {
+     "rank": 16,
+     "title": "ドグラ・マグラ",
+     "by": "夢野 久作",
+     "count": 107841,
+     "ref": "cards/000096/card2093.html",
+     "url": "https://www.aozora.gr.jp/cards/000096/card2093.html"
+    },
+    {
+     "rank": 17,
+     "title": "草枕",
+     "by": "夏目 漱石",
+     "count": 98574,
+     "ref": "cards/000148/card776.html",
+     "url": "https://www.aozora.gr.jp/cards/000148/card776.html"
+    },
+    {
+     "rank": 18,
+     "title": "方丈記",
+     "by": "鴨 長明",
+     "count": 86048,
+     "ref": "cards/000196/card975.html",
+     "url": "https://www.aozora.gr.jp/cards/000196/card975.html"
+    },
+    {
+     "rank": 19,
+     "title": "よだかの星",
+     "by": "宮沢 賢治",
+     "count": 80553,
+     "ref": "cards/000081/card473.html",
+     "url": "https://www.aozora.gr.jp/cards/000081/card473.html"
+    },
+    {
+     "rank": 20,
+     "title": "『春と修羅』",
+     "by": "宮沢 賢治",
+     "count": 78076,
+     "ref": "cards/000081/card1058.html",
+     "url": "https://www.aozora.gr.jp/cards/000081/card1058.html"
+    },
+    {
+     "rank": 21,
+     "title": "舞姫",
+     "by": "森 鴎外",
+     "count": 72858,
+     "ref": "cards/000129/card2078.html",
+     "url": "https://www.aozora.gr.jp/cards/000129/card2078.html"
+    },
+    {
+     "rank": 22,
+     "title": "学問のすすめ",
+     "by": "福沢 諭吉",
+     "count": 67321,
+     "ref": "cards/000296/card47061.html",
+     "url": "https://www.aozora.gr.jp/cards/000296/card47061.html"
+    },
+    {
+     "rank": 23,
+     "title": "桜の樹の下には",
+     "by": "梶井 基次郎",
+     "count": 60011,
+     "ref": "cards/000074/card427.html",
+     "url": "https://www.aozora.gr.jp/cards/000074/card427.html"
+    },
+    {
+     "rank": 24,
+     "title": "手袋を買いに",
+     "by": "新美 南吉",
+     "count": 57385,
+     "ref": "cards/000121/card637.html",
+     "url": "https://www.aozora.gr.jp/cards/000121/card637.html"
+    },
+    {
+     "rank": 25,
+     "title": "風の又三郎",
+     "by": "宮沢 賢治",
+     "count": 50292,
+     "ref": "cards/000081/card462.html",
+     "url": "https://www.aozora.gr.jp/cards/000081/card462.html"
+    },
+    {
+     "rank": 26,
+     "title": "月に吠える02 月に吠える",
+     "by": "萩原 朔太郎",
+     "count": 49696,
+     "ref": "cards/000067/card859.html",
+     "url": "https://www.aozora.gr.jp/cards/000067/card859.html"
+    },
+    {
+     "rank": 27,
+     "title": "高瀬舟",
+     "by": "森 鴎外",
+     "count": 49539,
+     "ref": "cards/000129/card691.html",
+     "url": "https://www.aozora.gr.jp/cards/000129/card691.html"
+    },
+    {
+     "rank": 28,
+     "title": "ごん狐",
+     "by": "新美 南吉",
+     "count": 47659,
+     "ref": "cards/000121/card628.html",
+     "url": "https://www.aozora.gr.jp/cards/000121/card628.html"
+    },
+    {
+     "rank": 29,
+     "title": "智恵子抄",
+     "by": "高村 光太郎",
+     "count": 44693,
+     "ref": "cards/001168/card46669.html",
+     "url": "https://www.aozora.gr.jp/cards/001168/card46669.html"
+    },
+    {
+     "rank": 30,
+     "title": "土佐日記",
+     "by": "紀 貫之",
+     "count": 43166,
+     "ref": "cards/000155/card832.html",
+     "url": "https://www.aozora.gr.jp/cards/000155/card832.html"
+    },
+    {
+     "rank": 31,
+     "title": "鼻",
+     "by": "芥川 竜之介",
+     "count": 43017,
+     "ref": "cards/000879/card42.html",
+     "url": "https://www.aozora.gr.jp/cards/000879/card42.html"
+    },
+    {
+     "rank": 32,
+     "title": "あのときの王子くん",
+     "by": "サン＝テグジュペリ アントワーヌ・ド",
+     "count": 42165,
+     "ref": "cards/001265/card46817.html",
+     "url": "https://www.aozora.gr.jp/cards/001265/card46817.html"
+    },
+    {
+     "rank": 33,
+     "title": "セメント樽の中の手紙",
+     "by": "葉山 嘉樹",
+     "count": 40641,
+     "ref": "cards/000031/card228.html",
+     "url": "https://www.aozora.gr.jp/cards/000031/card228.html"
+    },
+    {
+     "rank": 34,
+     "title": "斜陽",
+     "by": "太宰 治",
+     "count": 40033,
+     "ref": "cards/000035/card1565.html",
+     "url": "https://www.aozora.gr.jp/cards/000035/card1565.html"
+    },
+    {
+     "rank": 35,
+     "title": "女生徒",
+     "by": "太宰 治",
+     "count": 39376,
+     "ref": "cards/000035/card275.html",
+     "url": "https://www.aozora.gr.jp/cards/000035/card275.html"
+    },
+    {
+     "rank": 36,
+     "title": "故郷",
+     "by": "魯迅",
+     "count": 38587,
+     "ref": "cards/001124/card42939.html",
+     "url": "https://www.aozora.gr.jp/cards/001124/card42939.html"
+    },
+    {
+     "rank": 37,
+     "title": "銀河鉄道の夜",
+     "by": "宮沢 賢治",
+     "count": 37032,
+     "ref": "cards/000081/card43737.html",
+     "url": "https://www.aozora.gr.jp/cards/000081/card43737.html"
+    },
+    {
+     "rank": 38,
+     "title": "地獄変",
+     "by": "芥川 竜之介",
+     "count": 36578,
+     "ref": "cards/000879/card60.html",
+     "url": "https://www.aozora.gr.jp/cards/000879/card60.html"
+    },
+    {
+     "rank": 39,
+     "title": "星めぐりの歌",
+     "by": "宮沢 賢治",
+     "count": 36389,
+     "ref": "cards/000081/card46268.html",
+     "url": "https://www.aozora.gr.jp/cards/000081/card46268.html"
+    },
+    {
+     "rank": 40,
+     "title": "予感",
+     "by": "山川 方夫",
+     "count": 35728,
+     "ref": "cards/001801/card59449.html",
+     "url": "https://www.aozora.gr.jp/cards/001801/card59449.html"
+    },
+    {
+     "rank": 41,
+     "title": "オツベルと象",
+     "by": "宮沢 賢治",
+     "count": 35621,
+     "ref": "cards/000081/card466.html",
+     "url": "https://www.aozora.gr.jp/cards/000081/card466.html"
+    },
+    {
+     "rank": 42,
+     "title": "瓶詰地獄",
+     "by": "夢野 久作",
+     "count": 35449,
+     "ref": "cards/000096/card2381.html",
+     "url": "https://www.aozora.gr.jp/cards/000096/card2381.html"
+    },
+    {
+     "rank": 43,
+     "title": "セロ弾きのゴーシュ",
+     "by": "宮沢 賢治",
+     "count": 35331,
+     "ref": "cards/000081/card470.html",
+     "url": "https://www.aozora.gr.jp/cards/000081/card470.html"
+    },
+    {
+     "rank": 44,
+     "title": "桃太郎",
+     "by": "楠山 正雄",
+     "count": 35195,
+     "ref": "cards/000329/card18376.html",
+     "url": "https://www.aozora.gr.jp/cards/000329/card18376.html"
+    },
+    {
+     "rank": 45,
+     "title": "トロッコ",
+     "by": "芥川 竜之介",
+     "count": 34006,
+     "ref": "cards/000879/card43016.html",
+     "url": "https://www.aozora.gr.jp/cards/000879/card43016.html"
+    },
+    {
+     "rank": 46,
+     "title": "遠野物語",
+     "by": "柳田 国男",
+     "count": 32744,
+     "ref": "cards/001566/card52504.html",
+     "url": "https://www.aozora.gr.jp/cards/001566/card52504.html"
+    },
+    {
+     "rank": 47,
+     "title": "陰翳礼讃",
+     "by": "谷崎 潤一郎",
+     "count": 32331,
+     "ref": "cards/001383/card56642.html",
+     "url": "https://www.aozora.gr.jp/cards/001383/card56642.html"
+    },
+    {
+     "rank": 48,
+     "title": "杜子春",
+     "by": "芥川 竜之介",
+     "count": 31426,
+     "ref": "cards/000879/card170.html",
+     "url": "https://www.aozora.gr.jp/cards/000879/card170.html"
+    },
+    {
+     "rank": 49,
+     "title": "戦争責任者の問題",
+     "by": "伊丹 万作",
+     "count": 31038,
+     "ref": "cards/000231/card43873.html",
+     "url": "https://www.aozora.gr.jp/cards/000231/card43873.html"
+    },
+    {
+     "rank": 50,
+     "title": "桃太郎",
+     "by": "芥川 竜之介",
+     "count": 30530,
+     "ref": "cards/000879/card100.html",
+     "url": "https://www.aozora.gr.jp/cards/000879/card100.html"
+    },
+    {
+     "rank": 51,
+     "title": "一握の砂",
+     "by": "石川 啄木",
+     "count": 30501,
+     "ref": "cards/000153/card816.html",
+     "url": "https://www.aozora.gr.jp/cards/000153/card816.html"
+    },
+    {
+     "rank": 52,
+     "title": "人間椅子",
+     "by": "江戸川 乱歩",
+     "count": 29607,
+     "ref": "cards/001779/card56648.html",
+     "url": "https://www.aozora.gr.jp/cards/001779/card56648.html"
+    },
+    {
+     "rank": 53,
+     "title": "蟹工船",
+     "by": "小林 多喜二",
+     "count": 29411,
+     "ref": "cards/000156/card1465.html",
+     "url": "https://www.aozora.gr.jp/cards/000156/card1465.html"
+    },
+    {
+     "rank": 54,
+     "title": "河童",
+     "by": "芥川 竜之介",
+     "count": 29220,
+     "ref": "cards/000879/card45761.html",
+     "url": "https://www.aozora.gr.jp/cards/000879/card45761.html"
+    },
+    {
+     "rank": 55,
+     "title": "黒死館殺人事件",
+     "by": "小栗 虫太郎",
+     "count": 29193,
+     "ref": "cards/000125/card1317.html",
+     "url": "https://www.aozora.gr.jp/cards/000125/card1317.html"
+    },
+    {
+     "rank": 56,
+     "title": "測量船",
+     "by": "三好 達治",
+     "count": 26866,
+     "ref": "cards/001749/card55797.html",
+     "url": "https://www.aozora.gr.jp/cards/001749/card55797.html"
+    },
+    {
+     "rank": 57,
+     "title": "恋愛曲線",
+     "by": "小酒井 不木",
+     "count": 26722,
+     "ref": "cards/000262/card1458.html",
+     "url": "https://www.aozora.gr.jp/cards/000262/card1458.html"
+    },
+    {
+     "rank": 58,
+     "title": "金色夜叉",
+     "by": "尾崎 紅葉",
+     "count": 26568,
+     "ref": "cards/000091/card522.html",
+     "url": "https://www.aozora.gr.jp/cards/000091/card522.html"
+    },
+    {
+     "rank": 59,
+     "title": "夜明け前01 第一部上",
+     "by": "島崎 藤村",
+     "count": 26565,
+     "ref": "cards/000158/card1504.html",
+     "url": "https://www.aozora.gr.jp/cards/000158/card1504.html"
+    },
+    {
+     "rank": 60,
+     "title": "三四郎",
+     "by": "夏目 漱石",
+     "count": 26494,
+     "ref": "cards/000148/card794.html",
+     "url": "https://www.aozora.gr.jp/cards/000148/card794.html"
+    },
+    {
+     "rank": 61,
+     "title": "春琴抄",
+     "by": "谷崎 潤一郎",
+     "count": 26103,
+     "ref": "cards/001383/card56866.html",
+     "url": "https://www.aozora.gr.jp/cards/001383/card56866.html"
+    },
+    {
+     "rank": 62,
+     "title": "蜜柑",
+     "by": "芥川 竜之介",
+     "count": 26036,
+     "ref": "cards/000879/card98.html",
+     "url": "https://www.aozora.gr.jp/cards/000879/card98.html"
+    },
+    {
+     "rank": 63,
+     "title": "葉",
+     "by": "太宰 治",
+     "count": 25507,
+     "ref": "cards/000035/card2288.html",
+     "url": "https://www.aozora.gr.jp/cards/000035/card2288.html"
+    },
+    {
+     "rank": 64,
+     "title": "ロミオとヂュリエット03 ロミオとヂュリエット",
+     "by": "シェークスピア ウィリアム",
+     "count": 25274,
+     "ref": "cards/000264/card42773.html",
+     "url": "https://www.aozora.gr.jp/cards/000264/card42773.html"
+    },
+    {
+     "rank": 65,
+     "title": "外科室",
+     "by": "泉 鏡花",
+     "count": 25099,
+     "ref": "cards/000050/card360.html",
+     "url": "https://www.aozora.gr.jp/cards/000050/card360.html"
+    },
+    {
+     "rank": 66,
+     "title": "たけくらべ",
+     "by": "樋口 一葉",
+     "count": 24847,
+     "ref": "cards/000064/card389.html",
+     "url": "https://www.aozora.gr.jp/cards/000064/card389.html"
+    },
+    {
+     "rank": 67,
+     "title": "富嶽百景",
+     "by": "太宰 治",
+     "count": 24832,
+     "ref": "cards/000035/card270.html",
+     "url": "https://www.aozora.gr.jp/cards/000035/card270.html"
+    },
+    {
+     "rank": 68,
+     "title": "痴人の愛",
+     "by": "谷崎 潤一郎",
+     "count": 24556,
+     "ref": "cards/001383/card58093.html",
+     "url": "https://www.aozora.gr.jp/cards/001383/card58093.html"
+    },
+    {
+     "rank": 69,
+     "title": "私の個人主義",
+     "by": "夏目 漱石",
+     "count": 24394,
+     "ref": "cards/000148/card772.html",
+     "url": "https://www.aozora.gr.jp/cards/000148/card772.html"
+    },
+    {
+     "rank": 70,
+     "title": "尾崎放哉選句集",
+     "by": "尾崎 放哉",
+     "count": 24270,
+     "ref": "cards/000195/card974.html",
+     "url": "https://www.aozora.gr.jp/cards/000195/card974.html"
+    },
+    {
+     "rank": 71,
+     "title": "夏の葬列",
+     "by": "山川 方夫",
+     "count": 23973,
+     "ref": "cards/001801/card59532.html",
+     "url": "https://www.aozora.gr.jp/cards/001801/card59532.html"
+    },
+    {
+     "rank": 72,
+     "title": "刺青",
+     "by": "谷崎 潤一郎",
+     "count": 23908,
+     "ref": "cards/001383/card56641.html",
+     "url": "https://www.aozora.gr.jp/cards/001383/card56641.html"
+    },
+    {
+     "rank": 73,
+     "title": "グスコーブドリの伝記",
+     "by": "宮沢 賢治",
+     "count": 23860,
+     "ref": "cards/000081/card1924.html",
+     "url": "https://www.aozora.gr.jp/cards/000081/card1924.html"
+    },
+    {
+     "rank": 74,
+     "title": "山羊の歌",
+     "by": "中原 中也",
+     "count": 23486,
+     "ref": "cards/000026/card894.html",
+     "url": "https://www.aozora.gr.jp/cards/000026/card894.html"
+    },
+    {
+     "rank": 75,
+     "title": "蒲団",
+     "by": "田山 花袋",
+     "count": 23107,
+     "ref": "cards/000214/card1669.html",
+     "url": "https://www.aozora.gr.jp/cards/000214/card1669.html"
+    },
+    {
+     "rank": 76,
+     "title": "現代語訳 方丈記",
+     "by": "鴨 長明",
+     "count": 22543,
+     "ref": "cards/000196/card60669.html",
+     "url": "https://www.aozora.gr.jp/cards/000196/card60669.html"
+    },
+    {
+     "rank": 77,
+     "title": "孤島の鬼",
+     "by": "江戸川 乱歩",
+     "count": 22015,
+     "ref": "cards/001779/card57849.html",
+     "url": "https://www.aozora.gr.jp/cards/001779/card57849.html"
+    },
+    {
+     "rank": 78,
+     "title": "野ばら",
+     "by": "小川 未明",
+     "count": 21837,
+     "ref": "cards/001475/card51034.html",
+     "url": "https://www.aozora.gr.jp/cards/001475/card51034.html"
+    },
+    {
+     "rank": 79,
+     "title": "アリスはふしぎの国で",
+     "by": "キャロル ルイス",
+     "count": 21785,
+     "ref": "cards/001393/card57320.html",
+     "url": "https://www.aozora.gr.jp/cards/001393/card57320.html"
+    },
+    {
+     "rank": 80,
+     "title": "赤い蝋燭と人魚",
+     "by": "小川 未明",
+     "count": 21676,
+     "ref": "cards/001475/card54372.html",
+     "url": "https://www.aozora.gr.jp/cards/001475/card54372.html"
+    },
+    {
+     "rank": 81,
+     "title": "桜の森の満開の下",
+     "by": "坂口 安吾",
+     "count": 21280,
+     "ref": "cards/001095/card42618.html",
+     "url": "https://www.aozora.gr.jp/cards/001095/card42618.html"
+    },
+    {
+     "rank": 82,
+     "title": "変身",
+     "by": "カフカ フランツ",
+     "count": 21016,
+     "ref": "cards/001235/card49866.html",
+     "url": "https://www.aozora.gr.jp/cards/001235/card49866.html"
+    },
+    {
+     "rank": 83,
+     "title": "高瀬舟",
+     "by": "森 鴎外",
+     "count": 20936,
+     "ref": "cards/000129/card45245.html",
+     "url": "https://www.aozora.gr.jp/cards/000129/card45245.html"
+    },
+    {
+     "rank": 84,
+     "title": "恩讐の彼方に",
+     "by": "菊池 寛",
+     "count": 20089,
+     "ref": "cards/000083/card496.html",
+     "url": "https://www.aozora.gr.jp/cards/000083/card496.html"
+    },
+    {
+     "rank": 85,
+     "title": "破戒",
+     "by": "島崎 藤村",
+     "count": 19940,
+     "ref": "cards/000158/card1502.html",
+     "url": "https://www.aozora.gr.jp/cards/000158/card1502.html"
+    },
+    {
+     "rank": 86,
+     "title": "藪の中",
+     "by": "芥川 竜之介",
+     "count": 19914,
+     "ref": "cards/000879/card24454.html",
+     "url": "https://www.aozora.gr.jp/cards/000879/card24454.html"
+    },
+    {
+     "rank": 87,
+     "title": "堕落論",
+     "by": "坂口 安吾",
+     "count": 19811,
+     "ref": "cards/001095/card42620.html",
+     "url": "https://www.aozora.gr.jp/cards/001095/card42620.html"
+    },
+    {
+     "rank": 88,
+     "title": "名人伝",
+     "by": "中島 敦",
+     "count": 19581,
+     "ref": "cards/000119/card621.html",
+     "url": "https://www.aozora.gr.jp/cards/000119/card621.html"
+    },
+    {
+     "rank": 89,
+     "title": "侏儒の言葉",
+     "by": "芥川 竜之介",
+     "count": 19420,
+     "ref": "cards/000879/card158.html",
+     "url": "https://www.aozora.gr.jp/cards/000879/card158.html"
+    },
+    {
+     "rank": 90,
+     "title": "どんぐりと山猫",
+     "by": "宮沢 賢治",
+     "count": 19397,
+     "ref": "cards/000081/card43752.html",
+     "url": "https://www.aozora.gr.jp/cards/000081/card43752.html"
+    },
+    {
+     "rank": 91,
+     "title": "葉桜と魔笛",
+     "by": "太宰 治",
+     "count": 19211,
+     "ref": "cards/000035/card42376.html",
+     "url": "https://www.aozora.gr.jp/cards/000035/card42376.html"
+    },
+    {
+     "rank": 92,
+     "title": "形",
+     "by": "菊池 寛",
+     "count": 19148,
+     "ref": "cards/000083/card4306.html",
+     "url": "https://www.aozora.gr.jp/cards/000083/card4306.html"
+    },
+    {
+     "rank": 93,
+     "title": "金魚撩乱",
+     "by": "岡本 かの子",
+     "count": 19047,
+     "ref": "cards/000076/card1279.html",
+     "url": "https://www.aozora.gr.jp/cards/000076/card1279.html"
+    },
+    {
+     "rank": 94,
+     "title": "少女地獄",
+     "by": "夢野 久作",
+     "count": 19003,
+     "ref": "cards/000096/card935.html",
+     "url": "https://www.aozora.gr.jp/cards/000096/card935.html"
+    },
+    {
+     "rank": 95,
+     "title": "芋粥",
+     "by": "芥川 竜之介",
+     "count": 18911,
+     "ref": "cards/000879/card55.html",
+     "url": "https://www.aozora.gr.jp/cards/000879/card55.html"
+    },
+    {
+     "rank": 96,
+     "title": "藪の中",
+     "by": "芥川 竜之介",
+     "count": 18547,
+     "ref": "cards/000879/card179.html",
+     "url": "https://www.aozora.gr.jp/cards/000879/card179.html"
+    },
+    {
+     "rank": 97,
+     "title": "ポラーノの広場",
+     "by": "宮沢 賢治",
+     "count": 18278,
+     "ref": "cards/000081/card1935.html",
+     "url": "https://www.aozora.gr.jp/cards/000081/card1935.html"
+    },
+    {
+     "rank": 98,
+     "title": "歯車",
+     "by": "芥川 竜之介",
+     "count": 18071,
+     "ref": "cards/000879/card40.html",
+     "url": "https://www.aozora.gr.jp/cards/000879/card40.html"
+    },
+    {
+     "rank": 99,
+     "title": "津軽",
+     "by": "太宰 治",
+     "count": 18040,
+     "ref": "cards/000035/card2282.html",
+     "url": "https://www.aozora.gr.jp/cards/000035/card2282.html"
+    },
+    {
+     "rank": 100,
+     "title": "老人と海",
+     "by": "ヘミングウェイ アーネスト・ミラー",
+     "count": 17951,
+     "ref": "cards/001847/card57347.html",
+     "url": "https://www.aozora.gr.jp/cards/001847/card57347.html"
+    }
+   ]
+  },
+  {
+   "source": "fadedpage",
+   "heading": "Faded Page",
+   "label": "累计下载榜(前 100)",
+   "note": "自 2015 年 12 月起的累计下载。",
+   "fetchedAt": "2026-12-08",
+   "countName": "累计下载",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "The Bell Jar",
+     "by": "Plath, Sylvia",
+     "year": 1963,
+     "count": 155634,
+     "ref": "20160540",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20160540"
+    },
+    {
+     "rank": 2,
+     "title": "As I Lay Dying",
+     "by": "Faulkner, William",
+     "year": 1935,
+     "count": 98699,
+     "ref": "20171024",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20171024"
+    },
+    {
+     "rank": 3,
+     "title": "A Moveable Feast",
+     "by": "Hemingway, Ernest",
+     "year": 1964,
+     "count": 75541,
+     "ref": "20141111",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20141111"
+    },
+    {
+     "rank": 4,
+     "title": "Brave New World",
+     "by": "Huxley, Aldous Leonard",
+     "year": 1932,
+     "count": 73499,
+     "ref": "20160545",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20160545"
+    },
+    {
+     "rank": 5,
+     "title": "The Haunting of Hill House",
+     "by": "Jackson, Shirley",
+     "year": 1960,
+     "count": 69854,
+     "ref": "20180856",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20180856"
+    },
+    {
+     "rank": 6,
+     "title": "The Old Man and the Sea",
+     "by": "Hemingway, Ernest",
+     "year": 1952,
+     "count": 67420,
+     "ref": "20141070",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20141070"
+    },
+    {
+     "rank": 7,
+     "title": "The Grapes of Wrath",
+     "by": "Steinbeck, John",
+     "year": 1939,
+     "count": 63027,
+     "ref": "20220149",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20220149"
+    },
+    {
+     "rank": 8,
+     "title": "Casino Royale (James Bond #1)",
+     "by": "Fleming, Ian",
+     "year": 1953,
+     "count": 60530,
+     "ref": "20151102",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20151102"
+    },
+    {
+     "rank": 9,
+     "title": "East of Eden",
+     "by": "Steinbeck, John",
+     "year": 1952,
+     "count": 50762,
+     "ref": "20211110",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20211110"
+    },
+    {
+     "rank": 10,
+     "title": "Little House in the Big Woods (Little House #1)",
+     "by": "Wilder, Laura Ingalls",
+     "year": 1932,
+     "count": 44425,
+     "ref": "20140841",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20140841"
+    },
+    {
+     "rank": 11,
+     "title": "The Sun Also Rises",
+     "by": "Hemingway, Ernest",
+     "year": 1926,
+     "count": 36322,
+     "ref": "20150622",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20150622"
+    },
+    {
+     "rank": 12,
+     "title": "The Sound and the Fury",
+     "by": "Faulkner, William",
+     "year": 1929,
+     "count": 35044,
+     "ref": "201410L9",
+     "url": "https://www.fadedpage.com/showbook.php?pid=201410L9"
+    },
+    {
+     "rank": 13,
+     "title": "Mere Christianity",
+     "by": "Lewis, C. S. (Clive Staples)",
+     "year": 1952,
+     "count": 34481,
+     "ref": "20150620",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20150620"
+    },
+    {
+     "rank": 14,
+     "title": "A Farewell to Arms",
+     "by": "Hemingway, Ernest",
+     "year": 1929,
+     "count": 33968,
+     "ref": "20170312",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20170312"
+    },
+    {
+     "rank": 15,
+     "title": "The Screwtape Letters",
+     "by": "Lewis, C. S. (Clive Staples)",
+     "year": 1944,
+     "count": 31447,
+     "ref": "20140509",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20140509"
+    },
+    {
+     "rank": 16,
+     "title": "The Lion, the Witch and the Wardrobe  (Chronicles of Narnia #1)",
+     "by": "Lewis, C. S. (Clive Staples)",
+     "year": 1950,
+     "count": 31432,
+     "ref": "201410B2",
+     "url": "https://www.fadedpage.com/showbook.php?pid=201410B2"
+    },
+    {
+     "rank": 17,
+     "title": "The Enchanted Wood (Faraway Tree #1)",
+     "by": "Blyton, Enid",
+     "year": 1939,
+     "count": 30589,
+     "ref": "20190961",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20190961"
+    },
+    {
+     "rank": 18,
+     "title": "Gaudy Night",
+     "by": "Sayers, Dorothy L.",
+     "year": 1935,
+     "count": 30557,
+     "ref": "20140201",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20140201"
+    },
+    {
+     "rank": 19,
+     "title": "On the Beach",
+     "by": "Norway, Nevil Shute",
+     "year": 1957,
+     "count": 30267,
+     "ref": "20131214",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20131214"
+    },
+    {
+     "rank": 20,
+     "title": "First Term at Malory Towers (Malory Towers #1)",
+     "by": "Blyton, Enid",
+     "year": 1946,
+     "count": 30206,
+     "ref": "20190330",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20190330"
+    },
+    {
+     "rank": 21,
+     "title": "The Maltese Falcon",
+     "by": "Hammett, Dashiell",
+     "year": 1930,
+     "count": 29344,
+     "ref": "20161221",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20161221"
+    },
+    {
+     "rank": 22,
+     "title": "The Great Divorce",
+     "by": "Lewis, C. S. (Clive Staples)",
+     "year": 1945,
+     "count": 28784,
+     "ref": "20140726",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20140726"
+    },
+    {
+     "rank": 23,
+     "title": "Old Possum's Book of Practical Cats",
+     "by": "Eliot, T. S. (Thomas Stearns)",
+     "year": 1939,
+     "count": 28030,
+     "ref": "20160525",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20160525"
+    },
+    {
+     "rank": 24,
+     "title": "Absalom, Absalom!",
+     "by": "Faulkner, William",
+     "year": 1936,
+     "count": 26734,
+     "ref": "20190331",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20190331"
+    },
+    {
+     "rank": 25,
+     "title": "1984 [Nineteen Eighty-Four]",
+     "by": "Blair, Eric Arthur",
+     "year": 1949,
+     "count": 26477,
+     "ref": "20120511",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20120511"
+    },
+    {
+     "rank": 26,
+     "title": "The Big Sleep",
+     "by": "Chandler, Raymond",
+     "year": 1939,
+     "count": 26403,
+     "ref": "20201159",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20201159"
+    },
+    {
+     "rank": 27,
+     "title": "From Russia With Love (James Bond #5)",
+     "by": "Fleming, Ian",
+     "year": 1957,
+     "count": 25787,
+     "ref": "20160104",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20160104"
+    },
+    {
+     "rank": 28,
+     "title": "Wise Blood",
+     "by": "O'Connor, Flannery",
+     "year": 1949,
+     "count": 25755,
+     "ref": "20161228",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20161228"
+    },
+    {
+     "rank": 29,
+     "title": "Of Mice and Men",
+     "by": "Steinbeck, John",
+     "year": 1937,
+     "count": 24909,
+     "ref": "20210154",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20210154"
+    },
+    {
+     "rank": 30,
+     "title": "Five on a Treasure Island (Famous Five #1)",
+     "by": "Blyton, Enid",
+     "year": 1942,
+     "count": 24898,
+     "ref": "20190424",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20190424"
+    },
+    {
+     "rank": 31,
+     "title": "The Mystery of the Burnt Cottage (Five Find-Outers #1)",
+     "by": "Blyton, Enid",
+     "year": 1943,
+     "count": 24579,
+     "ref": "20190864",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20190864"
+    },
+    {
+     "rank": 32,
+     "title": "The Long Goodbye",
+     "by": "Chandler, Raymond",
+     "year": 1953,
+     "count": 24215,
+     "ref": "20140522",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20140522"
+    },
+    {
+     "rank": 33,
+     "title": "Live and Let Die (James Bond #2)",
+     "by": "Fleming, Ian",
+     "year": 1954,
+     "count": 23680,
+     "ref": "20151111",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20151111"
+    },
+    {
+     "rank": 34,
+     "title": "The Heart Is a Lonely Hunter",
+     "by": "McCullers, Carson",
+     "year": 1940,
+     "count": 23467,
+     "ref": "20190862",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20190862"
+    },
+    {
+     "rank": 35,
+     "title": "The Complete Short Stories of W. Somerset Maugham, Vol. I",
+     "by": "Maugham, W. Somerset (William Somerset)",
+     "year": 1951,
+     "count": 22465,
+     "ref": "20180433",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20180433"
+    },
+    {
+     "rank": 36,
+     "title": "Farmer Boy (Little House #2)",
+     "by": "Wilder, Laura Ingalls",
+     "year": 1933,
+     "count": 22000,
+     "ref": "20200431",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20200431"
+    },
+    {
+     "rank": 37,
+     "title": "Dr. No (James Bond #6)",
+     "by": "Fleming, Ian",
+     "year": 1958,
+     "count": 20724,
+     "ref": "20170725",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20170725"
+    },
+    {
+     "rank": 38,
+     "title": "The Second World War: The Gathering Storm (volume 1)",
+     "by": "Churchill, Winston S. (Spencer)",
+     "year": 1948,
+     "count": 20377,
+     "ref": "20190527",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20190527"
+    },
+    {
+     "rank": 39,
+     "title": "The Man of Bronze: A Doc Savage Adventure (Doc Savage #1)",
+     "by": "Dent, Lester Bernard",
+     "year": 1933,
+     "count": 20191,
+     "ref": "20140713",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20140713"
+    },
+    {
+     "rank": 40,
+     "title": "Their Eyes Were Watching God",
+     "by": "Hurston, Zora Neale",
+     "year": 1937,
+     "count": 19976,
+     "ref": "20200240",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20200240"
+    },
+    {
+     "rank": 41,
+     "title": "The Long Winter (Little House #6)",
+     "by": "Wilder, Laura Ingalls",
+     "year": 1940,
+     "count": 19242,
+     "ref": "20200960",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20200960"
+    },
+    {
+     "rank": 42,
+     "title": "Upper Fourth at Malory Towers (Malory Towers #4)",
+     "by": "Blyton, Enid",
+     "year": 1949,
+     "count": 19237,
+     "ref": "20190771",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20190771"
+    },
+    {
+     "rank": 43,
+     "title": "Farewell My Lovely",
+     "by": "Chandler, Raymond",
+     "year": 1940,
+     "count": 19234,
+     "ref": "20120626",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20120626"
+    },
+    {
+     "rank": 44,
+     "title": "Moonraker (James Bond #3)",
+     "by": "Fleming, Ian",
+     "year": 1955,
+     "count": 18725,
+     "ref": "20150804",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20150804"
+    },
+    {
+     "rank": 45,
+     "title": "Out of Africa",
+     "by": "Blixen, Karen",
+     "year": 1937,
+     "count": 18509,
+     "ref": "20170717",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20170717"
+    },
+    {
+     "rank": 46,
+     "title": "Second Form at Malory Towers (Malory Towers #2)",
+     "by": "Blyton, Enid",
+     "year": 1947,
+     "count": 18380,
+     "ref": "20190525",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20190525"
+    },
+    {
+     "rank": 47,
+     "title": "Last Term at Malory Towers (Malory Towers #6)",
+     "by": "Blyton, Enid",
+     "year": 1951,
+     "count": 18376,
+     "ref": "20200201",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20200201"
+    },
+    {
+     "rank": 48,
+     "title": "For Whom the Bell Tolls",
+     "by": "Hemingway, Ernest",
+     "year": 1940,
+     "count": 18345,
+     "ref": "20210122",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20210122"
+    },
+    {
+     "rank": 49,
+     "title": "The Twins at St. Clare's (St. Clare's #1)",
+     "by": "Blyton, Enid",
+     "year": 1941,
+     "count": 18245,
+     "ref": "20200303",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20200303"
+    },
+    {
+     "rank": 50,
+     "title": "These Happy Golden Years (Little House #8)",
+     "by": "Wilder, Laura Ingalls",
+     "year": 1944,
+     "count": 18036,
+     "ref": "20201038",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20201038"
+    },
+    {
+     "rank": 51,
+     "title": "In the Fifth at Malory Towers (Malory Towers #5)",
+     "by": "Blyton, Enid",
+     "year": 1950,
+     "count": 17831,
+     "ref": "20191128",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20191128"
+    },
+    {
+     "rank": 52,
+     "title": "The Simple Art of Murder",
+     "by": "Chandler, Raymond",
+     "year": 1950,
+     "count": 17348,
+     "ref": "20140930",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20140930"
+    },
+    {
+     "rank": 53,
+     "title": "Maurice",
+     "by": "Forster, E. M.",
+     "year": 1914,
+     "count": 17256,
+     "ref": "20221144",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20221144"
+    },
+    {
+     "rank": 54,
+     "title": "On the Banks of Plum Creek (Little House #4)",
+     "by": "Wilder, Laura Ingalls",
+     "year": 1937,
+     "count": 17210,
+     "ref": "20200807",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20200807"
+    },
+    {
+     "rank": 55,
+     "title": "Prince Caspian. The Return to Narnia. (Chronicles of Narnia #2)",
+     "by": "Lewis, C. S. (Clive Staples)",
+     "year": 1951,
+     "count": 17008,
+     "ref": "201410A9",
+     "url": "https://www.fadedpage.com/showbook.php?pid=201410A9"
+    },
+    {
+     "rank": 56,
+     "title": "Little Town on the Prairie (Little House #7)",
+     "by": "Wilder, Laura Ingalls",
+     "year": 1941,
+     "count": 16902,
+     "ref": "20201037",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20201037"
+    },
+    {
+     "rank": 57,
+     "title": "Third Year at Malory Towers (Malory Towers #3)",
+     "by": "Blyton, Enid",
+     "year": 1948,
+     "count": 16608,
+     "ref": "20190623",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20190623"
+    },
+    {
+     "rank": 58,
+     "title": "The Nine Tailors",
+     "by": "Sayers, Dorothy L.",
+     "year": 1934,
+     "count": 16580,
+     "ref": "20140327",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20140327"
+    },
+    {
+     "rank": 59,
+     "title": "Goldfinger (James Bond #7)",
+     "by": "Fleming, Ian",
+     "year": 1959,
+     "count": 16478,
+     "ref": "20160105",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20160105"
+    },
+    {
+     "rank": 60,
+     "title": "Diamonds are Forever (James Bond #4)",
+     "by": "Fleming, Ian",
+     "year": 1956,
+     "count": 16206,
+     "ref": "20170328",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20170328"
+    },
+    {
+     "rank": 61,
+     "title": "That Hideous Strength (Space Trilogy #3)",
+     "by": "Lewis, C. S. (Clive Staples)",
+     "year": 1945,
+     "count": 15998,
+     "ref": "20141232",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20141232"
+    },
+    {
+     "rank": 62,
+     "title": "The Magician's Nephew (Chronicles of Narnia #6)",
+     "by": "Lewis, C. S. (Clive Staples)",
+     "year": 1955,
+     "count": 15858,
+     "ref": "201410A8",
+     "url": "https://www.fadedpage.com/showbook.php?pid=201410A8"
+    },
+    {
+     "rank": 63,
+     "title": "The Voyage of the Dawn Treader (Chronicles of Narnia #3)",
+     "by": "Lewis, C. S. (Clive Staples)",
+     "year": 1952,
+     "count": 15833,
+     "ref": "201410B3",
+     "url": "https://www.fadedpage.com/showbook.php?pid=201410B3"
+    },
+    {
+     "rank": 64,
+     "title": "L'Étranger",
+     "by": "Camus, Albert",
+     "year": 1957,
+     "count": 15791,
+     "ref": "20150715",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20150715"
+    },
+    {
+     "rank": 65,
+     "title": "Till we have Faces -- A Myth Retold",
+     "by": "Lewis, C. S. (Clive Staples)",
+     "year": 1956,
+     "count": 15772,
+     "ref": "20161102",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20161102"
+    },
+    {
+     "rank": 66,
+     "title": "The Secret Seven (Secret Seven #1)",
+     "by": "Blyton, Enid",
+     "year": 1949,
+     "count": 15712,
+     "ref": "20190912",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20190912"
+    },
+    {
+     "rank": 67,
+     "title": "Animal Farm",
+     "by": "Blair, Eric Arthur",
+     "year": 1945,
+     "count": 15603,
+     "ref": "201410E7",
+     "url": "https://www.fadedpage.com/showbook.php?pid=201410E7"
+    },
+    {
+     "rank": 68,
+     "title": "The Pilgrim's Regress",
+     "by": "Lewis, C. S. (Clive Staples)",
+     "year": 1933,
+     "count": 15424,
+     "ref": "20150649",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20150649"
+    },
+    {
+     "rank": 69,
+     "title": "Out of the Silent Planet (Space Trilogy #1)",
+     "by": "Lewis, C. S. (Clive Staples)",
+     "year": 1938,
+     "count": 15341,
+     "ref": "20140326",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20140326"
+    },
+    {
+     "rank": 70,
+     "title": "Winnie-the-Pooh",
+     "by": "Milne, A. A.",
+     "year": 1926,
+     "count": 15254,
+     "ref": "20150606",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20150606"
+    },
+    {
+     "rank": 71,
+     "title": "Have His Carcase",
+     "by": "Sayers, Dorothy L.",
+     "year": 1932,
+     "count": 15252,
+     "ref": "20140452",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20140452"
+    },
+    {
+     "rank": 72,
+     "title": "The Thin Man",
+     "by": "Hammett, Dashiell",
+     "year": 1934,
+     "count": 15165,
+     "ref": "20161133",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20161133"
+    },
+    {
+     "rank": 73,
+     "title": "Politics and the English Language and other essays",
+     "by": "Blair, Eric Arthur",
+     "year": 1946,
+     "count": 15147,
+     "ref": "20180223",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20180223"
+    },
+    {
+     "rank": 74,
+     "title": "Little House on the Prairie (Little House #3)",
+     "by": "Wilder, Laura Ingalls",
+     "year": 1935,
+     "count": 15114,
+     "ref": "20200415",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20200415"
+    },
+    {
+     "rank": 75,
+     "title": "Five Run Away Together (Famous Five #3)",
+     "by": "Blyton, Enid",
+     "year": 1944,
+     "count": 15111,
+     "ref": "20190605",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20190605"
+    },
+    {
+     "rank": 76,
+     "title": "Black Boy",
+     "by": "Wright, Richard",
+     "year": 1937,
+     "count": 15077,
+     "ref": "20200436",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20200436"
+    },
+    {
+     "rank": 77,
+     "title": "By the Shores of Silver Lake (Little House #5)",
+     "by": "Wilder, Laura Ingalls",
+     "year": 1939,
+     "count": 14826,
+     "ref": "20200811",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20200811"
+    },
+    {
+     "rank": 78,
+     "title": "Red Harvest",
+     "by": "Hammett, Dashiell",
+     "year": 1929,
+     "count": 14814,
+     "ref": "20170231",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20170231"
+    },
+    {
+     "rank": 79,
+     "title": "The Mystery of the Secret Room (Five Find-Outers #3)",
+     "by": "Blyton, Enid",
+     "year": 1945,
+     "count": 14791,
+     "ref": "20190914",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20190914"
+    },
+    {
+     "rank": 80,
+     "title": "The Mystery of the Disappearing Cat (Five Find-Outers #2)",
+     "by": "Blyton, Enid",
+     "year": 1944,
+     "count": 14655,
+     "ref": "20190808",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20190808"
+    },
+    {
+     "rank": 81,
+     "title": "For Your Eyes Only: Five secret occasions in the life of James Bond.  (James Bond #8)",
+     "by": "Fleming, Ian",
+     "year": 1960,
+     "count": 14231,
+     "ref": "20170435",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20170435"
+    },
+    {
+     "rank": 82,
+     "title": "The Secret of the Old Clock (Nancy Drew Mystery #1)",
+     "by": "Benson, Mildred A. Wirt",
+     "year": 1930,
+     "count": 14227,
+     "ref": "20201147",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20201147"
+    },
+    {
+     "rank": 83,
+     "title": "The World of Yesterday",
+     "by": "Zweig, Stefan",
+     "year": 1943,
+     "count": 13996,
+     "ref": "20181225",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20181225"
+    },
+    {
+     "rank": 84,
+     "title": "The Silver Chair (Chronicles of Narnia #4)",
+     "by": "Lewis, C. S. (Clive Staples)",
+     "year": 1953,
+     "count": 13943,
+     "ref": "201410B0",
+     "url": "https://www.fadedpage.com/showbook.php?pid=201410B0"
+    },
+    {
+     "rank": 85,
+     "title": "The Magic Faraway Tree (Faraway Tree #2)",
+     "by": "Blyton, Enid",
+     "year": 1943,
+     "count": 13937,
+     "ref": "20210270",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20210270"
+    },
+    {
+     "rank": 86,
+     "title": "Five Go Adventuring Again (Famous Five #2)",
+     "by": "Blyton, Enid",
+     "year": 1943,
+     "count": 13929,
+     "ref": "20190228",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20190228"
+    },
+    {
+     "rank": 87,
+     "title": "The Razor's Edge",
+     "by": "Maugham, W. Somerset (William Somerset)",
+     "year": 1944,
+     "count": 13756,
+     "ref": "20171032",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20171032"
+    },
+    {
+     "rank": 88,
+     "title": "The Mystery of the Spiteful Letters (Five Find-Outers #4)",
+     "by": "Blyton, Enid",
+     "year": 1946,
+     "count": 13742,
+     "ref": "20200122",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20200122"
+    },
+    {
+     "rank": 89,
+     "title": "The Secret Island (Secret Series #1)",
+     "by": "Blyton, Enid",
+     "year": 1938,
+     "count": 13680,
+     "ref": "20190613",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20190613"
+    },
+    {
+     "rank": 90,
+     "title": "An Experiment in Criticism",
+     "by": "Lewis, C. S. (Clive Staples)",
+     "year": 1961,
+     "count": 13640,
+     "ref": "20140725",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20140725"
+    },
+    {
+     "rank": 91,
+     "title": "The Naughtiest Girl in the School (Naughtiest Girl #1)",
+     "by": "Blyton, Enid",
+     "year": 1940,
+     "count": 13529,
+     "ref": "20200112",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20200112"
+    },
+    {
+     "rank": 92,
+     "title": "Swallows and Amazons [Swallows and Amazons #1]",
+     "by": "Ransome, Arthur",
+     "year": 1930,
+     "count": 13521,
+     "ref": "20180107",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20180107"
+    },
+    {
+     "rank": 93,
+     "title": "The Doors of Perception",
+     "by": "Huxley, Aldous Leonard",
+     "year": 1954,
+     "count": 13459,
+     "ref": "20200328",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20200328"
+    },
+    {
+     "rank": 94,
+     "title": "Busman's Honeymoon",
+     "by": "Sayers, Dorothy L.",
+     "year": 1937,
+     "count": 13404,
+     "ref": "20100114",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20100114"
+    },
+    {
+     "rank": 95,
+     "title": "The Last Battle (Chronicles of Narnia #7)",
+     "by": "Lewis, C. S. (Clive Staples)",
+     "year": 1956,
+     "count": 13381,
+     "ref": "201410A7",
+     "url": "https://www.fadedpage.com/showbook.php?pid=201410A7"
+    },
+    {
+     "rank": 96,
+     "title": "Reflections on the Psalms",
+     "by": "Lewis, C. S. (Clive Staples)",
+     "year": 1958,
+     "count": 13353,
+     "ref": "20150358",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20150358"
+    },
+    {
+     "rank": 97,
+     "title": "The Song of Roland--a new translation",
+     "by": "Sayers, Dorothy L.",
+     "year": 1957,
+     "count": 13304,
+     "ref": "20130224",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20130224"
+    },
+    {
+     "rank": 98,
+     "title": "The Mystery of the Hidden House (Five Find-Outers #6)",
+     "by": "Blyton, Enid",
+     "year": 1948,
+     "count": 13300,
+     "ref": "20200439",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20200439"
+    },
+    {
+     "rank": 99,
+     "title": "The Second Form at St. Clare's (St. Clare's #4)",
+     "by": "Blyton, Enid",
+     "year": 1944,
+     "count": 13291,
+     "ref": "20200424",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20200424"
+    },
+    {
+     "rank": 100,
+     "title": "Trouble is My Business",
+     "by": "Chandler, Raymond",
+     "year": 1950,
+     "count": 13194,
+     "ref": "20150520",
+     "url": "https://www.fadedpage.com/showbook.php?pid=20150520"
+    }
+   ]
+  }
+ ]
+}

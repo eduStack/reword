@@ -118,6 +118,7 @@ function layout({ title, content, reader = false }) {
     ? ''
     : `<nav class="pg-nav">
   <a href="${u('')}">书目</a>
+  <a href="${u('rankings/')}">排行榜</a>
   <a href="${u('sources/')}">来源</a>
   <a href="${u('about/')}">关于</a>
 </nav>`;
@@ -310,10 +311,12 @@ function buildReaderPage(w) {
   <div id="reader-page" class="reader-page"><p>正在加载…</p></div>
 </main>
 <footer class="reader-nav">
-  <button id="btn-prev" class="btn">上一页</button>
-  <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
-  <span id="reader-pos" class="tool tool-static">…</span>
-  <button id="btn-next" class="btn btn-primary">下一页</button>
+  <div class="reader-nav-inner">
+    <button id="btn-prev" class="btn">上一页</button>
+    <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
+    <span id="reader-pos" class="tool tool-static">…</span>
+    <button id="btn-next" class="btn btn-primary">下一页</button>
+  </div>
 </footer>
 </div>
 <script>window.READER_BASE = ${JSON.stringify(BASE)};</script>
@@ -360,6 +363,60 @@ ${frag}
 </main>
 </div>`;
   return layout({ title: `关于 — ${CONFIG.siteTitle}`, content });
+}
+
+// ---------- 排行榜页(数据由 node scripts/catalog.js export-rankings 导出) ----------
+function buildRankingsPage(works) {
+  const file = path.join(SRC_DATA, 'rankings.json');
+  if (!fs.existsSync(file)) return null;
+  const data = readJson(file);
+  const onsite = new Map(); // "来源:编号" → 本站已上线的作品
+  // 站点作品元数据用单个 source{id, ref};兼容目录注册表的 sources[{source, ref}] 写法
+  for (const w of works) {
+    for (const s of w.sources || (w.source ? [w.source] : [])) {
+      const platform = s.id || s.source;
+      const key = platform === 'standardebooks' ? String(s.ref).replace('_', '/') : s.ref;
+      onsite.set(`${platform}:${key}`, w);
+    }
+  }
+  const sections = data.charts
+    .map((c) => {
+      const head = c.countName ? ['名次', '作品', '作者', c.countName] : ['名次', '作品', '作者'];
+      const rows = c.rows
+        .map((x) => {
+          const w = onsite.get(`${c.source}:${x.ref}`);
+          const title = w
+            ? `<a href="${u(`books/${w.id}/`)}">${esc(x.title)}</a><span class="rank-onsite">本站</span>`
+            : x.url
+            ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`
+            : esc(x.title);
+          const cells = [String(x.rank), title, `${esc(x.by || '')}${x.year ? `(${x.year})` : ''}`];
+          if (c.countName) cells.push(x.count == null ? '' : Number(x.count).toLocaleString('zh-CN'));
+          return `<tr><td class="c-rank">${cells[0]}</td><td>${cells[1]}</td><td class="c-by">${cells[2]}</td>${c.countName ? `<td class="c-count">${cells[3]}</td>` : ''}</tr>`;
+        })
+        .join('\n');
+      return `<section class="rank-chart" id="${esc(c.source)}">
+  <h2>${esc(c.heading)}<small>${esc(c.label)}</small></h2>
+  <p class="rank-note">${esc(c.note || '')}${c.fetchedAt ? `${c.note ? ' ' : ''}数据取于 ${esc(c.fetchedAt)}。` : ''}</p>
+  <table class="rank">
+    <thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+    <tbody>
+${rows}
+    </tbody>
+  </table>
+</section>`;
+    })
+    .join('\n');
+
+  const content = `<div class="wrap pg-main">
+<main class="pg-content">
+<h2>排行榜</h2>
+<p>下面是各来源平台自己的排行榜,每个来源只列总榜前 100。它们反映的是各站读者的访问或下载热度,不是本站的评选,也不等于文学价值。</p>
+<p class="rank-jump">${data.charts.map((c) => `<a href="#${esc(c.source)}">${esc(c.heading)}</a>`).join(' · ')}</p>
+${sections}
+</main>
+</div>`;
+  return layout({ title: `排行榜 — ${CONFIG.siteTitle}`, content });
 }
 
 // ---------- 构建 ----------
@@ -411,6 +468,11 @@ function main() {
   fs.writeFileSync(path.join(SITE_DIR, 'index.html'), buildIndexPage(works));
   fs.mkdirSync(path.join(SITE_DIR, 'sources'), { recursive: true });
   fs.writeFileSync(path.join(SITE_DIR, 'sources', 'index.html'), buildSourcesPage());
+  const rankingsPage = buildRankingsPage(works);
+  if (rankingsPage) {
+    fs.mkdirSync(path.join(SITE_DIR, 'rankings'), { recursive: true });
+    fs.writeFileSync(path.join(SITE_DIR, 'rankings', 'index.html'), rankingsPage);
+  }
   const about = buildAboutPage();
   if (about) {
     fs.mkdirSync(path.join(SITE_DIR, 'about'), { recursive: true });

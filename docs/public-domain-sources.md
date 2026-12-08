@@ -373,6 +373,7 @@ module.exports = {
 | 青空文库 | 遍历作品索引(47 个假名入口及其分页),得到全部书名、作者、译者与卡片编号 | 每 8 秒 1 次 |
 | Faded Page | 翻完全部书目列表(37 页,9232 本,自带年份) | 每 5 秒 1 次 |
 | 核验候选 | 用 Wikidata 交叉核对卒年与出版年,在本地目录快照里定位来源 | 每 3 秒 1 次 |
+| 来源榜单 | Gutenberg 近 30 天榜、Standard Ebooks 人气排序、青空文库 2022 年访问榜(该榜已停更)、Faded Page 累计下载榜与获奖书单,以及目录中各书的累计下载量 | 每 5–6 秒 1 次 |
 
 每 15 次请求休息 1 分钟;单次运行最长 3 小时。进度写入 `data/catalogs/journal.log`,断点存于 `data/catalogs/job-state.json`。
 
@@ -383,6 +384,10 @@ touch data/catalogs/STOP          # 停止(当前请求结束后停下并保存�
 tail -f data/catalogs/journal.log # 看进度
 node scripts/catalog.js build     # 重新生成 catalog/INDEX.md
 ```
+
+**来源榜单**
+
+各来源的排行榜快照存于 `data/catalogs/rankings/`,`node scripts/catalog.js rankings` 查看,索引页的"热度 / 榜单"栏与 `catalog/RANKINGS.md` 据此生成。Gutenberg 只提供近 30 天榜,没有总榜;青空文库的访问榜停在 2022 年 12 月;Faded Page 有自 2015 年起的累计下载榜和八份获奖、经典书单。榜单只反映各站读者的访问热度。
 
 **每部书的状态**
 

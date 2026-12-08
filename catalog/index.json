@@ -57,6 +57,11 @@
    "status": "pd",
    "basis": "出版年 1925 ≤ 1930;作者卒年 1940,中国卒后 50 年",
    "availableYear": 2021
+  },
+  "popularity": {
+   "pgDownloads": 50662,
+   "pgRank30": 12,
+   "seRank": 11
   }
  },
  {
@@ -129,6 +134,10 @@
    "status": "pd",
    "basis": "出版年 1896 ≤ 1930;作者卒年 1898,中国卒后 50 年",
    "availableYear": 1992
+  },
+  "popularity": {
+   "seRank": 1232,
+   "pgDownloads": 1418
   }
  },
  {
@@ -198,6 +207,9 @@
    "status": "pd",
    "basis": "出版年 1917 ≤ 1930;作者卒年 1952,中国卒后 50 年",
    "availableYear": 2013
+  },
+  "popularity": {
+   "pgDownloads": 642
   }
  },
  {
@@ -269,6 +281,9 @@
    "status": "pd",
    "basis": "出版年 1915 ≤ 1930;作者卒年 1957,中国卒后 50 年",
    "availableYear": 2011
+  },
+  "popularity": {
+   "pgDownloads": 1136
   }
  },
  {
@@ -326,7 +341,8 @@
    "status": "pd",
    "basis": "出版年 1923 ≤ 1930;作者卒年 1967,中国卒后 50 年",
    "availableYear": 2019
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "home-to-harlem",
@@ -383,7 +399,8 @@
    "status": "pd",
    "basis": "出版年 1928 ≤ 1930;作者卒年 1948,中国卒后 50 年",
    "availableYear": 2024
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "banjo",
@@ -440,7 +457,8 @@
    "status": "pd",
    "basis": "出版年 1929 ≤ 1930;作者卒年 1948,中国卒后 50 年",
    "availableYear": 2025
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "hazard-of-new-fortunes",
@@ -497,7 +515,8 @@
    "status": "pd",
    "basis": "出版年 1890 ≤ 1930;作者卒年 1920,中国卒后 50 年",
    "availableYear": 1986
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "conjure-woman",
@@ -554,7 +573,8 @@
    "status": "pd",
    "basis": "出版年 1899 ≤ 1930;作者卒年 1932,中国卒后 50 年",
    "availableYear": 1995
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "marrow-of-tradition",
@@ -611,7 +631,8 @@
    "status": "pd",
    "basis": "出版年 1901 ≤ 1930;作者卒年 1932,中国卒后 50 年",
    "availableYear": 1997
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "iola-leroy",
@@ -668,7 +689,8 @@
    "status": "pd",
    "basis": "出版年 1892 ≤ 1930;作者卒年 1911,中国卒后 50 年",
    "availableYear": 1988
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "my-brilliant-career",
@@ -725,7 +747,8 @@
    "status": "pd",
    "basis": "出版年 1901 ≤ 1930;作者卒年 1954,中国卒后 50 年",
    "availableYear": 2005
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "getting-of-wisdom",
@@ -782,7 +805,8 @@
    "status": "pd",
    "basis": "出版年 1910 ≤ 1930;作者卒年 1946,中国卒后 50 年",
    "availableYear": 2006
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "crock-of-gold",
@@ -839,7 +863,8 @@
    "status": "pd",
    "basis": "出版年 1912 ≤ 1930;作者卒年 1950,中国卒后 50 年",
    "availableYear": 2008
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "poisoned-chocolates",
@@ -896,7 +921,8 @@
    "status": "pd",
    "basis": "出版年 1929 ≤ 1930;作者卒年 1971,中国卒后 50 年",
    "availableYear": 2025
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "skylark-of-space",
@@ -953,7 +979,8 @@
    "status": "pd",
    "basis": "出版年 1928 ≤ 1930;作者卒年 1965,中国卒后 50 年",
    "availableYear": 2024
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "voyage-to-arcturus",
@@ -1010,7 +1037,8 @@
    "status": "pd",
    "basis": "出版年 1920 ≤ 1930;作者卒年 1945,中国卒后 50 年",
    "availableYear": 2016
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "night-land",
@@ -1067,7 +1095,8 @@
    "status": "pd",
    "basis": "出版年 1912 ≤ 1930;作者卒年 1918,中国卒后 50 年",
    "availableYear": 2008
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "lud-in-the-mist",
@@ -1124,7 +1153,8 @@
    "status": "protected",
    "basis": "作者卒年 1978,中国卒后 50 年",
    "availableYear": 2029
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "elizabeth-german-garden",
@@ -1181,7 +1211,8 @@
    "status": "pd",
    "basis": "出版年 1898 ≤ 1930;作者卒年 1941,中国卒后 50 年",
    "availableYear": 1994
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "new-grub-street",
@@ -1238,7 +1269,8 @@
    "status": "pd",
    "basis": "出版年 1891 ≤ 1930;作者卒年 1903,中国卒后 50 年",
    "availableYear": 1987
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "tarr",
@@ -1295,7 +1327,8 @@
    "status": "pd",
    "basis": "出版年 1918 ≤ 1930;作者卒年 1957,中国卒后 50 年",
    "availableYear": 2014
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "odd-women",
@@ -1352,7 +1385,8 @@
    "status": "pd",
    "basis": "出版年 1893 ≤ 1930;作者卒年 1903,中国卒后 50 年",
    "availableYear": 1989
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "grandissimes",
@@ -1409,7 +1443,8 @@
    "status": "pd",
    "basis": "出版年 1880 ≤ 1930;作者卒年 1925,中国卒后 50 年",
    "availableYear": 1976
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "african-farm",
@@ -1466,7 +1501,8 @@
    "status": "pd",
    "basis": "出版年 1883 ≤ 1930;作者卒年 1920,中国卒后 50 年",
    "availableYear": 1979
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "esther-waters",
@@ -1523,7 +1559,8 @@
    "status": "pd",
    "basis": "出版年 1894 ≤ 1930;作者卒年 1933,中国卒后 50 年",
    "availableYear": 1990
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "bread-givers",
@@ -1580,7 +1617,8 @@
    "status": "pd",
    "basis": "出版年 1925 ≤ 1930;作者卒年 1970,中国卒后 50 年",
    "availableYear": 2021
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "jalna",
@@ -1637,7 +1675,8 @@
    "status": "pd",
    "basis": "出版年 1927 ≤ 1930;作者卒年 1959,中国卒后 50 年",
    "availableYear": 2023
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "richard-mahony",
@@ -1694,7 +1733,8 @@
    "status": "pd",
    "basis": "出版年 1929 ≤ 1930;作者卒年 1946,中国卒后 50 年",
    "availableYear": 2025
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "koya-hijiri",
@@ -1751,7 +1791,8 @@
    "status": "pd",
    "basis": "出版年 1900 ≤ 1930;作者卒年 1939,中国卒后 50 年",
    "availableYear": 1996
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "utajima",
@@ -1808,7 +1849,8 @@
    "status": "pd",
    "basis": "出版年 1910 ≤ 1930;作者卒年 1939,中国卒后 50 年",
    "availableYear": 2006
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "kikai",
@@ -1866,7 +1908,8 @@
    "status": "pd",
    "basis": "出版年 1930 ≤ 1930;作者卒年 1947,中国卒后 50 年",
    "availableYear": 2026
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "nichirin",
@@ -1924,7 +1967,8 @@
    "status": "pd",
    "basis": "出版年 1923 ≤ 1930;作者卒年 1947,中国卒后 50 年",
    "availableYear": 2019
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "gojuno-to",
@@ -1982,7 +2026,8 @@
    "status": "pd",
    "basis": "出版年 1892 ≤ 1930;作者卒年 1947,中国卒后 50 年",
    "availableYear": 1998
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "takekurabe",
@@ -2039,7 +2084,8 @@
    "status": "pd",
    "basis": "出版年 1895 ≤ 1930;作者卒年 1896,中国卒后 50 年",
    "availableYear": 1991
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "nigorie",
@@ -2096,7 +2142,8 @@
    "status": "pd",
    "basis": "出版年 1895 ≤ 1930;作者卒年 1896,中国卒后 50 年",
    "availableYear": 1991
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "shisei",
@@ -2154,7 +2201,8 @@
    "status": "pd",
    "basis": "出版年 1910 ≤ 1930;作者卒年 1965,中国卒后 50 年",
    "availableYear": 2016
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "chino-ashigaru",
@@ -2211,7 +2259,8 @@
    "status": "pd",
    "basis": "出版年 1924 ≤ 1930;作者卒年 1965,中国卒后 50 年",
    "availableYear": 2020
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "maihime",
@@ -2269,7 +2318,8 @@
    "status": "pd",
    "basis": "出版年 1890 ≤ 1930;作者卒年 1922,中国卒后 50 年",
    "availableYear": 1986
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "ude-kurabe",
@@ -2326,7 +2376,8 @@
    "status": "pd",
    "basis": "出版年 1916 ≤ 1930;作者卒年 1959,中国卒后 50 年",
    "availableYear": 2012
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "daibosatsu-toge",
@@ -2383,7 +2434,8 @@
    "status": "pd",
    "basis": "出版年 1913 ≤ 1930;作者卒年 1944,中国卒后 50 年",
    "availableYear": 2009
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "shanhai",
@@ -2441,7 +2493,8 @@
    "status": "protected",
    "basis": "出版年 1932 > 1930",
    "availableYear": 2028
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "shunkinsho",
@@ -2498,7 +2551,8 @@
    "status": "protected",
    "basis": "出版年 1933 > 1930",
    "availableYear": 2029
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "dogura-magura",
@@ -2555,7 +2609,8 @@
    "status": "protected",
    "basis": "出版年 1935 > 1930",
    "availableYear": 2031
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "hashire-merosu",
@@ -2612,7 +2667,8 @@
    "status": "protected",
    "basis": "出版年 1940 > 1930",
    "availableYear": 2036
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "sangetsuki",
@@ -2669,7 +2725,8 @@
    "status": "protected",
    "basis": "出版年 1942 > 1930",
    "availableYear": 2038
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "i-malavoglia",
@@ -2726,7 +2783,8 @@
    "status": "pd",
    "basis": "出版年 1881 ≤ 1930;作者卒年 1922,中国卒后 50 年",
    "availableYear": 1977
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "canne-al-vento",
@@ -2783,7 +2841,8 @@
    "status": "pd",
    "basis": "出版年 1913 ≤ 1930;作者卒年 1936,中国卒后 50 年",
    "availableYear": 2009
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "la-madre",
@@ -2841,7 +2900,8 @@
    "status": "pd",
    "basis": "出版年 1920 ≤ 1930;作者卒年 1936,中国卒后 50 年",
    "availableYear": 2016
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "uno-nessuno-centomila",
@@ -2898,7 +2958,8 @@
    "status": "pd",
    "basis": "出版年 1926 ≤ 1930;作者卒年 1936,中国卒后 50 年",
    "availableYear": 2022
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "coscienza-di-zeno",
@@ -2955,7 +3016,8 @@
    "status": "pd",
    "basis": "出版年 1923 ≤ 1930;作者卒年 1928,中国卒后 50 年",
    "availableYear": 2019
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "piccolo-mondo-antico",
@@ -3012,7 +3074,8 @@
    "status": "pd",
    "basis": "出版年 1895 ≤ 1930;作者卒年 1911,中国卒后 50 年",
    "availableYear": 1991
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "der-nachtsommer",
@@ -3069,7 +3132,8 @@
    "status": "pd",
    "basis": "出版年 1857 ≤ 1930;作者卒年 1868,中国卒后 50 年",
    "availableYear": 1953
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "effi-briest",
@@ -3126,7 +3190,8 @@
    "status": "pd",
    "basis": "出版年 1895 ≤ 1930;作者卒年 1898,中国卒后 50 年",
    "availableYear": 1991
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "juerg-jenatsch",
@@ -3184,7 +3249,8 @@
    "status": "pd",
    "basis": "出版年 1876 ≤ 1930;作者卒年 1898,中国卒后 50 年",
    "availableYear": 1972
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "der-fall-maurizius",
@@ -3241,7 +3307,8 @@
    "status": "pd",
    "basis": "出版年 1928 ≤ 1930;作者卒年 1934,中国卒后 50 年",
    "availableYear": 2024
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "der-weg-ins-freie",
@@ -3298,7 +3365,8 @@
    "status": "pd",
    "basis": "出版年 1908 ≤ 1930;作者卒年 1931,中国卒后 50 年",
    "availableYear": 2004
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "kristin-lavransdatter",
@@ -3355,7 +3423,8 @@
    "status": "pd",
    "basis": "出版年 1922 ≤ 1930;作者卒年 1949,中国卒后 50 年",
    "availableYear": 2018
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "markens-groede",
@@ -3412,7 +3481,8 @@
    "status": "pd",
    "basis": "出版年 1917 ≤ 1930;作者卒年 1952,中国卒后 50 年",
    "availableYear": 2013
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "pan",
@@ -3470,7 +3540,8 @@
    "status": "pd",
    "basis": "出版年 1894 ≤ 1930;作者卒年 1952,中国卒后 50 年",
    "availableYear": 2003
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "doktor-glas",
@@ -3527,7 +3598,8 @@
    "status": "pd",
    "basis": "出版年 1905 ≤ 1930;作者卒年 1941,中国卒后 50 年",
    "availableYear": 2001
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "niels-lyhne",
@@ -3584,7 +3656,8 @@
    "status": "pd",
    "basis": "出版年 1880 ≤ 1930;作者卒年 1886,中国卒后 50 年",
    "availableYear": 1976
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "lalka",
@@ -3642,7 +3715,8 @@
    "status": "pd",
    "basis": "出版年 1890 ≤ 1930;作者卒年 1912,中国卒后 50 年",
    "availableYear": 1986
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "kamen",
@@ -3700,7 +3774,8 @@
    "status": "pd",
    "basis": "出版年 1913 ≤ 1930;作者卒年 1938,中国卒后 50 年",
    "availableYear": 2009
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "tristia",
@@ -3758,7 +3833,8 @@
    "status": "pd",
    "basis": "出版年 1922 ≤ 1930;作者卒年 1938,中国卒后 50 年",
    "availableYear": 2018
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "niebla",
@@ -3816,7 +3892,8 @@
    "status": "pd",
    "basis": "出版年 1914 ≤ 1930;作者卒年 1936,中国卒后 50 年",
    "availableYear": 2010
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "os-maias",
@@ -3873,7 +3950,8 @@
    "status": "pd",
    "basis": "出版年 1888 ≤ 1930;作者卒年 1900,中国卒后 50 年",
    "availableYear": 1984
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "marie-claire",
@@ -3931,7 +4009,8 @@
    "status": "pd",
    "basis": "出版年 1910 ≤ 1930;作者卒年 1937,中国卒后 50 年",
    "availableYear": 2006
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "jardin-des-supplices",
@@ -3988,7 +4067,8 @@
    "status": "pd",
    "basis": "出版年 1899 ≤ 1930;作者卒年 1917,中国卒后 50 年",
    "availableYear": 1995
-  }
+  },
+  "popularity": {}
  },
  {
   "workKey": "eve-future",
@@ -4045,6 +4125,7 @@
    "status": "pd",
    "basis": "出版年 1886 ≤ 1930;作者卒年 1889,中国卒后 50 年",
    "availableYear": 1982
-  }
+  },
+  "popularity": {}
  }
 ]

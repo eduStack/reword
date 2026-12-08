@@ -117,7 +117,7 @@ function parseRdf(xml) {
   );
   const issued = firstMatch(/<dcterms:issued[^>]*>([^<]+)<\/dcterms:issued>/, xml);
   const rights = firstMatch(/<dcterms:rights>([\s\S]*?)<\/dcterms:rights>/, xml);
-  const downloads = firstMatch(/<pgterms:downloads>(\d+)<\/pgterms:downloads>/, xml);
+  const downloads = firstMatch(/<pgterms:downloads[^>]*>(\d+)<\/pgterms:downloads>/, xml);
 
   // 主题词(LCSH);过滤掉国会图书馆分类号(如 "PR4034")
   const subjects = [];

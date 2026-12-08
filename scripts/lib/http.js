@@ -108,16 +108,20 @@ class ProxyAgent extends https.Agent {
   }
 }
 
-function rawRequest(url, headers, timeout) {
+function rawRequest(url, { method = 'GET', headers = {}, body = null, timeout }) {
   return new Promise((resolve, reject) => {
     const proxy = proxyFor(url);
     const isTls = url.protocol === 'https:';
     const options = {
-      method: 'GET',
+      method,
       family: 4,
       timeout,
-      headers: { 'User-Agent': UA, Accept: '*/*', 'Accept-Encoding': 'gzip', ...headers },
+      headers: { 'User-Agent': UA, Accept: '*/*', 'Accept-Encoding': 'gzip', ...headers }
     };
+    if (body != null) {
+      options.headers['Content-Length'] = Buffer.byteLength(body);
+      if (!options.headers['Content-Type']) options.headers['Content-Type'] = 'application/x-www-form-urlencoded';
+    }
     if (isTls) {
       options.agent = proxy ? new ProxyAgent(proxy, timeout) : false;
       options.hostname = url.hostname;
@@ -153,26 +157,34 @@ function rawRequest(url, headers, timeout) {
     });
     req.on('timeout', () => req.destroy(new Error('请求超时')));
     req.on('error', reject);
+    if (body != null) req.write(body);
     req.end();
   });
 }
 
 /**
- * GET,跟随重定向。返回 { status, headers, body }。
+ * 发请求并跟随重定向。返回 { status, headers, body }。
  * 遇到限流(403/429)或 5xx 会等待后重试,重试用尽仍失败则抛错;404 原样返回。
+ * form 传入对象时按 POST 提交表单(application/x-www-form-urlencoded)。
  */
-async function get(urlStr, { headers = {}, tries = 3, timeout = 60000, maxRedirects = 5 } = {}) {
+async function request(urlStr, { headers = {}, tries = 3, timeout = 60000, maxRedirects = 5, method = 'GET', form = null } = {}) {
   let url = new URL(urlStr);
+  const body = form ? new URLSearchParams(form).toString() : null;
   for (let hop = 0; ; hop++) {
     if (hop > maxRedirects) throw new Error('重定向次数过多');
     let res;
     for (let i = 0; ; i++) {
       await throttle();
       try {
-        res = await rawRequest(url, headers, timeout);
+        res = await rawRequest(url, {
+          method: hop === 0 ? method : 'GET',
+          headers,
+          body: hop === 0 ? body : null,
+          timeout
+        });
       } catch (err) {
         if (i >= tries - 1) throw err;
-        await sleep(3000 * (i + 1));
+        await sleep(10000 * (i + 1));
         continue;
       }
       if (res.status === 403 || res.status === 429 || res.status >= 500) {
@@ -190,4 +202,7 @@ async function get(urlStr, { headers = {}, tries = 3, timeout = 60000, maxRedire
   }
 }
 
-module.exports = { get, setRate, UA };
+const get = (url, opts) => request(url, opts);
+const post = (url, form, opts) => request(url, { ...opts, method: 'POST', form });
+
+module.exports = { get, post, request, setRate, UA };
