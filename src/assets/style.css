@@ -251,7 +251,14 @@ table.biblio, table.dl-table { border-collapse: collapse; width: 100%; font-fami
   /* 阅读器:顶栏压成一行,把高度让给正文 */
   :root { --reader-font-size: 17px; }
   .reader-bar { gap: 8px; padding: 6px 10px; flex-wrap: nowrap; }
-  .reader-back { max-width: none; }
+  .reader-back {
+    max-width: none; flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 42px; min-height: 40px; padding: 0 6px;   /* 触控目标 ≥40px */
+    font-size: 1.5rem; line-height: 1; text-decoration: none;
+    border: 1px solid var(--line); border-radius: 4px;
+  }
+  .reader-back:hover { border-color: var(--maroon); }
   .reader-back-title { display: none; }      /* 只留 ‹,书名让位给模式切换 */
   .mode-tabs { flex: 1; min-width: 0; justify-content: center; }
   .mode-tabs button { flex: 1; max-width: 110px; padding: 6px 4px; font-size: 0.9rem; }
