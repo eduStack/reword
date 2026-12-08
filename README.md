@@ -35,6 +35,10 @@ npm run preview   # 本地预览 http://localhost:1314
 
 > 译文版权归 reword 所有,仅供学习交流,以原文为准。
 
+## 规划:多源公有领域接入
+
+Standard Ebooks、Wikisource、青空文库、Faded Page、Gallica、TextGrid、Liber Liber、Project Runeberg 的调研结论、版权规则、候选作品池、架构设计与分阶段方案见 [docs/public-domain-sources.md](docs/public-domain-sources.md)。
+
 ## 目录结构
 
 ```
