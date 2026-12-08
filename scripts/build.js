@@ -294,7 +294,7 @@ function buildDetailPage(w) {
 function buildReaderPage(w) {
   const content = `<div class="reader" data-book-id="${esc(w.id)}" data-book-lang="${esc(w.lang)}">
 <header class="reader-bar">
-  <a class="reader-back" href="${u(`books/${w.id}/`)}">‹ ${esc(w.titleZh || w.title)}</a>
+  <a class="reader-back" href="${u(`books/${w.id}/`)}" aria-label="返回《${esc(w.titleZh || w.title)}》详情页">‹ <span class="reader-back-title">${esc(w.titleZh || w.title)}</span></a>
   <nav class="mode-tabs" id="mode-tabs">
     <button data-mode="en" title="${esc(langName(w.lang))}原文">原文</button>
     ${w.hasZh ? `<button data-mode="zh" title="中文译文">中文</button>
@@ -306,18 +306,18 @@ function buildReaderPage(w) {
     <button id="btn-font-inc" class="tool" title="增大字号">A+</button>
   </div>
 </header>
+<div class="reader-stage">
 <nav id="toc" class="toc" hidden></nav>
 <main id="reader-main" class="reader-main">
   <div id="reader-page" class="reader-page"><p>正在加载…</p></div>
 </main>
+</div>
 <footer class="reader-nav">
+  <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
   <div class="reader-nav-inner">
-    <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
-    <div class="reader-nav-row">
-      <button id="btn-prev" class="btn">上一页</button>
-      <span id="reader-pos" class="tool tool-static">…</span>
-      <button id="btn-next" class="btn btn-primary">下一页</button>
-    </div>
+    <button id="btn-prev" class="btn">上一页</button>
+    <span id="reader-pos" class="tool tool-static">…</span>
+    <button id="btn-next" class="btn btn-primary">下一页</button>
   </div>
 </footer>
 </div>

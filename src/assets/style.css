@@ -142,7 +142,7 @@ table.biblio, table.dl-table { border-collapse: collapse; width: 100%; font-fami
 .reader { display: flex; flex-direction: column; height: 100vh; position: relative; }
 .reader-bar {
   display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-  padding: 8px 16px; border-bottom: 2px solid var(--maroon); background: var(--paper);
+  padding: 6px 16px; border-bottom: 2px solid var(--maroon); background: var(--paper);
 }
 .reader-back { font-family: var(--sans); font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 34vw; }
 .mode-tabs { display: flex; gap: 4px; margin: 0 auto; }
@@ -161,7 +161,7 @@ table.biblio, table.dl-table { border-collapse: collapse; width: 100%; font-fami
 .tool-static { border: none; background: none; color: var(--muted); cursor: default; white-space: nowrap; }
 
 .toc {
-  position: absolute; left: 0; top: 51px; bottom: 80px; width: min(330px, 85vw); z-index: 30;
+  position: absolute; left: 0; top: 0; bottom: 0; width: min(330px, 85vw); z-index: 30;
   background: var(--paper); border-right: 1px solid var(--line); overflow-y: auto; padding: 12px 14px;
   box-shadow: 3px 0 10px rgba(0,0,0,0.12);
 }
@@ -171,8 +171,10 @@ table.biblio, table.dl-table { border-collapse: collapse; width: 100%; font-fami
 .toc li a:hover { background: var(--panel); text-decoration: none; }
 .toc li a.current { color: var(--maroon); font-weight: 700; }
 
+/* 正文区容器:目录抽屉在其中绝对定位,与顶栏/底栏高度解耦 */
+.reader-stage { flex: 1; min-height: 0; position: relative; display: flex; }
 /* 两侧常驻滚动条槽:正文栏与底栏在任何桌面平台都严格同宽同轴(覆盖式滚动条平台自动忽略) */
-.reader-main { flex: 1; overflow-y: auto; padding: 30px 18px 40px; overscroll-behavior: contain; scrollbar-gutter: stable both-edges; }
+.reader-main { flex: 1; overflow-y: auto; padding: 20px 18px 32px; overscroll-behavior: contain; scrollbar-gutter: stable both-edges; }
 .reader-page { max-width: 42em; margin: 0 auto; font-size: var(--reader-font-size); line-height: 1.95; text-align: justify; }
 .reader-page p { margin: 0 0 1em; }
 .reader-page p.heading { font-weight: 700; text-align: center; font-size: 1.12em; margin: 1.5em 0 1.2em; letter-spacing: 0.06em; }
@@ -182,7 +184,8 @@ table.biblio, table.dl-table { border-collapse: collapse; width: 100%; font-fami
 .reader-page p.en.heading-en { text-align: center; margin-bottom: 1.4em; }
 
 .reader-nav {
-  padding: 8px 18px;                      /* 与 .reader-main 的左右内边距一致 */
+  position: relative;                     /* 进度条骑跨上边框定位的基准 */
+  padding: 10px 18px 8px;                 /* 与 .reader-main 的左右内边距一致 */
   border-top: 1px solid var(--line); background: var(--paper);
 }
 .btn {
@@ -194,8 +197,12 @@ table.biblio, table.dl-table { border-collapse: collapse; width: 100%; font-fami
 .btn-primary { background: var(--maroon); border-color: var(--maroon); color: #fff; }
 .btn-primary:hover { background: var(--maroon-dark); }
 .btn:disabled { opacity: 0.45; cursor: default; }
-/* 进度条独占一行,始终与正文栏同宽 */
-.progress { width: 100%; height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; cursor: pointer; }
+/* 进度条骑跨在底栏上边框:与正文栏同宽,但不占独立行高 */
+.progress {
+  position: absolute; top: -4px; left: 18px; right: 18px;
+  max-width: calc(42 * var(--reader-font-size, 18px)); margin-inline: auto;
+  height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; cursor: pointer;
+}
 .progress-bar { height: 100%; width: 0; background: var(--maroon); transition: width 0.15s; }
 
 /* ================================================================
@@ -208,10 +215,6 @@ table.biblio, table.dl-table { border-collapse: collapse; width: 100%; font-fami
   .pg-booktitle { font-size: 1.4rem; }
   .pg-detail { flex-direction: column-reverse; gap: 20px; }
   .pg-detail-cover { flex: 0 0 auto; width: 160px; }
-  .reader-back { max-width: none; order: 1; flex: 1 1 100%; }
-  .mode-tabs { order: 2; margin: 0; }
-  .reader-tools { order: 3; margin-left: auto; }
-  .toc { top: 95px; }
 }
 
 /* ================================================================
@@ -245,25 +248,29 @@ table.biblio, table.dl-table { border-collapse: collapse; width: 100%; font-fami
   .dl-table tr:first-child { display: none; }
   .biblio th { background: var(--panel); }
 
-  /* 阅读器 */
+  /* 阅读器:顶栏压成一行,把高度让给正文 */
   :root { --reader-font-size: 17px; }
-  .reader-bar { gap: 8px; padding: 8px 10px; }
-  .mode-tabs { order: 3; width: 100%; justify-content: center; }
-  .mode-tabs button { flex: 1; max-width: 130px; padding: 7px 8px; font-size: 0.95rem; }
-  .reader-tools { order: 2; }
-  .reader-tools .tool { padding: 5px 9px; }
-  .toc { top: 132px; bottom: 78px; width: min(300px, 88vw); }
-  .reader-main { padding: 18px 14px 28px; }
+  .reader-bar { gap: 8px; padding: 6px 10px; flex-wrap: nowrap; }
+  .reader-back { max-width: none; }
+  .reader-back-title { display: none; }      /* 只留 ‹,书名让位给模式切换 */
+  .mode-tabs { flex: 1; min-width: 0; justify-content: center; }
+  .mode-tabs button { flex: 1; max-width: 110px; padding: 6px 4px; font-size: 0.9rem; }
+  .reader-tools .tool { padding: 5px 8px; }
+  .toc { width: min(300px, 88vw); }
+  .reader-main { padding: 14px 12px 24px; }
   .reader-page { line-height: 1.85; text-align: left; } /* 小屏禁用两端对齐,避免空洞 */
   .reader-page p.en { line-height: 1.65; }
-  .reader-nav { padding: 8px 14px; }    /* 与 .reader-main 一致 */
-  .btn { padding: 9px 13px; font-size: 0.9rem; }
+  .reader-nav { padding: 8px 12px 6px; }  /* 与 .reader-main 一致 */
+  .progress { left: 12px; right: 12px; }
+  .btn { padding: 8px 13px; font-size: 0.9rem; }
   .tool-static { font-size: 0.78rem; }
 }
 
 /* 横屏矮屏手机:阅读器再紧凑一点 */
 @media (max-height: 480px) and (max-width: 900px) {
+  .reader-bar { padding-top: 4px; padding-bottom: 4px; }
   .reader-main { padding-top: 12px; }
+  .reader-nav { padding-top: 6px; padding-bottom: 5px; }
   :root { --reader-font-size: 15px; }
 }
 
@@ -303,13 +310,13 @@ table.biblio, table.dl-table { border-collapse: collapse; width: 100%; font-fami
   .source-card dd { margin-bottom: 6px; }
 }
 
-/* ---------- 阅读器:进度条 / 翻页栏与正文栏同宽 ---------- */
+/* ---------- 阅读器:翻页栏与正文栏同宽 ---------- */
 .reader-nav-inner {
-  display: flex; flex-direction: column; gap: 6px; width: 100%;
+  display: flex; align-items: center; gap: 12px; width: 100%;
   max-width: calc(42 * var(--reader-font-size, 18px)); margin: 0 auto;
 }
-.reader-nav-row { display: flex; align-items: center; gap: 12px; width: 100%; }
-.reader-nav-row .tool-static { margin: 0 auto; }  /* 页码居中,两侧按钮靠两边 */
+.reader-nav-inner .tool-static { margin: 0 auto; }  /* 页码居中,两侧按钮靠两边 */
+.reader-nav .btn { padding: 8px 16px; }
 
 /* ---------- 排行榜页 ---------- */
 .rank-jump { font-family: var(--sans); font-size: 0.95rem; }
@@ -330,7 +337,6 @@ table.rank .c-count { text-align: right; font-variant-numeric: tabular-nums; whi
   background: var(--maroon); color: #fff; font-family: var(--sans); font-size: 0.72rem; vertical-align: 1px;
 }
 @media (max-width: 560px) {
-  .reader-nav-row { gap: 8px; }
   table.rank th, table.rank td { padding: 6px 6px; }
   table.rank .c-by { display: none; }
 }
