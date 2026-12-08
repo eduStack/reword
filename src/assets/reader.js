@@ -32,9 +32,11 @@
   var current = 0;
 
   function pageChars() {
-    if (mode === 'zh') return 2600;
-    if (mode === 'both') return 5200;
-    return 7000;
+    // 窄屏每页放更少的字,减少单页滚动量
+    var narrow = window.innerWidth < 640;
+    if (mode === 'zh') return narrow ? 2000 : 2600;
+    if (mode === 'both') return narrow ? 4200 : 5200;
+    return narrow ? 5500 : 7000;
   }
 
   // ---------- 数据加载 ----------
