@@ -264,3 +264,39 @@ table.biblio, table.dl-table { border-collapse: collapse; width: 100%; font-fami
   .reader-main { padding-top: 12px; }
   :root { --reader-font-size: 15px; }
 }
+
+/* ---------- 原文—中文体系:新增元素 ---------- */
+.pg-book-native { display: block; font-family: var(--serif); font-size: 0.88rem; font-weight: 400; color: var(--muted); }
+.pg-bookauthor { color: var(--muted); margin: -8px 0 18px; font-size: 1rem; }
+.read-mode small { line-height: 1.4; }
+.pg-content p { line-height: 1.75; }
+.attr { font-family: var(--sans); font-size: 0.9rem; padding-left: 1.2em; }
+.attr li { margin: 0.3em 0; }
+
+.source-card { border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+.source-card h3 {
+  margin: 0 0 10px; font-size: 1.1rem; color: var(--maroon);
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.source-card dl { display: grid; grid-template-columns: 5.5em 1fr; gap: 4px 12px; margin: 0; font-family: var(--sans); font-size: 0.9rem; }
+.source-card dt { color: var(--muted); }
+.source-card dd { margin: 0; overflow-wrap: anywhere; }
+.status {
+  display: inline-block; padding: 1px 10px; border-radius: 999px;
+  font-family: var(--sans); font-size: 0.78rem; font-weight: 400;
+  background: var(--panel); border: 1px solid var(--line); color: var(--ink);
+}
+.status-on { background: var(--maroon); border-color: var(--maroon); color: #fff; }
+
+/* 日文、中文等原文的排版 */
+.reader-page[lang="ja"], .reader-page[lang="zh"] {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif CJK SC", "Songti SC", serif;
+  line-break: strict; word-break: break-word; overflow-wrap: anywhere;
+}
+.reader-page[lang="ja"] p.en, .reader-page[lang="ja"] p.zh { text-align: justify; }
+
+@media (max-width: 560px) {
+  .source-card { padding: 12px 14px; }
+  .source-card dl { grid-template-columns: 1fr; gap: 0; }
+  .source-card dd { margin-bottom: 6px; }
+}

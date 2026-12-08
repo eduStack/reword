@@ -131,10 +131,11 @@ img.cover{display:block;max-width:80%;margin:1em auto;}
 `;
 
 // ---------- TXT ----------
-function buildTxt({ title, author, paragraphs, zh }) {
+function buildTxt({ title, originalTitle, author, paragraphs, zh }) {
   const { front, sections } = splitSections(paragraphs);
   const out = [];
   out.push(title);
+  if (originalTitle && originalTitle !== title) out.push(originalTitle);
   out.push('作者:' + author);
   out.push('中文译本 · reword');
   out.push('');
@@ -157,7 +158,7 @@ function buildTxt({ title, author, paragraphs, zh }) {
 }
 
 // ---------- EPUB ----------
-function buildEpub({ id, title, author, paragraphs, zh, cover }) {
+function buildEpub({ id, title, originalTitle, author, paragraphs, zh, cover }) {
   const { front, sections } = splitSections(paragraphs);
   const uid = `reword-${id}-zh`;
   const files = []; // [{name, data(Buffer)}]
@@ -167,7 +168,7 @@ function buildEpub({ id, title, author, paragraphs, zh, cover }) {
   let playOrder = 2;
 
   const frontBody =
-    `<h1>${esc(title)}</h1>\n<p class="noindent note">${esc(author)}</p>\n` +
+    `<h1>${esc(title)}</h1>\n${originalTitle && originalTitle !== title ? `<p class="noindent note">${esc(originalTitle)}</p>\n` : ''}<p class="noindent note">${esc(author)}</p>\n` +
     (cover ? '<img class="cover" src="images/cover.jpg" alt="cover"/>\n' : '') +
     `<p class="note">中文译本 · reword</p>`;
   files.push({ name: 'OEBPS/title.xhtml', data: Buffer.from(xhtmlDoc(title, frontBody), 'utf8') });

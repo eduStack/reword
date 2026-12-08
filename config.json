@@ -1,6 +1,6 @@
 {
   "siteTitle": "reword",
-  "siteTagline": "公有领域经典图书 · 中英对照阅读",
+  "siteTagline": "公有领域图书 · 原文—中文对照",
   "basePath": "/",
   "books": [
     { "id": 64317, "t": "Great Gatsby" }

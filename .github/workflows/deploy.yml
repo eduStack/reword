@@ -26,13 +26,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: 抓取书目数据
-        run: node scripts/fetch.js
-
-      - name: 切分段落(翻译与阅读共用的对齐基准)
-        run: node scripts/segment.js
-
-      - name: 构建站点(仓库绑定自定义域名 reword.page,按根路径构建)
+      - name: 构建站点(作品数据已在仓库内,构建不联网)
         run: node scripts/build.js --base=/
 
       - name: 上传站点产物

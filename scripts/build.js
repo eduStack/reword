@@ -1,114 +1,202 @@
 /**
- * build.js — 用 data/ 里的书目数据生成纯静态网站到 site/
+ * build.js — 用仓库内的作品数据生成静态站点(构建不联网)
  *
  * 用法: node scripts/build.js [--base=/reword/]
  *
- * 页面结构(仿 Project Gutenberg 经典版式):
- *   index.html               首页:搜索 + 最新发布书目列表
- *   books/<id>/index.html    图书详情:书目记录表 + 在线阅读入口 + 下载
- *   read/<id>/index.html     在线阅读器:原文 / 译文 / 双语对照三种模式
+ * 输入(均在仓库内):
+ *   works/<id>/meta.json        作品元数据:来源、版权依据、许可、下载链接
+ *   works/<id>/original.json    原文段落 {paragraphs:[{t,h,c}], chapters, stats}
+ *   works/<id>/cover.jpg        封面(可选)
+ *   translations/<id>/chNN.json 中文译文(可选;须与原文逐段对齐)
+ *   src/data/sources.json       "来源"页的数据
+ *   src/pages/about.html        "关于"页的正文片段
+ *   src/assets/*                样式与前端脚本
+ *
+ * 门禁:作品的版权判定不是"美国 ∩ 中国均为公有领域"时,构建直接失败;
+ *       译文段数与原文不一致时同样失败。
+ *
+ * 输出到 site/:
+ *   index.html  sources/index.html  about/index.html
+ *   books/<id>/index.html  read/<id>/index.html
+ *   assets/books/<id>.json  assets/translations/<id>.zh.json  downloads/<id>.{epub,zh.txt}
  */
-const fs = require('fs');
-const path = require('path');
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+const copyright = require('./lib/copyright');
+const { LANG_NAMES } = require('./catalog');
+const { buildEpub, buildTxt } = require('./lib/ebook');
 
 const ROOT = path.join(__dirname, '..');
-const DATA_DIR = path.join(ROOT, 'data');
+const WORKS_DIR = path.join(ROOT, 'works');
+const TRANS_DIR = path.join(ROOT, 'translations');
 const SRC_ASSETS = path.join(ROOT, 'src', 'assets');
+const SRC_DATA = path.join(ROOT, 'src', 'data');
+const SRC_PAGES = path.join(ROOT, 'src', 'pages');
 const SITE_DIR = path.join(ROOT, 'site');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
+const SOURCES = JSON.parse(fs.readFileSync(path.join(SRC_DATA, 'sources.json'), 'utf8'));
 
-// ---------- 参数 ----------
+// ---------- 参数与小工具 ----------
 const baseArg = (process.argv.find((a) => a.startsWith('--base=')) || '').split('=')[1];
-const BASE = normalizeBase(baseArg || CONFIG.basePath || '/');
-
-function normalizeBase(p) {
+const BASE = (() => {
+  const p = baseArg || CONFIG.basePath || '/';
   if (!p || p === '/') return '/';
   return '/' + p.replace(/^\/+|\/+$/g, '') + '/';
-}
-
-// ---------- 小工具 ----------
+})();
+const u = (p) => BASE + p.replace(/^\//, '');
 const esc = (s) =>
   String(s ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+const langName = (code) => LANG_NAMES[code] || code;
 
-const u = (p) => BASE + p.replace(/^\//, '');
+/** 来源的显示名:以中文名为主,拉丁文名放在后面 */
+function sourceLabel(s) {
+  if (!s) return '';
+  return /[一-鿿]/.test(s.nameZh || '') ? `${s.nameZh}(${s.name})` : s.name;
+}
 
-// ---------- 模板 ----------
-function layout({ title, content }) {
+// ---------- 读取作品 ----------
+function loadTranslation(id, expected) {
+  const dir = path.join(TRANS_DIR, id);
+  if (!fs.existsSync(dir)) return [];
+  const parts = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
+  if (!parts.length) return [];
+  const zh = [].concat(...parts.map((f) => readJson(path.join(dir, f))));
+  if (zh.length !== expected) {
+    throw new Error(`译文段数(${zh.length})与原文(${expected})不一致:${id}`);
+  }
+  return zh;
+}
+
+function loadWorks() {
+  const works = [];
+  for (const e of fs.readdirSync(WORKS_DIR, { withFileTypes: true })) {
+    if (!e.isDirectory()) continue;
+    const dir = path.join(WORKS_DIR, e.name);
+    const metaFile = path.join(dir, 'meta.json');
+    if (!fs.existsSync(metaFile)) continue;
+    const m = readJson(metaFile);
+    if (m.published === false) continue;
+    if (m.id !== e.name) throw new Error(`works/${e.name}/meta.json 的 id 应为 "${e.name}",实际是 "${m.id}"`);
+    if (!fs.existsSync(path.join(dir, 'original.json'))) throw new Error(`works/${e.name} 缺少 original.json`);
+
+    const original = readJson(path.join(dir, 'original.json'));
+    if (!Array.isArray(original.paragraphs) || !original.paragraphs.length) {
+      throw new Error(`works/${e.name}/original.json 没有段落`);
+    }
+
+    // 版权门禁:美国与中国须均为公有领域
+    const c = copyright.evaluate({ deathYear: m.authorDeathYear, pubYear: m.pubYear });
+    if (c.status !== 'pd') {
+      throw new Error(`拒绝上线:${m.title} 的版权判定为「${c.status === 'protected' ? '仍受保护' : '信息不全'}」(${c.basis})`);
+    }
+
+    const zh = loadTranslation(m.id, original.paragraphs.length);
+    works.push({
+      ...m,
+      dir,
+      original,
+      zh,
+      hasZh: zh.length > 0,
+      cover: fs.existsSync(path.join(dir, 'cover.jpg')) ? 'jpg' : null,
+      copyright: c
+    });
+  }
+  if (!works.length) throw new Error('works/ 下没有可上线的作品');
+  return works.sort((a, b) => (b.pubYear || 0) - (a.pubYear || 0) || String(a.title).localeCompare(String(b.title)));
+}
+
+// ---------- 页面骨架 ----------
+function layout({ title, content, reader = false }) {
+  const nav = reader
+    ? ''
+    : `<nav class="pg-nav">
+  <a href="${u('')}">书目</a>
+  <a href="${u('sources/')}">来源</a>
+  <a href="${u('about/')}">关于</a>
+</nav>`;
+  const footer = reader
+    ? ''
+    : `<footer class="pg-footer">
+  <div class="wrap">
+    <p><strong>${esc(CONFIG.siteTitle)}</strong> 收录<strong>公有领域</strong>图书,提供原文、中文译文与逐段对照;原文语种不限于英语。</p>
+    <p>原著均属公有领域(按美国与中国中较严者执行)。数字化文本取自 Project Gutenberg、Standard Ebooks、青空文库等来源,许可按来源分别适用;详见<a href="${u('sources/')}">来源</a>一页。译文如与原文有出入,以原文为准。</p>
+  </div>
+</footer>`;
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
+<meta name="description" content="${esc(CONFIG.siteTagline)}">
 <link rel="icon" href="${u('assets/favicon.svg')}" type="image/svg+xml">
 <link rel="stylesheet" href="${u('assets/style.css')}">
 </head>
-<body>
-<header class="pg-header">
+<body${reader ? ' class="reader-body"' : ''}>
+${reader ? '' : `<header class="pg-header">
   <div class="wrap">
     <div class="pg-logo"><a href="${u('')}">${esc(CONFIG.siteTitle)}</a></div>
     <div class="pg-tagline">${esc(CONFIG.siteTagline)}</div>
   </div>
 </header>
+${nav}`}
 ${content}
-<footer class="pg-footer">
-  <div class="wrap">
-    <p><strong>${esc(CONFIG.siteTitle)}</strong> — 本站收录的所有图书均为<strong>公有领域(Public Domain)作品</strong>,原文来源包括 <a href="https://www.gutenberg.org" rel="noopener" target="_blank">Project Gutenberg</a> 等公有领域书目。</p>
-    <p>本站收录公有领域(Public Domain)图书,提供英文原文、中文译文与逐段双语对照阅读。部分英文电子书文件由 gutenberg.org 官方服务器提供。</p>
-  </div>
-</footer>
+${footer}
 </body>
 </html>`;
 }
 
-function searchBox() {
-  return `<form class="pg-search" action="${u('')}" method="get" onsubmit="return false">
-  <input id="search" type="search" placeholder="搜索书名、作者…" autocomplete="off">
-  <button type="submit">搜索</button>
-</form>`;
-}
+const coverSrc = (w) => u(`assets/covers/${w.id}.${w.cover || 'svg'}`);
 
-/** 首页:PG 经典式“最新发布”列表 */
-function buildIndexPage(catalog) {
-  const items = catalog
-    .map((m, i) => {
-      const href = u(`books/${m.id}/`);
-      const dl = `下载:<a href="https://www.gutenberg.org/ebooks/${m.id}.epub.noimages" target="_blank" rel="noopener">英文 EPUB</a> · <a href="https://www.gutenberg.org/ebooks/${m.id}.kf8.images" target="_blank" rel="noopener">Kindle</a> · <a href="https://www.gutenberg.org/cache/epub/${m.id}/pg${m.id}.txt" target="_blank" rel="noopener">英文 TXT</a>${m.hasZh ? ` · <a href="${u(`downloads/${m.id}.epub`)}">中文 EPUB</a> · <a href="${u(`downloads/${m.id}.zh.txt`)}">中文 TXT</a>` : ''}`;
+// ---------- 书目页 ----------
+function buildIndexPage(works) {
+  const items = works
+    .map((w) => {
+      const src = SOURCES.find((s) => s.id === (w.source && w.source.id));
+      const title = w.titleZh && w.titleZh !== w.title ? `${esc(w.titleZh)}<span class="pg-book-native">${esc(w.title)}</span>` : esc(w.title);
+      const links = w.hasZh
+        ? `<a href="${u(`read/${w.id}/`)}?mode=both">对照</a> · <a href="${u(`read/${w.id}/`)}?mode=zh">中文</a> · <a href="${u(`read/${w.id}/`)}?mode=en">原文</a>`
+        : `<a href="${u(`read/${w.id}/`)}?mode=en">阅读原文</a>`;
       return `<li class="pg-book">
-  <span class="pg-book-num">${i + 1}.</span>
-  <a class="pg-book-cover" href="${href}"><img src="${u(`assets/covers/${m.id}.${m.hasCover ? 'jpg' : 'svg'}`)}" alt=""></a>
+  <a class="pg-book-cover" href="${u(`books/${w.id}/`)}"><img loading="lazy" src="${coverSrc(w)}" alt=""></a>
   <span class="pg-book-info">
-    <a class="pg-book-title" href="${href}">${esc(m.title)}</a>
-    <span class="pg-book-author">— ${esc(m.author)}</span>
-    <span class="pg-book-meta">语言:英语 · 编号 #${m.id} · 已附中文全译</span>
-    <span class="pg-book-dl">${dl}</span>
+    <a class="pg-book-title" href="${u(`books/${w.id}/`)}">${title}</a>
+    <span class="pg-book-author">${esc(w.author)}</span>
+    <span class="pg-book-meta">原文:${esc(langName(w.lang))} · 初版 ${w.pubYear} · 来源:${esc(sourceLabel(src))}</span>
+    <span class="pg-book-dl">${links}${w.hasZh ? ` · <a href="${u(`downloads/${w.id}.epub`)}">中文 EPUB</a> · <a href="${u(`downloads/${w.id}.zh.txt`)}">中文 TXT</a>` : ''}</span>
   </span>
 </li>`;
     })
     .join('\n');
 
   const content = `<div class="wrap pg-main">
-<div class="pg-searchbar">${searchBox()}</div>
-<nav class="pg-nav">
-  <a href="${u('')}">最新发布</a>
-  <a href="https://www.gutenberg.org/ebooks/" target="_blank" rel="noopener">Gutenberg 书目</a>
-  <a href="https://www.gutenberg.org/browse/scores/top" target="_blank" rel="noopener">Gutenberg 热门榜</a>
-</nav>
+<div class="pg-searchbar">
+  <form class="pg-search" onsubmit="return false">
+    <input id="search" type="search" placeholder="搜索书名、作者…" autocomplete="off">
+    <button type="submit">搜索</button>
+  </form>
+</div>
 <div class="pg-cols">
   <main class="pg-content">
-    <h2>最新发布</h2>
+    <h2>书目</h2>
     <ul class="pg-booklist">${items}</ul>
-    <h2>关于本站</h2>
-    <p>本站收录<strong>公有领域</strong>经典图书(原文来源包括 Project Gutenberg 等),提供<strong>英文原文、中文全译、逐段双语对照</strong>三种在线阅读方式。</p>
   </main>
   <aside class="pg-side">
-    <h3>在线阅读</h3>
+    <h3>原文—中文</h3>
+    <p>每本书都有原文、中文、对照三种读法,逐段对应,随时切换。</p>
+    <h3>收录范围</h3>
+    <p>只收在美国与中国均已进入公有领域的作品;<a href="${u('about/')}">口径说明</a>。</p>
+    <h3>来源</h3>
     <ul class="pg-sidelinks">
-      ${catalog.map((m) => `<li><a href="${u(`read/${m.id}/?mode=both`)}">${esc(m.title)}<br><small>双语对照</small></a></li>`).join('\n      ')}
+      ${SOURCES.filter((s) => s.on).map((s) => `<li><a href="${u('sources/')}">${esc(sourceLabel(s))}</a></li>`).join('\n      ')}
+      <li><a href="${u('sources/')}">全部来源 ›</a></li>
     </ul>
   </aside>
 </div>
@@ -118,83 +206,98 @@ function buildIndexPage(catalog) {
   return layout({ title: `${CONFIG.siteTitle} — ${CONFIG.siteTagline}`, content });
 }
 
-/** 图书详情页:书目记录 + 三种阅读入口 + 下载表 */
-function buildDetailPage(meta) {
-  const hasZh = !!meta.hasZh; // 由 main() 在合并译文时设置
-  const readBase = u(`read/${meta.id}/`);
+// ---------- 详情页 ----------
+function buildDetailPage(w) {
+  const readBase = u(`read/${w.id}/`);
+  const src = SOURCES.find((s) => s.id === (w.source && w.source.id));
+  const srcUrl = (w.source && w.source.url) || (src && src.url) || '';
+  const lang = langName(w.lang);
+
+  const modes = w.hasZh
+    ? `<a class="read-mode" href="${readBase}?mode=en"><strong>原文</strong><small>${esc(lang)}</small></a>
+      <a class="read-mode" href="${readBase}?mode=zh"><strong>中文</strong><small>与原文逐段对应</small></a>
+      <a class="read-mode read-mode-primary" href="${readBase}?mode=both"><strong>对照</strong><small>中文在上,原文在下</small></a>`
+    : `<a class="read-mode read-mode-primary" href="${readBase}?mode=en"><strong>阅读原文</strong><small>${esc(lang)} · 中文译文准备中</small></a>`;
 
   const biblio = [
-    ['作者', esc(meta.author)],
-    ['书名', esc(meta.title)],
-    ['语言', '英语(附中文全译)'],
-    ['主题', esc(meta.subjects.slice(0, 3).join('; ') || '—')],
-    ['电子书编号', `#${meta.id}`],
-    ['发布日期', esc(meta.year || '—')],
-    ['版权状态', '美国公有领域(Public domain)'],
-    ['下载次数', `${Number(meta.downloads).toLocaleString('zh-CN')}`]
+    ['原文书名', esc(w.title)],
+    w.titleZh && w.titleZh !== w.title ? ['中文书名', esc(w.titleZh)] : null,
+    ['作者', `${esc(w.author)}(卒于 ${w.authorDeathYear})`],
+    ['原文语种', esc(lang)],
+    ['初版', String(w.pubYear)],
+    [
+      '来源',
+      `${srcUrl ? `<a href="${esc(srcUrl)}" target="_blank" rel="noopener">${esc(sourceLabel(src))}</a>` : esc(sourceLabel(src))}${w.source && w.source.ref ? ` · ${esc(w.source.ref)}` : ''}`
+    ],
+    ['版权', `公有领域。${esc(w.copyright.us.basis)};${esc(w.copyright.cn.basis)}。`]
   ]
+    .filter(Boolean)
     .map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`)
     .join('\n');
 
-  const downloads = [
-    ['EPUB(无插图)', `https://www.gutenberg.org/ebooks/${meta.id}.epub.noimages`, '适合大多数阅读器'],
-    ['Kindle', `https://www.gutenberg.org/ebooks/${meta.id}.kf8.images`, 'MOBI/AZW3 格式'],
-    ['Plain Text UTF-8', `https://www.gutenberg.org/cache/epub/${meta.id}/pg${meta.id}.txt`, '纯文本']
-  ]
-    .map(
-      ([label, href, note]) =>
-        `<tr><td><a href="${href}" target="_blank" rel="noopener">${label}</a></td><td>${note}</td><td><a href="${href}" target="_blank" rel="noopener">下载</a></td></tr>`
-    )
-    .join('\n');
+  const tables = [];
+  if (Array.isArray(w.originalDownloads) && w.originalDownloads.length) {
+    const rows = w.originalDownloads
+      .map(([label, href, note]) => `<tr><td><a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a></td><td>${esc(note || '')}</td><td><a href="${esc(href)}" target="_blank" rel="noopener">下载</a></td></tr>`)
+      .join('\n');
+    tables.push(`<h2>原文下载 <small>(由来源平台提供)</small></h2>
+    <table class="dl-table">
+      <tr><th>格式</th><th>说明</th><th></th></tr>
+      ${rows}
+    </table>`);
+  }
+  if (w.hasZh) {
+    tables.push(`<h2>中文译本下载 <small>(TXT 与 EPUB)</small></h2>
+    <table class="dl-table">
+      <tr><th>格式</th><th>说明</th><th></th></tr>
+      <tr><td>EPUB</td><td>含封面与章节目录</td><td><a href="${u(`downloads/${w.id}.epub`)}">下载</a></td></tr>
+      <tr><td>纯文本</td><td>UTF-8</td><td><a href="${u(`downloads/${w.id}.zh.txt`)}">下载</a></td></tr>
+    </table>`);
+  }
+
+  const licenseLines = [
+    w.attribution ? `<li>${esc(w.attribution)}</li>` : '',
+    src ? `<li>来源平台的许可:${esc(sourceLabel(src))} — ${esc(src.license)}。</li>` : '',
+    w.hasZh ? `<li>${esc(w.translationLicense || '中文译文版权归 reword 所有;译文如与原文有出入,以原文为准。')}</li>` : ''
+  ].filter(Boolean).join('\n');
 
   const content = `<div class="wrap pg-main">
-<div class="pg-crumb"><a href="${u('')}">首页</a> &gt; ${esc(meta.title)}</div>
-<h1 class="pg-booktitle">${esc(meta.title)} <span class="pg-booktitle-by">by ${esc(meta.author)}</span></h1>
+<div class="pg-crumb"><a href="${u('')}">书目</a> &gt; ${esc(w.titleZh || w.title)}</div>
+<h1 class="pg-booktitle">${esc(w.titleZh || w.title)}${w.titleZh && w.titleZh !== w.title ? ` <span class="pg-booktitle-by">${esc(w.title)}</span>` : ''}</h1>
+<p class="pg-bookauthor">${esc(w.author)} · 原文:${esc(lang)} · 初版 ${w.pubYear}</p>
 
 <div class="pg-detail">
   <div class="pg-detail-body">
-    <h2>在线阅读</h2>
-    <div class="read-modes">
-      <a class="read-mode" href="${readBase}?mode=en"><strong>英文原文</strong><small>The Great Gatsby, original text</small></a>
-      <a class="read-mode" href="${readBase}?mode=zh"><strong>中文译文</strong><small>中文全译 · 逐段对应</small></a>
-      <a class="read-mode read-mode-primary" href="${readBase}?mode=both"><strong>双语对照</strong><small>左右互照 · 推荐</small></a>
-    </div>
+    <h2>阅读</h2>
+    <div class="read-modes">${modes}</div>
 
-    <h2>书目记录</h2>
+    <h2>书目信息</h2>
     <table class="biblio">${biblio}</table>
 
-    <h2>下载本书 <small>(英文原文,由 gutenberg.org 提供)</small></h2>
-    <table class="dl-table">
-      <tr><th>格式</th><th>说明</th><th></th></tr>
-      ${downloads}
-    </table>
-    ${hasZh ? `<h2>下载中文译本 <small>(由 reword 生成)</small></h2>
-    <table class="dl-table">
-      <tr><th>格式</th><th>说明</th><th></th></tr>
-      <tr><td><a href="${u(`downloads/${meta.id}.epub`)}">EPUB</a></td><td>电子书,含封面与章节目录</td><td><a href="${u(`downloads/${meta.id}.epub`)}">下载</a></td></tr>
-      <tr><td><a href="${u(`downloads/${meta.id}.zh.txt`)}">Plain Text UTF-8</a></td><td>纯文本</td><td><a href="${u(`downloads/${meta.id}.zh.txt`)}">下载</a></td></tr>
-    </table>` : ''}
-    <p class="pg-note">中文译文版权归 reword 所有,仅供学习交流;译文如有疑义,以英文原文为准。</p>
+    ${tables.join('\n')}
+
+    ${(licenseLines && `<h2>来源与许可</h2>
+    <ul class="attr">${licenseLines}</ul>`) || ''}
   </div>
   <div class="pg-detail-cover">
-    <img src="${u(`assets/covers/${meta.id}.${meta.hasCover ? 'jpg' : 'svg'}`)}" alt="${esc(meta.title)} 封面">
-    <a class="pg-readcta" href="${readBase}?mode=both">开始阅读 →</a>
+    <img src="${coverSrc(w)}" alt="${esc(w.title)} 封面">
+    <a class="pg-readcta" href="${readBase}?mode=${w.hasZh ? 'both' : 'en'}">${w.hasZh ? '对照阅读' : '阅读原文'} →</a>
   </div>
 </div>
 </div>`;
 
-  return layout({ title: `${meta.title} by ${meta.author} — ${CONFIG.siteTitle}`, content });
+  return layout({ title: `${w.titleZh || w.title} — ${CONFIG.siteTitle}`, content });
 }
 
-/** 阅读器页 */
-function buildReaderPage(meta) {
-  const content = `<div class="reader" data-book-id="${meta.id}">
+// ---------- 阅读页 ----------
+function buildReaderPage(w) {
+  const content = `<div class="reader" data-book-id="${esc(w.id)}" data-book-lang="${esc(w.lang)}">
 <header class="reader-bar">
-  <a class="reader-back" href="${u(`books/${meta.id}/`)}">‹ ${esc(meta.title)}</a>
+  <a class="reader-back" href="${u(`books/${w.id}/`)}">‹ ${esc(w.titleZh || w.title)}</a>
   <nav class="mode-tabs" id="mode-tabs">
-    <button data-mode="en" title="English original">原文</button>
-    <button data-mode="zh" title="中文译文">译文</button>
-    <button data-mode="both" title="中英对照">双语</button>
+    <button data-mode="en" title="${esc(langName(w.lang))}原文">原文</button>
+    ${w.hasZh ? `<button data-mode="zh" title="中文译文">中文</button>
+    <button data-mode="both" title="逐段对照">对照</button>` : ''}
   </nav>
   <div class="reader-tools">
     <button id="btn-toc" class="tool" title="目录 (T)">目录</button>
@@ -216,100 +319,50 @@ function buildReaderPage(meta) {
 <script>window.READER_BASE = ${JSON.stringify(BASE)};</script>
 <script src="${u('assets/reader.js')}"></script>`;
 
-  return layout({ title: `阅读:${meta.title} — ${CONFIG.siteTitle}`, content });
+  return layout({ title: `阅读:${w.titleZh || w.title} — ${CONFIG.siteTitle}`, content, reader: true });
+}
+
+// ---------- 来源页与关于页 ----------
+function buildSourcesPage() {
+  const cards = SOURCES.map(
+    (s) => `<section class="source-card">
+  <h3>${esc(sourceLabel(s))} <span class="status${s.on ? ' status-on' : ''}">${esc(s.status)}</span></h3>
+  <dl>
+    <dt>地区</dt><dd>${esc(s.region)}</dd>
+    <dt>语种</dt><dd>${esc(s.langs)}</dd>
+    <dt>规模</dt><dd>${esc(s.scale)}</dd>
+    <dt>文本质量</dt><dd>${esc(s.quality)}</dd>
+    <dt>许可</dt><dd>${esc(s.license)}</dd>
+    <dt>获取方式</dt><dd>${esc(s.access)}</dd>
+    <dt>网址</dt><dd><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url.replace(/^https?:\/\//, ''))}</a></dd>
+  </dl>
+</section>`
+  ).join('\n');
+
+  const content = `<div class="wrap pg-main">
+<main class="pg-content">
+<h2>来源</h2>
+<p>reword 的原文取自下列公有领域书目平台,Project Gutenberg 是其中之一。各平台的收录范围、文本质量、许可与获取方式各不相同;每一本书的页面都会注明它取自哪里、依据什么许可。</p>
+<p>接入状态:<strong>已接入</strong>指站内已有取自该平台的书;<strong>目录已建</strong>与<strong>目录入库中</strong>指已在本地建立该书目的索引,尚未接入正文;<strong>已调研</strong>指许可与获取方式已核实;<strong>调研中</strong>指资料尚待补全。</p>
+${cards}
+</main>
+</div>`;
+  return layout({ title: `来源 — ${CONFIG.siteTitle}`, content });
+}
+
+function buildAboutPage() {
+  const file = path.join(SRC_PAGES, 'about.html');
+  if (!fs.existsSync(file)) return null;
+  const frag = fs.readFileSync(file, 'utf8').replace(/\{base\}/g, BASE);
+  const content = `<div class="wrap pg-main">
+<main class="pg-content">
+${frag}
+</main>
+</div>`;
+  return layout({ title: `关于 — ${CONFIG.siteTitle}`, content });
 }
 
 // ---------- 构建 ----------
-function main() {
-  const catalogFile = path.join(DATA_DIR, 'catalog.json');
-  if (!fs.existsSync(catalogFile)) {
-    console.error('找不到 data/catalog.json,请先运行: npm run fetch && npm run segment');
-    process.exit(1);
-  }
-  const catalog = JSON.parse(fs.readFileSync(catalogFile, 'utf8')).filter((m) => m.hasText);
-  if (!catalog.length) {
-    console.error('catalog.json 中没有可用书籍。');
-    process.exit(1);
-  }
-
-  fs.rmSync(SITE_DIR, { recursive: true, force: true });
-
-  // 静态资源
-  fs.mkdirSync(path.join(SITE_DIR, 'assets'), { recursive: true });
-  for (const f of ['style.css', 'catalog.js', 'reader.js', 'favicon.svg']) {
-    fs.copyFileSync(path.join(SRC_ASSETS, f), path.join(SITE_DIR, 'assets', f));
-  }
-
-  // 段落数据与译文
-  fs.mkdirSync(path.join(SITE_DIR, 'assets', 'books'), { recursive: true });
-  fs.mkdirSync(path.join(SITE_DIR, 'assets', 'translations'), { recursive: true });
-  fs.mkdirSync(path.join(SITE_DIR, 'assets', 'covers'), { recursive: true });
-
-  for (const m of catalog) {
-    const bookDir = path.join(DATA_DIR, 'books', String(m.id));
-    const parasFile = path.join(bookDir, 'paras.json');
-    if (!fs.existsSync(parasFile)) {
-      console.error(`缺少 ${parasFile},请先运行 node scripts/segment.js`);
-      process.exit(1);
-    }
-    fs.copyFileSync(parasFile, path.join(SITE_DIR, 'assets', 'books', `${m.id}.json`));
-
-    // 合并译文(若有);译文入库,放在仓库根 translations/ 目录
-    let zh = null;
-    const transDir = path.join(ROOT, 'translations', String(m.id));
-    if (fs.existsSync(transDir)) {
-      const parts = fs.readdirSync(transDir).filter((f) => f.endsWith('.json')).sort();
-      if (parts.length) {
-        zh = [].concat(...parts.map((f) => JSON.parse(fs.readFileSync(path.join(transDir, f), 'utf8'))));
-        const en = JSON.parse(fs.readFileSync(parasFile, 'utf8'));
-        if (zh.length !== en.paragraphs.length) {
-          console.error(`⚠ 译文段落数(${zh.length})与原文(${en.paragraphs.length})不符: #${m.id}`);
-          process.exit(1);
-        }
-        fs.writeFileSync(path.join(SITE_DIR, 'assets', 'translations', `${m.id}.zh.json`), JSON.stringify(zh));
-        m.hasZh = true;
-      }
-    }
-
-    // 生成中文译本下载(TXT + EPUB)
-    if (zh) {
-      const ebook = require('./lib/ebook.js');
-      const { paragraphs } = JSON.parse(fs.readFileSync(parasFile, 'utf8'));
-      const coverBuf = m.hasCover ? fs.readFileSync(path.join(bookDir, 'cover.jpg')) : null;
-      const dlDir = path.join(SITE_DIR, 'downloads');
-      fs.mkdirSync(dlDir, { recursive: true });
-      fs.writeFileSync(path.join(dlDir, `${m.id}.zh.txt`), ebook.buildTxt({ title: m.title, author: m.author, paragraphs, zh }), 'utf8');
-      fs.writeFileSync(path.join(dlDir, `${m.id}.epub`), ebook.buildEpub({ id: m.id, title: m.title, author: m.author, paragraphs, zh, cover: coverBuf }));
-    }
-
-    if (m.hasCover) {
-      fs.copyFileSync(path.join(bookDir, 'cover.jpg'), path.join(SITE_DIR, 'assets', 'covers', `${m.id}.jpg`));
-    } else {
-      fs.writeFileSync(
-        path.join(SITE_DIR, 'assets', 'covers', `${m.id}.svg`),
-        `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="360"><rect width="240" height="360" rx="6" fill="#7a1f1f"/><text x="120" y="190" font-size="20" fill="#f5efe0" text-anchor="middle" font-family="serif">${esc(m.title)}</text></svg>`
-      );
-    }
-  }
-
-  // 页面
-  fs.writeFileSync(path.join(SITE_DIR, 'index.html'), buildIndexPage(catalog));
-  let pages = 1;
-  for (const m of catalog) {
-    fs.mkdirSync(path.join(SITE_DIR, 'books', String(m.id)), { recursive: true });
-    fs.writeFileSync(path.join(SITE_DIR, `books/${m.id}/index.html`), buildDetailPage(m));
-    fs.mkdirSync(path.join(SITE_DIR, 'read', String(m.id)), { recursive: true });
-    fs.writeFileSync(path.join(SITE_DIR, `read/${m.id}/index.html`), buildReaderPage(m));
-    pages += 2;
-  }
-  fs.writeFileSync(path.join(SITE_DIR, '.nojekyll'), '');
-
-  const sizeMB = (dirSize(SITE_DIR) / 1024 / 1024).toFixed(1);
-  console.log(`构建完成:${catalog.length} 本书,${pages} 个页面,站点体积 ${sizeMB} MB`);
-  console.log(`  基础路径: ${BASE === '/' ? '/(根路径)' : BASE}`);
-  console.log(`  本地预览: npm run preview`);
-}
-
 function dirSize(p) {
   let total = 0;
   for (const e of fs.readdirSync(p, { withFileTypes: true })) {
@@ -317,6 +370,57 @@ function dirSize(p) {
     total += e.isDirectory() ? dirSize(full) : fs.statSync(full).size;
   }
   return total;
+}
+
+function main() {
+  const works = loadWorks();
+
+  fs.rmSync(SITE_DIR, { recursive: true, force: true });
+  for (const d of ['assets', 'assets/books', 'assets/translations', 'assets/covers', 'downloads']) {
+    fs.mkdirSync(path.join(SITE_DIR, d), { recursive: true });
+  }
+  for (const f of ['style.css', 'catalog.js', 'reader.js', 'favicon.svg']) {
+    fs.copyFileSync(path.join(SRC_ASSETS, f), path.join(SITE_DIR, 'assets', f));
+  }
+
+  for (const w of works) {
+    const { paragraphs } = w.original;
+    fs.writeFileSync(path.join(SITE_DIR, 'assets', 'books', `${w.id}.json`), JSON.stringify(w.original));
+    if (w.hasZh) {
+      fs.writeFileSync(path.join(SITE_DIR, 'assets', 'translations', `${w.id}.zh.json`), JSON.stringify(w.zh));
+      const common = { title: w.titleZh || w.title, originalTitle: w.title, author: w.author, paragraphs, zh: w.zh };
+      fs.writeFileSync(path.join(SITE_DIR, 'downloads', `${w.id}.zh.txt`), buildTxt(common), 'utf8');
+      const cover = w.cover ? fs.readFileSync(path.join(w.dir, 'cover.jpg')) : null;
+      fs.writeFileSync(path.join(SITE_DIR, 'downloads', `${w.id}.epub`), buildEpub({ id: w.id, ...common, cover }));
+    }
+    if (w.cover) {
+      fs.copyFileSync(path.join(w.dir, 'cover.jpg'), path.join(SITE_DIR, 'assets', 'covers', `${w.id}.jpg`));
+    } else {
+      fs.writeFileSync(
+        path.join(SITE_DIR, 'assets', 'covers', `${w.id}.svg`),
+        `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="360"><rect width="240" height="360" rx="6" fill="#7a1f1f"/><text x="120" y="190" font-size="20" fill="#f5efe0" text-anchor="middle" font-family="serif">${esc(w.titleZh || w.title)}</text></svg>`
+      );
+    }
+
+    fs.mkdirSync(path.join(SITE_DIR, 'books', w.id), { recursive: true });
+    fs.writeFileSync(path.join(SITE_DIR, 'books', w.id, 'index.html'), buildDetailPage(w));
+    fs.mkdirSync(path.join(SITE_DIR, 'read', w.id), { recursive: true });
+    fs.writeFileSync(path.join(SITE_DIR, 'read', w.id, 'index.html'), buildReaderPage(w));
+  }
+
+  fs.writeFileSync(path.join(SITE_DIR, 'index.html'), buildIndexPage(works));
+  fs.mkdirSync(path.join(SITE_DIR, 'sources'), { recursive: true });
+  fs.writeFileSync(path.join(SITE_DIR, 'sources', 'index.html'), buildSourcesPage());
+  const about = buildAboutPage();
+  if (about) {
+    fs.mkdirSync(path.join(SITE_DIR, 'about'), { recursive: true });
+    fs.writeFileSync(path.join(SITE_DIR, 'about', 'index.html'), about);
+  }
+  fs.writeFileSync(path.join(SITE_DIR, '.nojekyll'), '');
+
+  console.log(`构建完成:${works.length} 部作品(${works.filter((w) => w.hasZh).length} 部有中文译文),站点体积 ${(dirSize(SITE_DIR) / 1024 / 1024).toFixed(1)} MB`);
+  console.log(`  基础路径:${BASE === '/' ? '/(根路径)' : BASE}`);
+  for (const w of works) console.log(`  ${w.id}  ${w.title}${w.hasZh ? ' · 有译文' : ''} · ${w.copyright.us.basis};${w.copyright.cn.basis}`);
 }
 
 main();

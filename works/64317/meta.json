@@ -1,0 +1,40 @@
+{
+ "id": "64317",
+ "workKey": "gatsby",
+ "title": "The Great Gatsby",
+ "titleZh": "了不起的盖茨比",
+ "author": "Fitzgerald, F. Scott (Francis Scott)",
+ "authorDeathYear": 1940,
+ "lang": "en",
+ "pubYear": 1925,
+ "subjects": [],
+ "source": {
+  "id": "gutenberg",
+  "ref": "64317",
+  "url": "https://www.gutenberg.org/ebooks/64317"
+ },
+ "originalDownloads": [
+  [
+   "EPUB",
+   "https://www.gutenberg.org/ebooks/64317.epub.noimages",
+   "无插图,适合大多数阅读器"
+  ],
+  [
+   "Kindle",
+   "https://www.gutenberg.org/ebooks/64317.kf8.images",
+   "MOBI / AZW3"
+  ],
+  [
+   "纯文本",
+   "https://www.gutenberg.org/cache/epub/64317/pg64317.txt",
+   "UTF-8"
+  ]
+ ],
+ "attribution": "英文原文取自 Project Gutenberg 第 64317 号电子书,属公有领域。",
+ "copyright": {
+  "policy": "美国 ∩ 中国",
+  "checkedAt": "2026-12-08",
+  "evidence": "出版年 1925(初版);作者卒年 1940(Gutenberg 目录)"
+ },
+ "published": true
+}

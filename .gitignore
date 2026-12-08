@@ -1,5 +1,6 @@
 # 生成产物,不入库
 data/
+!src/data/
 site/
 node_modules/
 

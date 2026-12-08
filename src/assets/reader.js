@@ -6,6 +6,7 @@
   if (!root) return;
 
   var bookId = root.getAttribute('data-book-id');
+  var lang = root.getAttribute('data-book-lang') || 'en';
   var BASE = window.READER_BASE || '/';
 
   var pageEl = document.getElementById('reader-page');
@@ -67,7 +68,8 @@
     if (q) mode = q[1];
     else if (savedMode) mode = savedMode;
     else mode = zhParas ? 'both' : 'en';
-    if (mode === 'zh' && !zhParas) mode = 'en';
+    if (!zhParas && mode !== 'en') mode = 'en';
+    pageEl.setAttribute('lang', lang);
     updateTabs();
 
     buildToc();
@@ -163,19 +165,25 @@
   }
 
   // ---------- 目录 ----------
-  function chapterTitle(n) {
-    var t = '第' + '一二三四五六七八九十'[n - 1] + '章';
-    if (mode !== 'zh') t += ' · Chapter ' + n;
-    return t;
+  var CN_DIGITS = '〇一二三四五六七八九';
+  function cnNum(n) {
+    if (n < 10) return CN_DIGITS[n];
+    var tens = Math.floor(n / 10), ones = n % 10;
+    return (tens > 1 ? CN_DIGITS[tens] : '') + '十' + (ones ? CN_DIGITS[ones] : '');
+  }
+
+  /** 英文章题"Chapter N"显示为"第N章 · Chapter N";其它语种的章题保持原样 */
+  function chapterTitle(c) {
+    if (lang !== 'en') return c.title;
+    var m = /^Chapter\s+(\d+)$/i.exec(c.title);
+    return m ? '第' + cnNum(Number(m[1])) + '章 · Chapter ' + m[1] : c.title;
   }
 
   function buildToc() {
     if (!chapters.length) { btnToc.style.display = 'none'; return; }
     var html = '<h2>目录</h2><ol>';
     chapters.forEach(function (c) {
-      var title = c.title;
-      var m = /^Chapter\s+(\d+)$/i.exec(c.title);
-      if (m) title = chapterTitle(Number(m[1]));
+      var title = chapterTitle(c);
       html += '<li><a href="#" data-i="' + c.i + '">' + esc(title) + '</a></li>';
     });
     html += '</ol>';
