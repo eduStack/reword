@@ -1,0 +1,9 @@
+---
+// Small source link shown after a sentence we wrote. src is a sources.yaml key or a resource id.
+import { cite, type Lang } from '../lib/data';
+import { href } from '../i18n/ui';
+interface Props { src: string; lang: Lang }
+const { src, lang } = Astro.props;
+const c = cite(src, lang);
+---
+<a class="cite" href={c.internal ? href(lang, `resources/${c.url}`) : c.url} target={c.internal ? undefined : '_blank'} rel={c.internal ? undefined : 'noopener noreferrer'} aria-describedby={c.internal ? undefined : 'pwa-external-note'}>{c.text}{!c.internal && ' ↗'}</a>

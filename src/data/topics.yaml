@@ -1,0 +1,158 @@
+# Publication: draft | in-review | published | needs-review. Only published items reach the site.
+# Topic pages: a one-line bottom line, then each authority's position side by side.
+# verdict: agree | differ | single (only one source addresses it)
+# picks: books and guidelines only. research: studies shown as "the research behind it".
+- id: screen-time
+  publicationStatus: published
+  name: { en: "Screen time", zh: "屏幕时间" }
+  teaser: { en: "How much, at what age, and what counts", zh: "看多久、几岁开始、什么算屏幕时间" }
+  status: ready
+  updated: 2026-11-15
+  bottomLine:
+    en: For children under 2, recommendations differ. WHO does not recommend sedentary screen time; the AAP advises avoiding it before 18 months except for video calls, and choosing high-quality content to watch together if introducing it at 18–24 months. For ages 2–5, recommendations generally limit daily viewing to about an hour, with age boundaries and conditions differing by source. For school-age children and teens, WHO advises limiting sedentary time, especially recreational screen use, without a single numerical cap; the AAP recommends consistent family limits, while Australia recommends no more than 2 hours of recreational screen time a day.
+    zh: 2 岁以下，各机构的建议存在差异：WHO 不建议久坐看屏幕；美国儿科学会建议 18 个月前除视频通话外避免，18–24 个月如要接触，应选高质量内容并陪看。2–5 岁的建议通常将每天观看时间限于约 1 小时，具体年龄边界和条件需看各机构原文。学龄儿童和青少年阶段，WHO 建议减少久坐，特别是娱乐性屏幕时间，未给统一时长；美国儿科学会建议制定一致的家庭规则；澳大利亚建议娱乐性屏幕时间每天不超过 2 小时。
+  sources:
+    - name: { en: "World Health Organization", zh: "世界卫生组织" }
+      note: { en: "2019 (under 5), 2020 (5–17)", zh: "2019（5 岁以下）、2020（5–17 岁）" }
+      resource: who-under5-activity-sleep-2019
+      additionalResources: [who-activity-2020]
+    - name: { en: "American Academy of Pediatrics", zh: "美国儿科学会" }
+      note: { en: "Media and Young Minds 2016; Family Media Plan", zh: "2016 政策声明；家庭媒体使用计划" }
+      resource: aap-media-young-minds-2016
+      additionalResources: [aap-family-media-plan]
+    - name: { en: "Australian Government Department of Health", zh: "澳大利亚卫生部" }
+      note: { en: "Linked guidance covers ages 5–17; under-5 recommendations are not recorded here", zh: "链接资料覆盖 5–17 岁；此处未核录 5 岁以下的建议" }
+      url: https://www.health.gov.au/topics/physical-activity-and-exercise/physical-activity-and-exercise-guidelines-for-all-australians/for-children-and-young-people-5-to-17-years
+  rows:
+    - age: { en: "Under 18 months", zh: "18 个月以下" }
+      cells:
+        - { en: "Not recommended", zh: "不建议" }
+        - { en: "Avoid, except video chatting", zh: "除视频通话外避免" }
+        - { en: "Not recorded: linked source covers ages 5–17", zh: "未核录：链接资料面向 5–17 岁" }
+      verdict: agree
+      verdictNote: { en: "WHO and AAP both advise avoidance here; the video-call exception differs", zh: "WHO 和 AAP 此年龄均建议避免，但视频通话的例外不同" }
+    - age: { en: "18 to under 24 months", zh: "18 至不足 24 个月" }
+      cells:
+        - { en: "Not recommended", zh: "不建议" }
+        - { en: "If introduced, choose high-quality programmes and watch together", zh: "如要接触，选高质量节目并陪看" }
+        - { en: "Not recorded: linked source covers ages 5–17", zh: "未核录：链接资料面向 5–17 岁" }
+      verdict: differ
+      verdictNote: { en: "The AAP allows some co-viewing", zh: "美国儿科学会允许少量陪看" }
+    - age: { en: "2 to under 5 years", zh: "2 至不足 5 岁" }
+      cells:
+        - { en: "No more than 1 hour; less is better", zh: "不超过 1 小时，越少越好" }
+        - { en: "1 hour a day of high-quality programmes", zh: "每天 1 小时高质量节目" }
+        - { en: "Not recorded: linked source covers ages 5–17", zh: "未核录：链接资料面向 5–17 岁" }
+      verdict: agree
+      verdictNote: { en: "WHO and AAP are similar; Australia is not compared for this age", zh: "WHO 与 AAP 大体接近；此年龄未比较澳大利亚建议" }
+    - age: { en: "Age 5 (until the 6th birthday)", zh: "5 岁（至 6 岁生日前）" }
+      cells:
+        - { en: "Limit recreational screen time; no number given in the 2020 guidance", zh: "2020 指南建议减少娱乐性屏幕时间，未给具体数字" }
+        - { en: "The 2016 ages 2–5 advice still applies: 1 hour of high-quality programmes, watched together", zh: "仍属 2016 声明的 2–5 岁范围：每天 1 小时高质量节目，成人陪看" }
+        - { en: "No more than 2 hours of recreational screen time a day", zh: "娱乐性屏幕时间每天不超过 2 小时" }
+      verdict: differ
+      verdictNote: { en: "The organisations change age groups at different birthdays", zh: "各机构的年龄分组转换点不同" }
+    - age: { en: "6–17 years", zh: "6–17 岁" }
+      cells:
+        - { en: "Limit recreational screen time; no number given", zh: "减少娱乐性屏幕时间，未给具体数字" }
+        - { en: "Consistent limits set with a family media plan", zh: "用家庭媒体计划定一致的规则" }
+        - { en: "No more than 2 hours of recreational screen time a day", zh: "娱乐性屏幕时间每天不超过 2 小时" }
+      verdict: differ
+      verdictNote: { en: "Only Australia sets a number", zh: "只有澳大利亚给了具体数字" }
+  picks: [who-under5-activity-sleep-2019, aap-media-young-minds-2016, aap-family-media-plan, who-activity-2020]
+  research: [madigan-2020-screen-language, madigan-2019-screen-development, kuhl-2003-foreign-language, orben-2019-wellbeing-tech]
+
+- id: social-media
+  publicationStatus: published
+  name: { en: "Social media", zh: "社交媒体" }
+  teaser: { en: "When to allow it and how to talk about it", zh: "什么时候可以用、怎么和孩子谈" }
+  status: ready
+  updated: 2026-11-15
+  bottomLine:
+    en: Neither advisory sets a starting age. Both say to make a family plan, protect sleep, and teach your child how social media works before they start - with closer adult involvement in the early teens.
+    zh: 两份公告都没有规定开始使用的年龄。它们都建议制定家庭计划、保护睡眠，并在孩子开始使用前教会他们社交媒体是怎么运作的；青春期早期大人要更多参与。
+  sources:
+    - name: { en: "US Surgeon General", zh: "美国卫生总监" }
+      note: { en: "Advisory, 2023", zh: "2023 年公告" }
+      resource: us-surgeon-general-social-media-2023
+    - name: { en: "American Psychological Association", zh: "美国心理学会" }
+      note: { en: "Health advisory, 2023", zh: "2023 年健康建议" }
+      resource: apa-social-media-advisory-2023
+  rows:
+    - age: { en: "Starting age", zh: "开始年龄" }
+      cells:
+        - { en: "No minimum age set", zh: "未规定最低年龄" }
+        - { en: "No minimum age set; depends on maturity and home", zh: "未规定最低年龄，取决于孩子的成熟度和家庭情况" }
+      verdict: agree
+    - age: { en: "Family rules", zh: "家庭规则" }
+      cells:
+        - { en: "Make a family media plan; tech-free zones at home", zh: "制定家庭媒体计划；家里设无设备区域" }
+        - { en: "Adult monitoring in early adolescence (about 10–14)", zh: "青春期早期（约 10–14 岁）由大人监督" }
+      verdict: agree
+    - age: { en: "Sleep", zh: "睡眠" }
+      cells:
+        - { en: "Consider restricting phones, tablets and computers for at least 1 hour before bed and through the night", zh: "考虑在睡前至少 1 小时及整晚限制使用手机、平板和电脑" }
+        - { en: "Protect at least 8 hours; avoid use in the hour before bed", zh: "保证至少 8 小时睡眠；睡前一小时避免使用" }
+      verdict: agree
+      verdictNote: { en: "Both address sleep; their wording and level of detail differ", zh: "双方均涉及睡眠保护，措辞与具体程度不同" }
+    - age: { en: "Before they start", zh: "开始使用之前" }
+      cells:
+        - { en: "Teach them about technology and responsible use", zh: "教孩子了解技术和负责任地使用" }
+        - { en: "Social media literacy training", zh: "学习社交媒体素养" }
+      verdict: agree
+  picks: [us-surgeon-general-social-media-2023, apa-social-media-advisory-2023, aap-family-media-plan]
+  research: [orben-2019-wellbeing-tech]
+
+- id: online-safety
+  publicationStatus: published
+  name: { en: "Online safety", zh: "网络安全" }
+  teaser: { en: "Privacy, strangers, scams and harmful content", zh: "隐私、陌生人、诈骗和有害内容" }
+  status: preparing
+  updated: 2026-11-13
+  picks: [us-surgeon-general-social-media-2023, apa-social-media-advisory-2023]
+
+- id: anxiety-mood
+  publicationStatus: published
+  name: { en: "Anxiety and low mood", zh: "焦虑和情绪低落" }
+  teaser: { en: "Signs to watch for and when to get help", zh: "要留意的信号，以及什么时候求助" }
+  status: preparing
+  updated: 2026-11-13
+  picks: [who-adolescent-mental-health, siegel-brainstorm]
+
+- id: planning-together
+  publicationStatus: published
+  name: { en: "Make a small plan together", zh: "和孩子一起商量一件事" }
+  teaser: { en: "Choose something manageable, talk through a first step, and adjust together.", zh: "选一件小事，一起商量第一步，再根据实际情况调整。" }
+  status: ready
+  updated: "2026-11-17"
+  tags: [communication, self-regulation, learning]
+  bottomLine:
+    en: "Choose one manageable everyday task and invite your child to help decide a next step. Offer support and adjust to their interest; a plan can change. These are editorial practice ideas, not an assessment or a tested intervention."
+    zh: "从一件做得到的日常小事开始，邀请孩子一起商量下一步；按兴趣提供帮助，计划也可以改变。这里是本站整理的实践思路，不是能力评估或经过效果验证的干预。"
+  sections:
+    - id: small-start
+      title: { en: "Start small and share the thinking", zh: "从小事开始，一起想办法" }
+      text:
+        en: "The Harvard activity guide describes remembering information, pausing and changing approach, with support adjusted to the child. Our interpretation is to make a familiar daily task manageable: ask what matters to the child, agree on one next step and help where needed. The specific outing and project examples below are our designs, not Harvard protocols."
+        zh: "哈佛活动指南解释了记住信息、停一停及调整做法，并强调成人根据孩子情况提供帮助。本站据此整理的思路是：从熟悉、做得到的日常任务开始，问问孩子在意什么，商量下一步，需要时提供帮助。下面的出游和项目例子由本站设计，不是哈佛的干预流程。"
+      citations:
+        - src: harvard-executive-function-activities
+          note: { en: "The introduction and age-group sections provide background on adult support and practice; they do not validate these original activities.", zh: "导言与分龄章节为成人支持和实践提供背景，不等于验证了本站设计的活动。" }
+    - id: room-to-adjust
+      title: { en: "A useful plan has room to change", zh: "计划可以调整，也可以暂停" }
+      text:
+        en: "For these editorial activities, drawing, speaking or moving objects can replace writing. Let the child choose whether to join, and take over practical responsibilities that remain yours. If an activity becomes frustrating, simplify it or stop. Free play and rest do not need a plan. The age ranges help choose a starting point; they are not milestones to pass."
+        zh: "在这些本站设计的活动里，可以用画画、说话或摆放物品代替书写。允许孩子选择是否参与，成人仍承担自己的实际责任。遇到挫折时可以简化或停止，自由玩耍和休息无需安排计划。年龄只是选择起点的线索，不是必须通过的成长指标。"
+      citations:
+        - src: harvard-executive-function-activities
+          note: { en: "The guide recommends age-appropriate challenge and adjusting adult help. The choices of format and stopping above are editorial use conditions, not prescribed doses or outcomes.", zh: "指南提供适龄挑战与调整成人帮助的背景；上述表达方式和暂停选择是本站使用条件，不是规定的训练剂量或效果。" }
+  activities:
+    - activity: preschool-outing-plan
+      reason: { en: "For ages 4–5, choose a small part of getting ready together.", zh: "面向4–5岁，一起商量出门准备中的一小部分。" }
+    - activity: weekend-one-choice
+      reason: { en: "For ages 6–11, make one shared choice for a weekend.", zh: "面向6–11岁，一起决定周末的一项安排。" }
+    - activity: small-project-plan
+      reason: { en: "For ages 7–11, agree a manageable first step for a small project.", zh: "面向7–11岁，为一个小项目商量做得到的第一步。" }
+  picks: [harvard-executive-function-activities]
+  research: []
+  tools: []

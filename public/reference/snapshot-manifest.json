@@ -1,0 +1,675 @@
+{
+  "snapshot": "Original exported parenting website, before Astro restoration and editorial redesign",
+  "source": "Edustack preview/",
+  "date": "2026-11-14",
+  "original_html_pages": 126,
+  "original_files": 132,
+  "adaptations": [
+    "Reference notice and directory links",
+    "noindex, nofollow and self canonical",
+    "Isolated localStorage key edustack.reference.profiles.v1",
+    "Updated publication wording and footer links"
+  ],
+  "files": [
+    {
+      "path": "ages/babies/index.html",
+      "original_sha256": "483ccf11429da93213d8b2dc5a0f49d14beb55ce221ce5f01063275c06466f6a",
+      "published_sha256": "b8742fb1b905bb7f501193ebc8922b1f1ba94a13439019724e935dcf99b279ac"
+    },
+    {
+      "path": "ages/index.html",
+      "original_sha256": "14891c2d31d5253547f83ced501e09d4653c42a0a7a82a85f01068d2676201ac",
+      "published_sha256": "69e2b614ea56cd58c98a9db86d9e98550b8be71a92f7a78ef8558bdaa373bc77"
+    },
+    {
+      "path": "ages/preschoolers/index.html",
+      "original_sha256": "dcc0d85f99783e5ea679ba16ae55d0baf894334a0dc9a33f876ea4f455f3e817",
+      "published_sha256": "681ba246d645782f4862a808b7ba25f42ecf69d84ba5f56042f0404587164d1a"
+    },
+    {
+      "path": "ages/school-age/index.html",
+      "original_sha256": "afcd1364e9762000684b7b30017c59ecda44868cc4331ad59b7886e89ed87aa7",
+      "published_sha256": "d76f346a9a98e5359c787204cd8c871030b05c825a1ac53890549450cd541730"
+    },
+    {
+      "path": "ages/teens/index.html",
+      "original_sha256": "568152100b94df644d58a90459d3ad7115c4578743740e89d248641dbd87e851",
+      "published_sha256": "b84544158d542313ddc070fb0e91915fe683bd8415873995a126665987c93d5b"
+    },
+    {
+      "path": "ages/toddlers/index.html",
+      "original_sha256": "ce1680944212d8ad5f54de923aaa47369ce978629fdd0467a06b03991f8cfabb",
+      "published_sha256": "ca5a2a7b1fafdc1c7e07e226b8afe0a033e669835ec5c5ac71ab3ee7073a0e93"
+    },
+    {
+      "path": "assets/Library.astro_astro_type_script_index_0_lang.B80BmmqE.js",
+      "original_sha256": "f5ca9c8dfe478af233874cf0e53f6debba6898eec689fa9272f2f3ef613c9a1a",
+      "published_sha256": "f5ca9c8dfe478af233874cf0e53f6debba6898eec689fa9272f2f3ef613c9a1a"
+    },
+    {
+      "path": "assets/Me.astro_astro_type_script_index_0_lang.CU7EqZ5Z.js",
+      "original_sha256": "3d798c0cbea1556afc09008d443040f4f8c820381d36f5bf86076be6f6a41840",
+      "published_sha256": "3d798c0cbea1556afc09008d443040f4f8c820381d36f5bf86076be6f6a41840"
+    },
+    {
+      "path": "assets/TodayTip.astro_astro_type_script_index_0_lang.c4faZCMf.js",
+      "original_sha256": "75244c3f6ac2d9d642650f3f32263b471d0db8cf02e2dfb20cb6534a071a7156",
+      "published_sha256": "75244c3f6ac2d9d642650f3f32263b471d0db8cf02e2dfb20cb6534a071a7156"
+    },
+    {
+      "path": "assets/client.BE95wwhT.js",
+      "original_sha256": "704b0fe6b6c05c0022df2894e2fc03be3d742048155e73bad675d1aff5febced",
+      "published_sha256": "73197e0e07ec20dd280cedd25e72d4e0e09ca27070573c89904e4f9e4b27af2f"
+    },
+    {
+      "path": "assets/id.Bj4VkBFa.css",
+      "original_sha256": "adedbe7e619e94b8b9d1619ca5e5f6bb2f4d3b989a7f34df27fc231c9d943110",
+      "published_sha256": "adedbe7e619e94b8b9d1619ca5e5f6bb2f4d3b989a7f34df27fc231c9d943110"
+    },
+    {
+      "path": "educators/cai-yuanpei/index.html",
+      "original_sha256": "d3cbf78ac3928fb4f69184602973dd427af8a099f38a2dc98db11fb34cebe7c3",
+      "published_sha256": "9f3f5080ea2fdb825752e27a5d5bf94b6cc0b2652e254d324eb9724814fcedab"
+    },
+    {
+      "path": "educators/confucius/index.html",
+      "original_sha256": "ec3a147da6dd205ad4a5a3a59575316390a8327bacf0ea7d5e28f685337c57b2",
+      "published_sha256": "3479b80d12113cb46bda485f76ad10491b2c0d2e2ce3d035e164b04ecb67a355"
+    },
+    {
+      "path": "educators/dewey/index.html",
+      "original_sha256": "63297eca492929c7b7f3b1cd79b4375bf030f0fefd29d491f5c8b4bc332e588d",
+      "published_sha256": "13f4ea170369167af51bcd470e8fd6bee874dd049884b3def895201d98a9668c"
+    },
+    {
+      "path": "educators/erikson/index.html",
+      "original_sha256": "2fb64bc8fcb53e6ff0d4ac616fdff83912b2d50294cb5a4280a0b310b765e135",
+      "published_sha256": "1ff2673ec870fc818b42c30a847c8181479df72f24e19ad304d4cb4d066c023e"
+    },
+    {
+      "path": "educators/froebel/index.html",
+      "original_sha256": "a3dca021e39087ec5d2d8e699dca59b16fad95a626d76d137f85e264b02b56ab",
+      "published_sha256": "04444bd87d052ab1d37f04945ea8258f430545ce0240207dfbb3f00d54c6ad31"
+    },
+    {
+      "path": "educators/index.html",
+      "original_sha256": "2099908a07032c28fd0b139f8f64b3546b8a7a2a451c2e3247c6c44d11d6a4ab",
+      "published_sha256": "401821b381515b466b68984b7e7b2d330593fd273f5d23a456e6ffb4a63504ee"
+    },
+    {
+      "path": "educators/montessori/index.html",
+      "original_sha256": "c0ff8f39f3d9a7b72f05749d3a6a0acb5116f60a2dd852dda0f069af2683769f",
+      "published_sha256": "d48c998386d27f635692f04ee75a204b056d5008ee7c44622f2e986e0b8f6d36"
+    },
+    {
+      "path": "educators/piaget/index.html",
+      "original_sha256": "7a7ad8f00e10fb1b152ce96a1632c07014db3d776597cc5a3336eef0773c9986",
+      "published_sha256": "4b26fd66cddc7d85dda2a3bf26334d8cf569906216690fd069fe27149b4565f0"
+    },
+    {
+      "path": "educators/rousseau/index.html",
+      "original_sha256": "cfdc6dbed61bee55b6c68237d53fbce8008476a607cf93ffdd6376d097473308",
+      "published_sha256": "041557c437d1ded669758374923b562a46c8c41cee8021109f1d3cd9bbc5cb85"
+    },
+    {
+      "path": "educators/tao-xingzhi/index.html",
+      "original_sha256": "064734ee0ca6a24b44bf9bc5db78a7793b17ff7339b3c16992c3ba59dd60ec14",
+      "published_sha256": "ae24b756bc80e7bf770aaeb2b26f51eb3a738e160972050d369fd4aee39510d3"
+    },
+    {
+      "path": "educators/vygotsky/index.html",
+      "original_sha256": "c2dea7c90fdc467f2b7af58939c547665467fa0a065de2a554797977ef115217",
+      "published_sha256": "2a03b46825f7133f10f14de290b84eb5ee9a40f80bee1497ed99fadb1e2e85d3"
+    },
+    {
+      "path": "favicon.svg",
+      "original_sha256": "b8b9f65339399c03157110a4276af9aef240ab860f43c7a01aa7112bf214ed67",
+      "published_sha256": "b8b9f65339399c03157110a4276af9aef240ab860f43c7a01aa7112bf214ed67"
+    },
+    {
+      "path": "index.html",
+      "original_sha256": "9c80dcec7742c94e152d601bab3a8cff7a4010b1fe39a7b80181d11bc005c250",
+      "published_sha256": "f226022f7386c4114b889aa9b8c8c5eef78f6786a0578a63d59f834872cc998f"
+    },
+    {
+      "path": "library/index.html",
+      "original_sha256": "b6e348105897e69f43136dc3de4c668cb1b114c31e2395cd82ec700afa772cb0",
+      "published_sha256": "2cbc8fd170d42dd1019646e51b6152d52f0431ca7bc83c980eabab9b52a86152"
+    },
+    {
+      "path": "me/index.html",
+      "original_sha256": "e581bed0f53d2ad5f2e6309bb35dd0c1a5417562cf3fc6f62f42347d6959fc12",
+      "published_sha256": "0e6337180b081094f52480175afc4d5c12c53b1a737ec045401e0eaf60986bdc"
+    },
+    {
+      "path": "resources/aap-effective-discipline-2018/index.html",
+      "original_sha256": "766eead6de40d1ec8407608b61dfa1c880db563b8de584576e88a78b30b37398",
+      "published_sha256": "ed50be8c3605ce7a7377126040268a0c57b62ec8c6e4c3ee38f3a90a387cbbc9"
+    },
+    {
+      "path": "resources/aap-family-media-plan/index.html",
+      "original_sha256": "adf604b94897102136bf55f45e6b28f8732561fca734a0b32f66ad659d570992",
+      "published_sha256": "a6740711a1d7dd79567998868d21878fb795e86928ab40cf718a419f82195d8c"
+    },
+    {
+      "path": "resources/aap-media-young-minds-2016/index.html",
+      "original_sha256": "b0987d586026b653b7c6875c8284006dec4f1eba8a6765253425efb4eb470617",
+      "published_sha256": "779fb2588cff22d06db294742ecf4363863abd75686d413d8ff4f36cf3e4ba90"
+    },
+    {
+      "path": "resources/aap-puberty-boys/index.html",
+      "original_sha256": "cb5f168a7539bc1b2e567beaf437610c9982a828507bb079c2d905faa4c0554b",
+      "published_sha256": "d6e339666e8dee63e96d7244cb02874ba3036240eb4b6b9625b811df177fbfd8"
+    },
+    {
+      "path": "resources/aap-puberty-girls/index.html",
+      "original_sha256": "1d2fedc5d097829a042f86a9cf3781cf0ca9f587c60b8b9687dafbaba4c471f2",
+      "published_sha256": "0c0a66b70c4affd5edbbff4f78ce376201f1cdd5e3c13cb769a715d3dc49eddd"
+    },
+    {
+      "path": "resources/aap-safe-sleep/index.html",
+      "original_sha256": "70a613e98cad90301fbd9c4081fb4130d1cf7a5057e394fbf8982f80c062c0e7",
+      "published_sha256": "8e12eec98b517e5d32ddee63a688162e1741ae57dc83b1ca6bb676e85d131795"
+    },
+    {
+      "path": "resources/aasm-sleep-2016/index.html",
+      "original_sha256": "beb6c5633d571c64b652b09849dd5b684c8e805da3ef5980deb3f908724638f7",
+      "published_sha256": "2ebce9f0d95e2b6b7209e9edb83cbb9b269a1b12263eb912977a8c23ae5254b4"
+    },
+    {
+      "path": "resources/alfieri-2011-discovery/index.html",
+      "original_sha256": "eef70e35680f81e7e9816ac359e36bae63b7395e26c584b14b1d18c483988f6c",
+      "published_sha256": "bb0017e4e23f586c4d48c7326d1ffec032db795cf9b4fa16179b45587875c6ce"
+    },
+    {
+      "path": "resources/apa-social-media-advisory-2023/index.html",
+      "original_sha256": "9568865b910d347458c879e88240e0f4d73ff4b558ab2407480d751625ce87bb",
+      "published_sha256": "b97a31919280f236fe3a0e4f9615f30b78963dd3152108871882fc82450099ad"
+    },
+    {
+      "path": "resources/baillargeon-1985-object/index.html",
+      "original_sha256": "eac51a8c258b5f425069dcb2fcf6bc170911b48010b26e71abbfbd5dab08b7d2",
+      "published_sha256": "6d3326e160d1a0be13c49931987f29b63f8365d4764217858f23c86a8ff05cf1"
+    },
+    {
+      "path": "resources/banerjee-2017-tarl/index.html",
+      "original_sha256": "c130dd5e004b596122c573c7ec92d338aac2e5f1c64b84d5097811ab5ef40e13",
+      "published_sha256": "22e6e59f74b91e76104cd4441131524a0fd93b8e0d1dcf09ca32b6098025fa19"
+    },
+    {
+      "path": "resources/cdc-milestones/index.html",
+      "original_sha256": "9797bea3de11e68e6239c08b23b5c47de11176d65541c2ad2d6d2acf24c01dfd",
+      "published_sha256": "ac7652a1fbd728644f48cfbe5031fd338bbedde46272dc8500cd509fbed7b980"
+    },
+    {
+      "path": "resources/dweck-mindset/index.html",
+      "original_sha256": "ef0ab36b5ffd687c8edb464cb345439772f276ef3fd07de59a53d6d4d8fdc74e",
+      "published_sha256": "ef5b9725dbe13aea1254e5dca4ff79be3ce0c9bad9e07614908b95febafc71d1"
+    },
+    {
+      "path": "resources/faber-mazlish-kids/index.html",
+      "original_sha256": "39aabce01358a8ec174e033c4b9f84795dd08cd1cd592da6ff03731c0110d5ae",
+      "published_sha256": "6e10458e9e0cd83cd649a7173129f5e421eaf5779e4c07b20e79f2116cc709f9"
+    },
+    {
+      "path": "resources/faber-mazlish-teens/index.html",
+      "original_sha256": "dbc0053bec1cf02fd454e0705fbcbba0ea6aa988730d0cdf36b9566bf46c45bb",
+      "published_sha256": "dba3136f3763ff7889ed9de668c0fa8387cf029a1be66aeaa534801017fc44a7"
+    },
+    {
+      "path": "resources/gershoff-2016-spanking/index.html",
+      "original_sha256": "78e2b7a0858508816d12ce26432d776f91bb9e3685d06c4579e0307a7c02aafa",
+      "published_sha256": "6c15b5a5ff4bbc0e17d776563939eb6cb3aecf71d65015f5e4e67e63377343a6"
+    },
+    {
+      "path": "resources/gopnik-scientist-in-the-crib/index.html",
+      "original_sha256": "4b697b1a017fb5121738dcaefe47a89a2c8c49dd6a66323ca5e93b24b963eae4",
+      "published_sha256": "c3a8f691d3a7ed4447e36bf8520c8e7d217f3588a30a2e5efac7952ccac06599"
+    },
+    {
+      "path": "resources/kirschner-2006-guidance/index.html",
+      "original_sha256": "51333640da224f49722ce3cf06dc18365adb400aaa9950437547fe72e6b902ca",
+      "published_sha256": "8914708666ae04f1b25a41001c5d77b3e51f1844c45c6b8b5355af7870b80d25"
+    },
+    {
+      "path": "resources/kuhl-2003-foreign-language/index.html",
+      "original_sha256": "e2c3ab6163c5630c3d970b81b4f34885c5ed94ce6fc21c75ffcc9d511757ce0d",
+      "published_sha256": "53e392af7f18442fc80a4faa3230578aa8db778cfeba11ee1fe852914cef58be"
+    },
+    {
+      "path": "resources/lillard-2017-montessori/index.html",
+      "original_sha256": "b1319c78b1ffe8c058f5dc2ded7003bee49164d8d550d5870fb710861f2af710",
+      "published_sha256": "72264e0944534f6feea14818b4d564a658a1747e1438e0f1df4e896f28dec178"
+    },
+    {
+      "path": "resources/madigan-2019-screen-development/index.html",
+      "original_sha256": "24d53800f937348ad03a7e8c34c5323718f64011fa0dfee89560273ba54541d3",
+      "published_sha256": "c47cbaba9dc84668a7f58d42ee58122e1e4c2d9acf6f70c9b8c05623f8f10281"
+    },
+    {
+      "path": "resources/madigan-2020-screen-language/index.html",
+      "original_sha256": "d13a8c388453aec38bf819c1199d3a86bcf24880d81048920cf88054e3c51314",
+      "published_sha256": "a874ea3e05c3f1086f15bf323dc4a4ccb2cd9975210db15698e8467ae62c23e3"
+    },
+    {
+      "path": "resources/meeus-2011-identity/index.html",
+      "original_sha256": "4d07f24da40a68eea5d7f71717f20494731d1fe97b60684fb5dc0adde7dd5b50",
+      "published_sha256": "c2d0a6703eb7e413449bfac0977e77855cfd91ddff8073dc4fc1f77ad82d399e"
+    },
+    {
+      "path": "resources/nurturing-care-framework-2018/index.html",
+      "original_sha256": "7f29414669323e9b0092ad58e4aa7bac8046ded372acd53fa8412b7469615cca",
+      "published_sha256": "fa2165c968f2106dbc5d2f45b5ba65090d1b66d5ede4b2bd8fa91731475a9869"
+    },
+    {
+      "path": "resources/orben-2019-wellbeing-tech/index.html",
+      "original_sha256": "b4d7255537d1b6dc4460e9be71d88a847b1727ef73908feb0f048f6c4ab345c0",
+      "published_sha256": "45979f2ae33c7f581b82702844a96e597b86111776dd0b4b8c3273cca87ee424"
+    },
+    {
+      "path": "resources/randolph-2023-montessori/index.html",
+      "original_sha256": "6cca6312f62e265c1a87ddb52cc448b35b44a7e9463b801046e2aa59b1798ead",
+      "published_sha256": "9f0591ac7cb1462f1ea8b75b3de47c667628b2c532db380ef0339f3ed02b3397"
+    },
+    {
+      "path": "resources/romeo-2018-conversational-turns/index.html",
+      "original_sha256": "2afa7c12a663eac99a231d0d7522b3de10d7b238934b055e7554748dfca1af9f",
+      "published_sha256": "e25cd62492366115c4d1b1de2f683b8aa3173632945f24b348f10d0a4ddd7530"
+    },
+    {
+      "path": "resources/siegel-brainstorm/index.html",
+      "original_sha256": "c99a5397ad6b9af551c0897107d48b41e6fccb9727239d7ae1b3ba7f369cac3f",
+      "published_sha256": "03e3106998e73ccfbf11e6bb73e34debf6c435ec539b29d38bbd4a9687ebd5f1"
+    },
+    {
+      "path": "resources/siegel-whole-brain-child/index.html",
+      "original_sha256": "d3a6a95f2b0ba83f3568bc6db6ab7af027707cb6e9d4cf4fc27d2805936f9237",
+      "published_sha256": "0b96b55d213c045abea27187ea136a6ae2e2211459b601cead3c7b82d9d93d39"
+    },
+    {
+      "path": "resources/sisk-2018-mindset-meta/index.html",
+      "original_sha256": "55f0e9410ad6fabf7f1b56bcfa663bb2c2ff18358bd71aee4083517bebf5d22a",
+      "published_sha256": "d4b8a089d46b6895f603fd4147e5c8526e04db56b0068d75a34a440cab6ac81d"
+    },
+    {
+      "path": "resources/skene-2022-guided-play/index.html",
+      "original_sha256": "f278f785ed09710d2a85dbad6cdb37ea91a05932cf827cd6e9484993a6ae2644",
+      "published_sha256": "dcc25f79a92fd54470a0ae09aec7dc1898d6ccce7408308a0b236b18f2c70dc0"
+    },
+    {
+      "path": "resources/us-surgeon-general-social-media-2023/index.html",
+      "original_sha256": "462b79d54714ff3bf51f190637cba10e586a7c59005859e3186591621f733372",
+      "published_sha256": "7d53b705724e7021d25f46c4f27b2c9d1430d5747919e044863c01499c0dbb78"
+    },
+    {
+      "path": "resources/who-activity-2020/index.html",
+      "original_sha256": "f8e2a2fd5f6a72c90d48eaf2f9f4bcebcf6ada8d3094d5fd5fe09c5d9191109f",
+      "published_sha256": "18f9806544c7b7b24355517244827e4f9e0a00243859870a3663557a73273678"
+    },
+    {
+      "path": "resources/who-adolescent-mental-health/index.html",
+      "original_sha256": "ac72470c880461a5aa17f29973b2eca334575e673f0c1c976ba81f5fb89a64f6",
+      "published_sha256": "edd1814e8d30d82c1834238d1db9a65a6eac9fc5dacfac86ae82efff0649c202"
+    },
+    {
+      "path": "resources/who-complementary-feeding-2023/index.html",
+      "original_sha256": "4cd2e1865d1e5db1519c21248a9779a1d34d043f7cf3ff0a259b1e77175ccabb",
+      "published_sha256": "b0d4b341df3da29b2d7061f995c4cdb95600f82ce56ee9bd072f9152a2e0de0d"
+    },
+    {
+      "path": "resources/who-under5-activity-sleep-2019/index.html",
+      "original_sha256": "09361cd8b7d797cfdfccd1d9f139b0a452bb0a540b74c8a3b9c68ea8a37e352e",
+      "published_sha256": "2114603df26c02570473435f4eddce943ad7fac1cb01749287d17cdf485efaab"
+    },
+    {
+      "path": "resources/wood-1976-scaffolding/index.html",
+      "original_sha256": "8c2cf348226850c18e09927d6154e58514e148c9bb8219241dd35141332a0e44",
+      "published_sha256": "0356a21629d41181bed919e4e1ce08359a5d9e0cde1dc6c25b22efe3bdf54fe3"
+    },
+    {
+      "path": "tools/index.html",
+      "original_sha256": "eb8f1ba9b6a498a9064ca3d107b0472cfdae25305d9750cab3b0a1b64338cd75",
+      "published_sha256": "da1876f31c61f4d0c25fcc2a22e6c3733614b6d0d78a339c9b1f01d7330ad424"
+    },
+    {
+      "path": "topics/anxiety-mood/index.html",
+      "original_sha256": "70656773dbcb4b26003ca3fd589e1ae406d6e9c1c2db5d3237a3a2b15733f186",
+      "published_sha256": "e5e401d0ac10eeb597563d3ce6feead81506a6c5e0baed7f1f0225fcfa0710de"
+    },
+    {
+      "path": "topics/index.html",
+      "original_sha256": "87c3b301da033fa85824717d7f50b1f192db520e812346f77ff1637abeb4e717",
+      "published_sha256": "84eb99156b9b1d4645c6eeb45f3cd50dbf654e1ddd28698de32c7fa3d1c208a1"
+    },
+    {
+      "path": "topics/online-safety/index.html",
+      "original_sha256": "ba43562221e2a205f8a04a3190f32cce0b568efe4f83f5be059e6b661c4e7a47",
+      "published_sha256": "24360b8344a747191450e93e35d22ac820fbcb4fb1874e4fdf21af40f41422ce"
+    },
+    {
+      "path": "topics/screen-time/index.html",
+      "original_sha256": "886fb3ba6bdafa061a14bf94fd76bd146ba414e3287c43784433941317b21119",
+      "published_sha256": "e4e2b1e7bc809cdec2d2a22e3cb03a6b1a750049ec105d8e3af007ee20343d1b"
+    },
+    {
+      "path": "topics/social-media/index.html",
+      "original_sha256": "8448d14cd0363261fb91779d4b9b2a9e0eaa3d679523c65704a006558162ce61",
+      "published_sha256": "0178276aa807610470532f72fb500d32c1fe5009b02ed24f91d312b106e81a87"
+    },
+    {
+      "path": "zh/ages/babies/index.html",
+      "original_sha256": "0370d02c3b1add877c1d114fbc21dd87c7a386cc11bfb696579b66e3dbe3d35b",
+      "published_sha256": "bf1edc0455c24302e7c12b87849257d01a6bcf71d21861b2cce5f3e99662ccd1"
+    },
+    {
+      "path": "zh/ages/index.html",
+      "original_sha256": "82f03b61ed48723df940b7c6f95cf43ac01e86918748edb0305caa5eedd1e3ac",
+      "published_sha256": "657831f428d44f5e8c1e0328b8a7a038360dad1a55ac3d8074e99fb3ed369540"
+    },
+    {
+      "path": "zh/ages/preschoolers/index.html",
+      "original_sha256": "6ac4976be07eb67c0a3a8b77b3df0b0405ecff562769d4779bf92ce82960967d",
+      "published_sha256": "c2b27f7c7ec2bb13578ca63e3d78938280ac962a9884c01104b037fbf9a9e801"
+    },
+    {
+      "path": "zh/ages/school-age/index.html",
+      "original_sha256": "943afbcefe7225f8c9fb8b34d6ae3e2aa5633759c568170e5f9621845208e506",
+      "published_sha256": "63d2156a692b63483c0a2b6d637c24222a70600a1a48bd1ec37cb5eeaa134a1e"
+    },
+    {
+      "path": "zh/ages/teens/index.html",
+      "original_sha256": "04c0bf52f2d9876eeeaeb25f33f39d029980f9430d4703ac859754b47cb7ed01",
+      "published_sha256": "c36a8e1f6f0280b5edda32dff671edc7cec3c0fbd6f9d807ccfef945ed061ffa"
+    },
+    {
+      "path": "zh/ages/toddlers/index.html",
+      "original_sha256": "d84ae20899f101220090f9d119b6013a0697145b69ea99c2531356e99954b550",
+      "published_sha256": "5106b8ed58ba49d0283233fb28af90db3cfe48c2f8996fe75d884168ebee9482"
+    },
+    {
+      "path": "zh/educators/cai-yuanpei/index.html",
+      "original_sha256": "ad2f6108a2b2f5fef02e7c18d33f4cb1ab4cf31923d63a7d1326712c4911ec9c",
+      "published_sha256": "6ea9fd3b2220e85f246dfdddfd1e585d2adefcb55ab38fa000ad70b97a76f34e"
+    },
+    {
+      "path": "zh/educators/confucius/index.html",
+      "original_sha256": "f1244729de181c955eeafe5d2f36a9063145d2ff02cf4ed52c8a386ddb4b0f27",
+      "published_sha256": "73f6436fe863c76ea1dda05f35851b9b18b41a6ba215ae5cc2bf3ec10bf9741e"
+    },
+    {
+      "path": "zh/educators/dewey/index.html",
+      "original_sha256": "8609fcf963f3baa25a036df29fafe80cccf3ee7af5fa77d90e85c2d18af40786",
+      "published_sha256": "1a4b76081d2528170a243d1852871e800ef2aa5149eb073c04a2ada77721c637"
+    },
+    {
+      "path": "zh/educators/erikson/index.html",
+      "original_sha256": "0cfabda53486af2f2746dc3ff09494d79837311c24a58578947d374188bcff26",
+      "published_sha256": "99ef7d6432e8d3a1d61cf8b5e51b6cdcbb62ac7a34c7e2391a1c91f4dbe3e0ec"
+    },
+    {
+      "path": "zh/educators/froebel/index.html",
+      "original_sha256": "f34f58316a92b687a09a07cb7197986a0e217027ea05f88e0225d9bd99295b3f",
+      "published_sha256": "4831da663cb2ab4731bb0c92af88d714144d5ae29207312c2e351e8dbac20c62"
+    },
+    {
+      "path": "zh/educators/index.html",
+      "original_sha256": "c0f84d89013aa8fa9847448209fddf79e7a28858ecf8472bf52a7809468ad19f",
+      "published_sha256": "d163aa4294e5198ab3ec2d1631b39ba8cce5d50c81e605cc96b1d7dcbcf4c993"
+    },
+    {
+      "path": "zh/educators/montessori/index.html",
+      "original_sha256": "2358c5905068769a48a57348bc2dec6d94779c35d683c23e9e588f8ecbb6a696",
+      "published_sha256": "b3664589d53c7753183047a8bfcf8a1e7b9867a9f4eb38306cb9f38e2c07af98"
+    },
+    {
+      "path": "zh/educators/piaget/index.html",
+      "original_sha256": "dcef511aac205a8c1adad4726ffc4582d7f74609725969d5559ebcd02684ca3f",
+      "published_sha256": "620986348834ffeb4a3d33e2e2b9c2292e871ee3d387d151d6f0e42ea7718122"
+    },
+    {
+      "path": "zh/educators/rousseau/index.html",
+      "original_sha256": "f8af41ae4c6c984084500108dd265d7490e5eb21f85b1d0d47243fa1b703bcb9",
+      "published_sha256": "92965185c3ae410443a5d5684c4e2408bb0696c9fffc0cbf2ed22a935d5ba885"
+    },
+    {
+      "path": "zh/educators/tao-xingzhi/index.html",
+      "original_sha256": "24922367d723b20dae35c95e96f1cf9162f57d325ee68a455ceea1448b448c1e",
+      "published_sha256": "1852d42d32701bdaf1e6576ad8438801848d65cced05f7340d46e21330fda49e"
+    },
+    {
+      "path": "zh/educators/vygotsky/index.html",
+      "original_sha256": "9ddedc5d62fa7e9f26b2a17c2111647720fe0fcbececd9e47fec13417b6867cb",
+      "published_sha256": "cc7a17cfd5553b147826a6eadc5952dc0d5f06d28aaf99cfcaa4d00808e4b260"
+    },
+    {
+      "path": "zh/index.html",
+      "original_sha256": "aabba91a44781af95c912a4f0b3b6df32f38094e9210084ef9f7a0a3feb8b96f",
+      "published_sha256": "d93db2203376e525e0220cd39bab515af5764bad73515b9792335d45017a4043"
+    },
+    {
+      "path": "zh/library/index.html",
+      "original_sha256": "708ef76a6a3e7df4d895919c6b609ae16db3c23984778d1903715a669bfabfc3",
+      "published_sha256": "0e05fcb11395418e49491ecb021d887594b25a4f858931d1e76c134a3690d13f"
+    },
+    {
+      "path": "zh/me/index.html",
+      "original_sha256": "2cf24caa47289a5ffc15d4a3e04b25f7b4d2f24e83541cac996dc485f753d2c6",
+      "published_sha256": "13ef1db7e6365ae1261f2079062805c425d8babf096f992335ccb6c8f0dd4070"
+    },
+    {
+      "path": "zh/resources/aap-effective-discipline-2018/index.html",
+      "original_sha256": "f49d5fc2a93113781708468ba2b68fe9dcc3a7abe3866e352dc7860319b401e8",
+      "published_sha256": "eb5245b8b9dc2def308237db3b2c0982d00ed0bee5c1491d423b6e4b5cc62f9f"
+    },
+    {
+      "path": "zh/resources/aap-family-media-plan/index.html",
+      "original_sha256": "17f723999ce0b8e59e36d6c5bd02648cd04227c9be98f5e6c02e864ec18d6f04",
+      "published_sha256": "d73427ef4131641418eea3ccde7f9d553ff79fde41f1bda64733bc45addd5282"
+    },
+    {
+      "path": "zh/resources/aap-media-young-minds-2016/index.html",
+      "original_sha256": "5d80570c78a3a441d000c6c68796d228f081af08a5fca8ba4a185a3705aeab04",
+      "published_sha256": "15fee0cc5152c82a652f3f6672acddefeab4a82cc623211ec34e8920c10c3469"
+    },
+    {
+      "path": "zh/resources/aap-puberty-boys/index.html",
+      "original_sha256": "633e703eeed6681aaf11a9dcb3d72826764bd4a23d115810a7f636b5e28faf1c",
+      "published_sha256": "4c95067edfd2c209716c7d38b3cb8d66d5980326a7c4dd7742d2afd2ff2a8334"
+    },
+    {
+      "path": "zh/resources/aap-puberty-girls/index.html",
+      "original_sha256": "dfea4c039598d60b05ff692e1012ae999058c3a48767c8bedafff563d79eccb0",
+      "published_sha256": "8c682d681e44bbcece05a42a169e85cd5b536b51a8ef567ada915ddcd2907023"
+    },
+    {
+      "path": "zh/resources/aap-safe-sleep/index.html",
+      "original_sha256": "16e0f1f30129a6196f5ba589d2d7c00e75f00807962e091caa52858394053a09",
+      "published_sha256": "148cfd8b0abafaf0e06e45c98cb31745995ad51a700777916c63f531985e9889"
+    },
+    {
+      "path": "zh/resources/aasm-sleep-2016/index.html",
+      "original_sha256": "78ca8b1079bd1fcf0c3013edc846c3cf544f7c8db5558590ff083d1b752075fa",
+      "published_sha256": "55e4a0ea0fb8600527325deb189051300b73ba8142f72af30f79b4bbf1c076fe"
+    },
+    {
+      "path": "zh/resources/alfieri-2011-discovery/index.html",
+      "original_sha256": "67c1b3525b9aef831d6609a0094d5a78283ca7fb8e794c638b6c54dfdced83dd",
+      "published_sha256": "3c7828e42555650afaf12f1fdc824674d86b19201aaf446c51ef2fbca40682da"
+    },
+    {
+      "path": "zh/resources/apa-social-media-advisory-2023/index.html",
+      "original_sha256": "b81592fb2e948ffc211a705735cde4de4d2cb4db4ac46fd8078492711541cc74",
+      "published_sha256": "7c3fb8ee65ee44dfe4f6de3f418179a450bb8d4b3cde23b961082aa07d61133e"
+    },
+    {
+      "path": "zh/resources/baillargeon-1985-object/index.html",
+      "original_sha256": "02c74dc9d29cbe8eb79393d56912b9da99a3e1fc39106a8cf67c290fbc2e946e",
+      "published_sha256": "54bd90e1a5002f5c08556e98654b28911b4723a2c5094e6079d92359edf5ec91"
+    },
+    {
+      "path": "zh/resources/banerjee-2017-tarl/index.html",
+      "original_sha256": "dc22116fcb765963606d7b119801de25ee97e4abc162d458b34e64715b2d97dc",
+      "published_sha256": "fb62abdee628a94dcd7353c7636f023e523d1a8593442b2aa46964487a4adbb7"
+    },
+    {
+      "path": "zh/resources/cdc-milestones/index.html",
+      "original_sha256": "dcc8e6075aa9f5b221002583c6d95ba6944ab5c4418ca21f0c7e3238c9c56798",
+      "published_sha256": "bb9a51a1498f55aa08b6cb645be01b216783c38aef30d5301b9cb7573d7e0cc0"
+    },
+    {
+      "path": "zh/resources/dweck-mindset/index.html",
+      "original_sha256": "e2e306961b8846dc8b6f56f835c9c3ab01824d3d1782050210194d1c2dd7fff7",
+      "published_sha256": "9139dd29095b65035d263c28e052f81aea83ad793a3a2794361dacf43cc2595d"
+    },
+    {
+      "path": "zh/resources/faber-mazlish-kids/index.html",
+      "original_sha256": "3f81ecde72def17fb147be1c749ac8839ad4773a7f91cd8e5aa79069237f5092",
+      "published_sha256": "84a431020485aabace2b8865debd9017b0e55c5812daa369c0ffa492e0b0c571"
+    },
+    {
+      "path": "zh/resources/faber-mazlish-teens/index.html",
+      "original_sha256": "de7732cfdb554d4c89b87dfe2ed0e8a736fed371ce3471e90e74b72e2eb250c2",
+      "published_sha256": "b2caf261033f2915bfd592b4c1be88e285c8fac6d055e923385fe311c388298f"
+    },
+    {
+      "path": "zh/resources/gershoff-2016-spanking/index.html",
+      "original_sha256": "376506148a6ae4f5cfa13085f8f68964ecdb30136f3fec566621183c4907b5f8",
+      "published_sha256": "7f096a617cafda91de760985ded61aae152224b65d0196f35a9943a27c7eaa8d"
+    },
+    {
+      "path": "zh/resources/gopnik-scientist-in-the-crib/index.html",
+      "original_sha256": "a801e35a2e82fa9437bddc7393b7917e063fd3fbbb5119f32d993915cbe58593",
+      "published_sha256": "04d94605679eff1432d7c7859dcd9a6e09dcca393719145c2e1e304b69116178"
+    },
+    {
+      "path": "zh/resources/kirschner-2006-guidance/index.html",
+      "original_sha256": "bb924885b4621f509c1ef670f42f76d91e018b639854655fa8f0f51b4d1d7c46",
+      "published_sha256": "624d62e35dc1118b872f54ad1703d3e1eb4350ce2b5a12f344a2a59f1399a43c"
+    },
+    {
+      "path": "zh/resources/kuhl-2003-foreign-language/index.html",
+      "original_sha256": "73b3623f52f03bd2c45382b23a46fae43b37081dec2217752a37795295b04452",
+      "published_sha256": "7274bd4d79b5382ea98a19604bfd50a25b55dd82bae5f5e57435326fbb8c6cbe"
+    },
+    {
+      "path": "zh/resources/lillard-2017-montessori/index.html",
+      "original_sha256": "5449579e6f8321e4e373bbb4a8364df072e65dde67889d07f517101eeac1ad52",
+      "published_sha256": "a8f9ca3a89ab0fe1d51a7a84f87187ba01e12bcd74af3cff3c30d11b38369bf7"
+    },
+    {
+      "path": "zh/resources/madigan-2019-screen-development/index.html",
+      "original_sha256": "e2513d400017388bf75c28b11f6a16e7b5b97bcf2ccf94132b53e9e43851278a",
+      "published_sha256": "63eac5edd6c8cafa67e3d29fe3c0ff623bf4dc06a9b384f66776a70a393252b6"
+    },
+    {
+      "path": "zh/resources/madigan-2020-screen-language/index.html",
+      "original_sha256": "f5ab74895903b5324020df2cc05c5d3c63cd67ffbe346ba52ec936e792cd3eb0",
+      "published_sha256": "3c5fa1712dcf2d4ab6bc3953e16f17fb69ae22e21595fd3103e1c1eb4c53639d"
+    },
+    {
+      "path": "zh/resources/meeus-2011-identity/index.html",
+      "original_sha256": "efedbe009d660d3fd5b047b5ffc12f172d8810e3b60e8c199cd6562c2ec7ba5e",
+      "published_sha256": "e5f2b6af5920ad878aeebe4c0956ea05dd07810b113f82ff5681a764c5f42dfe"
+    },
+    {
+      "path": "zh/resources/nurturing-care-framework-2018/index.html",
+      "original_sha256": "d2d218fe87e6ca20695d18d899b9a1acc08c2fff83931d6943d61cf767f6d1ac",
+      "published_sha256": "36f257cc40ab36f137a97c33bd090f2e7bdaa36f6c72308a062fc0933afd155a"
+    },
+    {
+      "path": "zh/resources/orben-2019-wellbeing-tech/index.html",
+      "original_sha256": "9afa74de708cfb7e250562e42b5b8633c58f05ecdab74a62e8c136d7a02fa6e5",
+      "published_sha256": "7565e304b1405f974ed07eddcce7c10e09afbde8d6c702050810ec1f01697ccc"
+    },
+    {
+      "path": "zh/resources/randolph-2023-montessori/index.html",
+      "original_sha256": "adf8f0123d1285850c23bf5cfcfcae6b3a9248aa7cbb7e5baefd5a2bf0d3e60f",
+      "published_sha256": "7ffe53c4a38188e1b0daaacc43cb9d931172078a84068f346b32a468afbc16fb"
+    },
+    {
+      "path": "zh/resources/romeo-2018-conversational-turns/index.html",
+      "original_sha256": "ac16e2f1a54281882fecc29e2499adae582ad643c6cdd0f2c10f5a819ffdb662",
+      "published_sha256": "c8a078b43251450d2c6c1d0cdab2b2561bf9492d4e0c8c040577ec7ab65c818c"
+    },
+    {
+      "path": "zh/resources/siegel-brainstorm/index.html",
+      "original_sha256": "b501a47850635320b0a9c59563a889b8ececeeb6a36a4d77060b67e519aba848",
+      "published_sha256": "4bd89c35c098ce4b8a65275902f51e3e79f3008c2f46a8a516c5dc207fe53818"
+    },
+    {
+      "path": "zh/resources/siegel-whole-brain-child/index.html",
+      "original_sha256": "3c279025ea691698b2f2d9660201b5744d3c6aeaaa28a63ea1032ebd06c758d0",
+      "published_sha256": "e08eeb7b2b6bdec1b4024b4033e34b885d6f9ba85fc6194370e0a4b8615d028a"
+    },
+    {
+      "path": "zh/resources/sisk-2018-mindset-meta/index.html",
+      "original_sha256": "cfa8d3d25f986c0d5207b29c2f9876cb1c872c3dd066b0cb6663716e229c2733",
+      "published_sha256": "a7e3f6de7a2c29c004aaa22eaafa6b135695c443437a18371a9bd787edbc756f"
+    },
+    {
+      "path": "zh/resources/skene-2022-guided-play/index.html",
+      "original_sha256": "cbb25bbe6a141ad0574c647efde4d6ac2e7e64a7ca22c717c6fc37bfd6858486",
+      "published_sha256": "b3d5dc533a294fbff91e63e88ca835e3a4d66943dc292eb826194e8e6879888d"
+    },
+    {
+      "path": "zh/resources/us-surgeon-general-social-media-2023/index.html",
+      "original_sha256": "17728465c4cda3a6ca10683ed759d08260eed83a5026461741dde6552994c4d1",
+      "published_sha256": "f8be6505d677b314479883719a2b021f01b342860679687d15e32bad58945649"
+    },
+    {
+      "path": "zh/resources/who-activity-2020/index.html",
+      "original_sha256": "6d939934efdb66bd83c89457c729490fa866371ea6732f59e7a92595232d5366",
+      "published_sha256": "20a02701c2a440ab94c0eee6f9bc5b00faa3276b5aba343bf9a9c0e930627a7f"
+    },
+    {
+      "path": "zh/resources/who-adolescent-mental-health/index.html",
+      "original_sha256": "2761b358d6df4d6ec95b2b6bbed183fa838fa4c01344339f36ae150aafbe72ab",
+      "published_sha256": "6208fd33770b0fe9d1b0b59e51fa2a43584739f23bdcfe9a2b8c79753ba2771c"
+    },
+    {
+      "path": "zh/resources/who-complementary-feeding-2023/index.html",
+      "original_sha256": "300990a7ddb6bcc172c26f08d0f84036d7d642edc25ae1415572b6931ac45df2",
+      "published_sha256": "1bd6f25385c577f6eecc15f903205b826a30a5050801169e73948651f6a91126"
+    },
+    {
+      "path": "zh/resources/who-under5-activity-sleep-2019/index.html",
+      "original_sha256": "4580a92cb4b9b831edd86c1619bf9c5fa04087094257fbb49e1736a65b513fae",
+      "published_sha256": "ff287783f8de1a65b935983664da1b3eaa0cfcc10a0f61d3fc8007052ca8cd91"
+    },
+    {
+      "path": "zh/resources/wood-1976-scaffolding/index.html",
+      "original_sha256": "59e283caa1e382280b292765de68f9b7a036f3e6f00445ddc422e9a87f46536d",
+      "published_sha256": "0c715ec02ef71d8f52ae56b3e26103bfe1e2cda3ce5a295eee7cb4ba9491e46f"
+    },
+    {
+      "path": "zh/tools/index.html",
+      "original_sha256": "6d8f278a55957cc4975471bf8ea259b261ae5293930fd4e4fca952549d024f7f",
+      "published_sha256": "28d6201e3e88d0368d7a2954af275c48b3cb2a56cab0ad54e09fd579822abc53"
+    },
+    {
+      "path": "zh/topics/anxiety-mood/index.html",
+      "original_sha256": "fffeea5622e713f33b4e5b6b0a06c62eb8bc5e22023475fc1917781d21d2cc29",
+      "published_sha256": "8d8a1372d3a410006da29ab421fcb2d0a0f41d800891dc259c91d85564469312"
+    },
+    {
+      "path": "zh/topics/index.html",
+      "original_sha256": "0361b4015bdd61a14e1463b86b8be56644f01ac46580feca125611583ffbcc91",
+      "published_sha256": "1103c994a9e0e0e612dedfc1ccd70595850afb47f1e54aeb6077b5e6e85dd401"
+    },
+    {
+      "path": "zh/topics/online-safety/index.html",
+      "original_sha256": "3b7ee10b4e58c38f7c0ffae7fc77c494a3b14b6f7f466aef16f8e80a221251e5",
+      "published_sha256": "3ec36e4acc47ddf9e064e5b625f778b029388e700f00fc09950c50f427a4e0df"
+    },
+    {
+      "path": "zh/topics/screen-time/index.html",
+      "original_sha256": "e3091bdb6470480c04770c9ce5d32617f31dea1ccc0794e353bb2a15e1caba2b",
+      "published_sha256": "ea70b561fc126f9958138477b7a1f04bfe6d037f88c8885a624ed6d3a72ed09e"
+    },
+    {
+      "path": "zh/topics/social-media/index.html",
+      "original_sha256": "da24f05da8c616de1f54da8e307be1e5227e6dce76e9aceadffa66ff930cb344",
+      "published_sha256": "3cf30b481a1a21a2c5ee33497a606ca444de6824d914bdb9eebbccdfbd0e1b0c"
+    }
+  ]
+}

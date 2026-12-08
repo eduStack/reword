@@ -1,0 +1,150 @@
+# Publication: draft | in-review | published | needs-review. Only published items reach the site.
+# Free learning tools ("what you can do together"). Their own collection also feeds the shared library.
+# Every tool must meet the vetting criteria shown on the Tools page:
+#   free     - core content free, no subscription
+#   noAds    - no advertising found when we last checked
+#   privacy  - a public privacy policy or parents' page (we link it; we do not vouch for it)
+#   backing  - made by a university or non-profit, or publishes research or evaluation (backingUrl)
+# Link checks are scheduled monthly; content, costs and privacy changes need editorial review.
+- id: task-breakdown
+  toolType: browser-tool
+  publicationStatus: published
+  kind: internal
+  route: /tools/task-breakdown/
+  storageKey: edustack.task-breakdown.v1
+  templateSource: task-breakdown
+  name: { en: "Task breakdown", zh: "任务拆分" }
+  minAge: 6
+  maxAge: 11
+  subject: general
+  by: eduStack
+  what: { en: "Turn one everyday task into a short, editable list of steps.", zh: "把一件日常任务整理成一份可以编辑的短步骤清单。" }
+  languages: { en: "English and Chinese", zh: "英文和中文" }
+  backing: { en: "An original eduStack browser tool informed by planning and adult-support guidance.", zh: "eduStack 原创浏览器工具，参考计划和成人支持相关指导。" }
+  topics: [learning, communication]
+  relatedResources: [harvard-executive-function-activities]
+  purpose: { en: "Make a task easier to discuss, adjust and start; it does not assess a child's ability.", zh: "帮助家长和孩子讨论、调整并开始一件事，不评估孩子的能力。" }
+  audience: { en: "Families working on a familiar, low-risk task together. Adults remain responsible for safety and essential items.", zh: "一起处理熟悉、低风险任务的家庭。安全和必需物品始终由成人负责。" }
+  limits: { en: "This is an organising aid, not a treatment, school assessment or guarantee of better self-regulation. Text stays in this browser when saved.", zh: "这是整理任务的辅助工具，不是治疗、学校评估，也不保证改善自我调节。保存后文字留在这台浏览器中。" }
+  access: { en: "Free and runs in the browser. No account is required; saving is optional.", zh: "免费并在浏览器中运行。不需要账号，保存是可选的。" }
+  device: { en: "Works in a modern browser; printing is available.", zh: "可在现代浏览器中使用，并支持打印。" }
+  registration: {"en": "No account is required; any available saving uses this browser’s local storage.", "zh": "无需账号；可用的保存功能使用这台浏览器的本地存储。"}
+  checked: "2026-11-18"
+  verificationStatus: "partial"
+  checkedNote: {"en": "Local code review on 18 November 2026 checked this tool’s browser operation, account-free access and storage/printing paths. This is not a new external-source, clinical-validity or real-device usability review.", "zh": "2026 年 11 月 18 日的本地代码审查核对本工具的浏览器运行、无需账号及保存／打印路径。这不是外部来源现行性、临床有效性或真实设备可用性的新审查。"}
+  free: true
+- { id: khan-academy-kids, toolType: learning-platform, publicationStatus: published, name: Khan Academy Kids, url: "https://www.khanacademy.org/kids", minAge: 2, maxAge: 8, subject: early, by: Khan Academy (non-profit), what: {"en": "Reading, maths and social-emotional activities for young children.", "zh": "面向幼儿的阅读、数学和社交情绪活动。"}, languages: { en: "English, Spanish", zh: 英文、西语 }, privacy: "https://www.khanacademy.org/kids/privacy-policy", backing: { en: "Non-profit; publishes research on learning outcomes", zh: "非营利机构，公开学习效果研究" }, backingUrl: "https://blog.khanacademy.org/research/", topics: ["learning", "language", "emotions"], relatedResources: ["skene-2022-guided-play"], purpose: {"en": "Explore early reading, maths and social-emotional activities.", "zh": "探索早期阅读、数学与社交情绪活动。"}, audience: {"en": "Families choosing activities for children aged 2–8, following the existing editorial age tags.", "zh": "按既有编辑年龄标签，供为 2–8 岁孩子选择活动的家庭参考。"}, access: {"en": "The recorded official description says the app is free, with no ads or subscriptions. Current store availability, costs and regional restrictions could not be reverified.", "zh": "既有官方介绍说明应用免费、无广告、无订阅；当前商店供应、费用及地区限制本次未能重新核验。"}, limits: {"en": "Further reading links explain learning and adult support; they are not evaluations of this particular tool. Check the provider for current access, costs and privacy terms.", "zh": "延伸阅读介绍学习与成人支持，不是对此工具的效果评估。当前访问、费用与隐私条款请向服务方确认。"} , device: {"en": "An app in the existing record. The current supported devices and operating-system versions remain unverified because the official product page returned a JavaScript challenge.", "zh": "既有记录为应用；官方产品页返回 JavaScript 验证页，当前支持的设备与操作系统版本仍待核验。"}, registration: {"en": "Current parent-account and child-profile setup requirements are unverified; check the provider before entering family information.", "zh": "当前家长账号及儿童档案设置要求未完成核验；填写家庭信息前请查看服务方说明。"}, checkedNote: {"en": "Attempted official product and support pages on 18 November 2026. The product page returned a challenge and support returned 403; a blog category page did not establish current app requirements. No completed device, account or privacy check is claimed.", "zh": "2026 年 11 月 18 日尝试官方产品与帮助页；产品页返回验证页，帮助页返回 403，博客分类页不足以确认当前应用要求。不宣称已完成设备、账号或隐私核验。"}, verificationStatus: "unverified", free: null}
+- { id: khan-academy, toolType: learning-platform, publicationStatus: published, name: Khan Academy, url: "https://www.khanacademy.org/", minAge: 6, maxAge: 18, subject: general, by: Khan Academy (non-profit), what: { en: "Courses and practice in maths, science, coding and more, organised by grade.", zh: "按年级组织的数学、科学、编程等课程和练习。" }, languages: { en: Many languages, zh: 多语言 }, privacy: "https://www.khanacademy.org/about/privacy-policy", backing: { en: "Non-profit; publishes research on learning outcomes", zh: "非营利机构，公开学习效果研究" }, backingUrl: "https://blog.khanacademy.org/research/", topics: ["learning"] , purpose: {"en": "Browse lessons and practise school subjects at a chosen level.", "zh": "按选定水平浏览课程并练习学校学科内容。"}, audience: {"en": "Learners and adults choosing subject practice; the 6–18 age tags are editorial browsing guidance, not a platform admission rule.", "zh": "选择学科练习的学习者与成人；6–18 岁标签用于编辑选读，不是平台准入规则。"}, limits: {"en": "Courses do not replace individual teaching or support for learning difficulties. Learning research linked here is background and does not establish that every course suits every child.", "zh": "课程不能替代个别教学或学习困难支持。本页关联研究提供背景，不代表每门课程都适合每个孩子。"}, access: {"en": "The existing record describes free core courses. Current access, optional products and regional availability were not reverified because official pages were blocked.", "zh": "既有记录介绍核心课程免费；因官方页面访问受阻，当前访问、可选产品及地区供应未重新核验。"}, device: {"en": "Current browser and app compatibility remain unverified; the official help article was inaccessible.", "zh": "当前浏览器和应用兼容性仍待核验，官方帮助文章本次无法访问。"}, registration: {"en": "Requirements for viewing, progress saving and child accounts remain unverified; do not assume that all features work without registration.", "zh": "查看内容、保存进度与儿童账号的要求仍待核验，不能假定所有功能无需注册。"}, checkedNote: {"en": "Attempted official about and account/mobile support pages on 18 November 2026. The site returned a challenge and support returned 403; no current device, registration, pricing or privacy verification was completed.", "zh": "2026 年 11 月 18 日尝试官方介绍及账号／移动端帮助页，主站返回验证页，帮助页返回 403；未完成当前设备、注册、费用或隐私核验。"}, verificationStatus: "unverified", free: null}
+- { id: storyweaver, toolType: picture-books, publicationStatus: published, name: StoryWeaver, url: "https://storyweaver.org.in/", minAge: 2, maxAge: 12, subject: reading, by: Pratham Books (non-profit), what: {"en": "Picture books in multiple languages for browsing and shared reading.", "zh": "可浏览及共同阅读的多语言绘本。"}, languages: { en: Many languages, zh: 多语言 }, privacy: "https://storyweaver.org.in/privacy-policy", backing: { en: "Non-profit children's publisher", zh: "非营利儿童出版社" }, backingUrl: "https://storyweaver.org.in/", topics: ["learning", "language"], relatedResources: ["harvard-serve-and-return"], limits: {"en": "Further reading links explain learning and adult support; they are not evaluations of this particular tool. Check the provider for current access, costs and privacy terms.", "zh": "延伸阅读介绍学习与成人支持，不是对此工具的效果评估。当前访问、费用与隐私条款请向服务方确认。"} , purpose: {"en": "Find picture books in different languages for shared reading.", "zh": "寻找不同语言的绘本，用于共同阅读。"}, audience: {"en": "Adults and children choosing books together; select by language, reading level and interest rather than age tags alone.", "zh": "共同选书的成人与儿童；应结合语言、阅读水平和兴趣选择，不仅依赖年龄标签。"}, access: {"en": "The existing record describes free picture books. The current reading and download conditions could not be confirmed from the official FAQ application shell.", "zh": "既有记录介绍免费绘本；官方 FAQ 仅返回应用外壳，当前阅读与下载条件本次未能确认。"}, device: {"en": "The official site is delivered as a browser application. A working reading session, offline access and mobile compatibility were not tested.", "zh": "官网以浏览器应用提供；本次未验证实际阅读、离线访问或移动端兼容性。"}, registration: {"en": "Current requirements for reading, downloading, creating or translating books remain unverified; these actions may have different conditions.", "zh": "阅读、下载、创作或翻译绘本的当前注册要求仍待核验；不同操作可能有不同条件。"}, checkedNote: {"en": "Attempted the official FAQ on 18 November 2026; it returned only an application shell. Its script identifies a browser application but does not verify reader access or account requirements. No current free-access or privacy check was completed.", "zh": "2026 年 11 月 18 日尝试官方 FAQ，响应仅为应用外壳。脚本可识别浏览器应用，但不足以核验读者访问或账号要求；未完成当前免费访问及隐私核验。"}, verificationStatus: "unverified", free: null}
+- { id: scratchjr, toolType: creative-platform, publicationStatus: published, name: ScratchJr, url: "https://www.scratchjr.org/", minAge: 5, maxAge: 7, subject: coding, by: "MIT, Tufts University", what: { en: "A tablet coding app for young children; no reading needed.", zh: "面向低龄孩子的平板编程应用，不识字也能用。" }, languages: { en: Many languages, zh: 多语言 }, privacy: "https://www.scratchjr.org/about/privacy", backing: { en: "University-built; publishes its research", zh: "大学开发，公开相关研究" }, backingUrl: "https://www.scratchjr.org/about/research", topics: ["learning", "play"], relatedResources: ["skene-2022-guided-play"], purpose: {"en": "Make early coding activities accessible through a tablet app.", "zh": "通过平板应用开展早期编程活动。"}, audience: {"en": "Families choosing activities for children aged 5–7; the existing description says reading is not required.", "zh": "供为 5–7 岁孩子选择活动的家庭参考；既有介绍说明无需识字。"}, device: {"en": "Official FAQ content identifies iPads and Android tablets; it also lists compatible Chromebooks with limitations. Check current store compatibility for the particular device.", "zh": "官方 FAQ 内容列出 iPad、Android 平板，并说明兼容 Chromebook 存在限制。具体设备请核对当前商店兼容性。"}, limits: {"en": "Further reading links explain learning and adult support; they are not evaluations of this particular tool. Check the provider for current access, costs and privacy terms.", "zh": "延伸阅读介绍学习与成人支持，不是对此工具的效果评估。当前访问、费用与隐私条款请向服务方确认。"} , access: {"en": "The official About/FAQ describes a free app. App-store availability and installation on a particular device were not tested.", "zh": "官方介绍／FAQ 说明为免费应用；本次未测试具体设备的应用商店供应及安装。"}, registration: {"en": "The reviewed official FAQ content did not establish a current account requirement. This remains unverified; app-store download accounts are separate from an app account.", "zh": "本次读取的官方 FAQ 内容未确认当前应用账号要求，仍待核验；应用商店下载账号与应用本身账号是不同事项。"}, checkedNote: {"en": "Partial check on 18 November 2026: the official About/FAQ script contained the free-app and device statements. No installation, registration flow, current store listing, advertising or privacy-policy review was completed.", "zh": "2026 年 11 月 18 日部分核验：官方介绍／FAQ 脚本包含免费应用与设备说明。未完成安装、注册流程、当前商店列表、广告或隐私政策审查。"}, checked: "2026-11-18", verificationStatus: "partial", free: true}
+- { id: scratch, toolType: creative-platform, publicationStatus: published, name: Scratch, url: "https://scratch.mit.edu/", minAge: 8, maxAge: 16, subject: coding, by: MIT Media Lab, what: { en: "Make animations, games and stories with code blocks and share them.", zh: "用积木编程做动画、游戏和故事，并分享到社区。" }, languages: { en: Many languages, zh: 多语言 }, privacy: "https://scratch.mit.edu/parents/", backing: { en: "University-built; publishes its research", zh: "大学开发，公开相关研究" }, backingUrl: "https://scratch.mit.edu/research", topics: ["learning", "play"], relatedResources: ["kirschner-2006-guidance"], limits: {"en": "Further reading links explain learning and adult support; they are not evaluations of this particular tool. Check the provider for current access, costs and privacy terms.", "zh": "延伸阅读介绍学习与成人支持，不是对此工具的效果评估。当前访问、费用与隐私条款请向服务方确认。"} , purpose: {"en": "Create animations, stories and games with code blocks, with optional community sharing.", "zh": "用积木代码创作动画、故事和游戏，并可选择在社区分享。"}, audience: {"en": "Children and adults creating projects together or independently; adults should discuss safe sharing before community use.", "zh": "共同或独立创作项目的儿童与成人；使用社区前应由成人一起讨论安全分享。"}, access: {"en": "The existing record describes free creation tools. Current web-editor, download and community access conditions were not reverified because the official site was unreachable.", "zh": "既有记录介绍免费创作工具；因官网无法连接，当前网页编辑器、下载与社区访问条件未重新核验。"}, device: {"en": "Current browser, tablet and offline-editor requirements remain unverified; check official compatibility before choosing a device.", "zh": "当前浏览器、平板及离线编辑器要求仍待核验；选择设备前请核对官方兼容性。"}, registration: {"en": "Requirements for creating, saving online, sharing and commenting remain unverified here; do not assume community features work without an account.", "zh": "创作、在线保存、分享与评论的账号要求本次仍待核验；不能假定社区功能均无需账号。"}, checkedNote: {"en": "Attempted official FAQ routes on 18 November 2026; network requests failed. No current device, account, community-safety, pricing or privacy check was completed.", "zh": "2026 年 11 月 18 日尝试官方 FAQ 路径，网络请求失败；未完成当前设备、账号、社区安全、费用或隐私核验。"}, verificationStatus: "unverified", free: null}
+- { id: code-org, toolType: learning-platform, publicationStatus: published, name: CodeAI (formerly Code.org), url: "https://code.org/", minAge: 4, maxAge: 18, subject: coding, by: CodeAI, what: { en: "Free courses from block coding to text coding, including the Hour of Code.", zh: "从积木编程到文本编程的免费分级课程，包括“编程一小时”。" }, languages: { en: Many languages, zh: 多语言 }, privacy: "https://code.org/en-US/privacy", backing: { en: "Its privacy policy says student data is not used for advertising", zh: "隐私政策承诺不把学生数据用于广告" }, backingUrl: "https://code.org/en-US/privacy", topics: ["learning"] , purpose: {"en": "Choose coding and computing lessons and practise at an appropriate starting level.", "zh": "选择编程与计算课程，并从适合的起点练习。"}, audience: {"en": "Families and educators choosing lessons across school grades; an adult should check each course’s prerequisites and content.", "zh": "为不同学段选择课程的家庭和教育者；应由成人核对每门课程的前置要求与内容。"}, limits: {"en": "A free course description does not establish suitability or effectiveness for every learner. Language, reading demands and newer AI-related activities vary by course; review before use.", "zh": "免费课程说明不代表每位学习者都适用或有效。语言、阅读要求及新增 AI 相关活动因课程不同，使用前需检查。"}, access: {"en": "The current official homepage describes free computing courses. This check does not establish that every linked service, event or optional feature is free.", "zh": "当前官网首页介绍免费计算课程；本次核验不能证明所有外接服务、活动或可选功能均免费。"}, device: {"en": "Course-specific device and browser requirements remain unverified; the public homepage is readable but this does not test the learning environment.", "zh": "各课程的设备与浏览器要求仍待核验；公开首页可读不等于已测试学习环境。"}, registration: {"en": "Requirements for trying activities, saving progress and joining classes remain unverified because help routes were inaccessible.", "zh": "因帮助入口无法访问，试用活动、保存进度与加入班级的注册要求仍待核验。"}, checkedNote: {"en": "Partial check on 18 November 2026: the official homepage confirmed the CodeAI branding and free-course description. FAQ/support routes failed or timed out. Device, registration, individual course access, advertising and privacy terms were not reverified.", "zh": "2026 年 11 月 18 日部分核验：官方首页确认 CodeAI 名称与免费课程说明；FAQ／帮助入口失败或超时。未重新核验设备、注册、各课程访问、广告与隐私条款。"}, checked: "2026-11-18", verificationStatus: "partial", free: true}
+- { id: phet, toolType: simulation, publicationStatus: published, name: PhET Interactive Simulations, url: "https://phet.colorado.edu/", minAge: 8, maxAge: 18, subject: science, by: University of Colorado Boulder, what: { en: "Interactive physics, chemistry and maths simulations that run in the browser.", zh: "在浏览器里运行的物理、化学、数学互动仿真实验。" }, languages: { en: Many languages, zh: 多语言 }, privacy: "https://phet.colorado.edu/en/privacy-policy", backing: { en: "University-built; publishes its research", zh: "大学开发，公开相关研究" }, backingUrl: "https://phet.colorado.edu/en/research", topics: ["learning"], relatedResources: ["alfieri-2011-discovery"], purpose: {"en": "Explore physics, chemistry and maths through interactive simulations.", "zh": "通过互动仿真探索物理、化学与数学。"}, audience: {"en": "Families choosing activities for children aged 8–18, following the existing editorial age tags.", "zh": "按既有编辑年龄标签，供为 8–18 岁孩子选择活动的家庭参考。"}, device: {"en": "Official help supports HTML5 simulations in modern desktop browsers, compatible iPads and Chromebooks. Android is not officially supported; some simulations have additional requirements and phones are not recommended for legacy CheerpJ simulations.", "zh": "官方帮助说明 HTML5 仿真支持现代桌面浏览器、兼容的 iPad 与 Chromebook；Android 不在官方支持范围。部分仿真另有要求，旧版 CheerpJ 仿真不建议用手机。"}, limits: {"en": "Further reading links explain learning and adult support; they are not evaluations of this particular tool. Check the provider for current access, costs and privacy terms.", "zh": "延伸阅读介绍学习与成人支持，不是对此工具的效果评估。当前访问、费用与隐私条款请向服务方确认。"} , access: {"en": "Official About and help pages describe free simulations. Optional Studio customisation has separate trial and licensing options; current app-store prices were not checked.", "zh": "官方介绍与帮助页说明仿真免费；可选 Studio 定制另有试用与许可选项；当前应用商店价格未核验。"}, registration: {"en": "Official help says students can run simulations without registering and cannot create accounts. Educators need a free account for submitted teaching activities and selected teacher resources.", "zh": "官方帮助说明学生无需注册即可运行仿真，也不能创建账号；教育者获取已提交的教学活动与部分教师资料需免费账号。"}, checkedNote: {"en": "Partial check on 18 November 2026: official About, Running Sims and Account help pages confirmed free browser simulations, stated device support and account distinctions. No individual simulation/device test, app-store price, advertising or privacy-policy review was completed.", "zh": "2026 年 11 月 18 日部分核验：官方介绍、运行仿真及账号帮助页确认免费浏览器仿真、设备支持说明及账号区别。未逐项测试仿真或设备，也未核验商店价格、广告及隐私政策。"}, checked: "2026-11-18", verificationStatus: "partial", free: true}
+- id: growth-chart
+  toolType: browser-tool
+  publicationStatus: published
+  kind: internal
+  route: /tools/growth-chart/
+  storageKey: edustack.growth-chart.v1
+  templateSource: practical-tool
+  name: { en: "Height and weight record", zh: "身高体重记录" }
+  minAge: 0
+  maxAge: 17
+  subject: general
+  by: eduStack
+  what: { en: "Record height and weight and calculate a non-diagnostic BMI.", zh: "记录身高体重并计算非诊断性的体重指数。" }
+  languages: { en: "English and Chinese", zh: "英文和中文" }
+  backing: {"en": "An original eduStack measurement record with a mathematical BMI calculation: weight in kilograms divided by height in metres squared.", "zh": "eduStack 原创测量记录工具，按体重公斤数除以身高米数的平方计算 BMI。"}
+  topics: [development]
+  relatedResources: []
+  purpose: { en: "Keep a simple measurement record before discussing growth with a professional.", zh: "在向专业人员询问前，先保留一份简单的测量记录。" }
+  audience: { en: "Families recording routine measurements; it does not calculate percentiles or diagnose.", zh: "记录日常测量的家庭；不计算百分位，也不作诊断。" }
+  limits: {"en": "This tool uses no WHO growth curves and provides no percentiles, growth chart or interpretation by age or sex. BMI alone cannot assess a child’s health or growth. Take measurements and any concerns to a qualified professional.", "zh": "本工具不使用 WHO 生长曲线，不提供百分位、生长图或按年龄及性别的结果解释。单独的 BMI 不能判断孩子的健康或生长；请带着测量记录和疑问向专业人员咨询。"}
+  access: { en: "Free, browser-only, no account required.", zh: "免费、仅在浏览器运行，不需要账号。" }
+  device: { en: "Modern browser; printing is not needed.", zh: "现代浏览器；当前版本不需要打印。" }
+  registration: {"en": "No account is required; any available saving uses this browser’s local storage.", "zh": "无需账号；可用的保存功能使用这台浏览器的本地存储。"}
+  checked: "2026-11-18"
+  verificationStatus: "partial"
+  checkedNote: {"en": "Local code review on 18 November 2026 checked this tool’s browser operation, account-free access and storage/printing paths. This is not a new external-source, clinical-validity or real-device usability review.", "zh": "2026 年 11 月 18 日的本地代码审查核对本工具的浏览器运行、无需账号及保存／打印路径。这不是外部来源现行性、临床有效性或真实设备可用性的新审查。"}
+  free: true
+- id: daily-routine
+  toolType: browser-tool
+  publicationStatus: published
+  kind: internal
+  route: /tools/daily-routine/
+  storageKey: edustack.daily-routine.v1
+  templateSource: practical-tool
+  name: { en: "A day at a glance", zh: "一天的作息对照" }
+  minAge: 0
+  maxAge: 17
+  subject: general
+  by: eduStack
+  what: { en: "Compare sleep, movement and recreational screen time as a family conversation starter.", zh: "把睡眠、活动和娱乐屏幕时间放在一起，作为家庭讨论的起点。" }
+  languages: { en: "English and Chinese", zh: "英文和中文" }
+  backing: { en: "An original tool informed by WHO movement guidance and AASM sleep recommendations.", zh: "原创工具，参考 WHO 活动指南和 AASM 睡眠建议。" }
+  topics: [activity, sleep, screen-time]
+  relatedResources: ["who-under5-activity-sleep-2019", "who-activity-2020", "aasm-sleep-2016"]
+  purpose: { en: "Notice patterns worth discussing, without scoring a child.", zh: "发现值得讨论的作息模式，不给孩子打分。" }
+  audience: { en: "Families reviewing a typical day together.", zh: "一起回顾普通一天的家庭。" }
+  limits: { en: "Guidance varies by age and context; the indicators are not a clinical assessment.", zh: "建议会因年龄和情境而不同；这些指标不是临床评估。" }
+  access: { en: "Free, browser-only, no account required.", zh: "免费、仅在浏览器运行，不需要账号。" }
+  device: { en: "Modern browser.", zh: "现代浏览器。" }
+  registration: {"en": "No account is required; any available saving uses this browser’s local storage.", "zh": "无需账号；可用的保存功能使用这台浏览器的本地存储。"}
+  checked: "2026-11-18"
+  verificationStatus: "partial"
+  checkedNote: {"en": "Local code review on 18 November 2026 checked this tool’s browser operation, account-free access and storage/printing paths. This is not a new external-source, clinical-validity or real-device usability review.", "zh": "2026 年 11 月 18 日的本地代码审查核对本工具的浏览器运行、无需账号及保存／打印路径。这不是外部来源现行性、临床有效性或真实设备可用性的新审查。"}
+  free: true
+- id: milestones
+  toolType: browser-tool
+  publicationStatus: published
+  kind: internal
+  route: /tools/milestones/
+  storageKey: edustack.milestones.v1
+  templateSource: practical-tool
+  name: {"en": "Development observation list", "zh": "发育观察清单"}
+  minAge: 0
+  maxAge: 12
+  subject: general
+  by: eduStack
+  what: { en: "Tick everyday behaviours you have observed and note questions.", zh: "勾选已经观察到的日常表现，并记下疑问。" }
+  languages: { en: "English and Chinese", zh: "英文和中文" }
+  backing: {"en": "An original observation aid informed by CDC developmental-monitoring guidance and Harvard executive-function activity age bands.", "zh": "原创观察辅助工具，参考 CDC 发育观察指导与哈佛执行功能活动的年龄分组。"}
+  topics: [development]
+  relatedResources: ["cdc-milestones", "harvard-executive-function-activities"]
+  purpose: { en: "Prepare observations and questions for a conversation with a professional.", zh: "为和专业人员交流准备观察记录和问题。" }
+  audience: {"en": "Families observing everyday development from infancy through age 12. Infant prompts are things to notice, not expectations for every baby at every month.", "zh": "从婴儿期至 12 岁在日常生活中观察发展的家庭。婴儿提示用于留意表现，不是要求每个月龄的宝宝都应做到。"}
+  limits: {"en": "These are original prompts, not CDC checklist items, validated screening, diagnosis or a complete developmental measure. School-age prompts use executive-function guidance as design context; Harvard has not validated this list. Unchecked items are not a score; concerns deserve professional discussion.", "zh": "这些是原创提示，不是 CDC 清单原项、经验证的筛查、诊断或完整发展测量。学龄提示以执行功能指导作设计背景，哈佛未验证本清单。未勾选项目不是评分，有担忧应向专业人员咨询。"}
+  access: { en: "Free, browser-only, no account required.", zh: "免费、仅在浏览器运行，不需要账号。" }
+  device: { en: "Modern browser.", zh: "现代浏览器。" }
+  registration: {"en": "No account is required; any available saving uses this browser’s local storage.", "zh": "无需账号；可用的保存功能使用这台浏览器的本地存储。"}
+  checked: "2026-11-18"
+  verificationStatus: "partial"
+  checkedNote: {"en": "Local code review on 18 November 2026 checked this tool’s browser operation, account-free access and storage/printing paths. This is not a new external-source, clinical-validity or real-device usability review.", "zh": "2026 年 11 月 18 日的本地代码审查核对本工具的浏览器运行、无需账号及保存／打印路径。这不是外部来源现行性、临床有效性或真实设备可用性的新审查。"}
+  free: true
+- id: screen-agreement
+  toolType: browser-tool
+  publicationStatus: published
+  kind: internal
+  route: /tools/screen-agreement/
+  storageKey: edustack.screen-agreement.v1
+  templateSource: practical-tool
+  name: { en: "Family screen agreement", zh: "家庭屏幕约定" }
+  minAge: 2
+  maxAge: 18
+  subject: general
+  by: eduStack
+  what: { en: "Write and print a screen agreement that fits your family.", zh: "写下适合你们家庭的屏幕使用约定并打印。" }
+  languages: { en: "English and Chinese", zh: "英文和中文" }
+  backing: { en: "An original tool informed by family media planning guidance.", zh: "原创工具，参考家庭媒体计划相关指导。" }
+  topics: [learning, communication]
+  relatedResources: [aap-family-media-plan]
+  purpose: { en: "Make expectations visible and adjustable for children and adults.", zh: "把孩子和成人都要遵守的约定写清楚，并可以随时调整。" }
+  audience: { en: "Families making shared screen expectations.", zh: "一起制定屏幕使用约定的家庭。" }
+  limits: { en: "A family agreement is not a universal rule or a guarantee of behaviour.", zh: "家庭约定不是统一规则，也不保证行为一定改变。" }
+  access: { en: "Free, browser-only, no account required.", zh: "免费、仅在浏览器运行，不需要账号。" }
+  device: { en: "Modern browser; printing is available.", zh: "现代浏览器；支持打印。" }
+  registration: {"en": "No account is required; any available saving uses this browser’s local storage.", "zh": "无需账号；可用的保存功能使用这台浏览器的本地存储。"}
+  checked: "2026-11-18"
+  verificationStatus: "partial"
+  checkedNote: {"en": "Local code review on 18 November 2026 checked this tool’s browser operation, account-free access and storage/printing paths. This is not a new external-source, clinical-validity or real-device usability review.", "zh": "2026 年 11 月 18 日的本地代码审查核对本工具的浏览器运行、无需账号及保存／打印路径。这不是外部来源现行性、临床有效性或真实设备可用性的新审查。"}
+  free: true

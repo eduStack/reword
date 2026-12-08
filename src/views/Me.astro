@@ -1,0 +1,316 @@
+---
+import Base from '../layouts/Base.astro';
+import { resources, stages, tips, tools, getResource, ageLabel, yearLabel, cite, type Lang } from '../lib/data';
+import { t, href } from '../i18n/ui';
+import { dailyGuidance, guidanceLabels } from '../lib/daily-guidance.mjs';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const zh = lang === 'zh';
+const data = {
+  res: resources.filter((r) => r.type !== 'research').map((r) => ({ id: r.id, type: r.type, ev: r.evidence, min: r.minMonths, max: r.maxMonths, sex: r.sex, title: r.title[lang], summary: r.summary[lang], by: r.by, year: yearLabel(r, lang), age: ageLabel(r.minMonths, r.maxMonths, lang), link: href(lang, `resources/${r.id}`) })),
+  stages: stages.map((st) => {
+    const c = (src: string) => { const x = cite(src, lang); return { cite: x.text, url: x.internal ? href(lang, `resources/${x.url}`) : x.url, external: !x.internal }; };
+    return {
+      id: st.id, min: st.minMonths, max: st.maxMonths, name: `${st.name[lang]} ${st.range[lang]}`, link: href(lang, `ages/${st.id}`),
+      develop: st.develop.areas.map((a) => ({ label: s.area[a.area as keyof typeof s.area], points: a.points.map((p) => ({ text: p[lang], ...c(p.src) })) })),
+      concern: { text: st.develop.concern[lang], ...c(st.develop.concern.src) },
+      activities: st.activities.map((a) => ({ text: a[lang], ...c(a.src) })),
+      health: st.health.links,
+      facts: st.facts.flatMap((fact) => fact.rules.map((id) => {
+        const rule = dailyGuidance.find((item) => item.id === id)!;
+        return { min: rule.minMonths, max: rule.maxMonths, label: guidanceLabels[fact.kind][lang], value: rule.value[lang], sources: rule.sources.map(c) };
+      })),
+    };
+  }),
+  tips: tips.map((tp) => { const r = getResource(tp.resource); return { min: tp.minMonths, max: tp.maxMonths, text: tp.text[lang], why: tp.why[lang], src: `${r.by}${r.year ? ', ' + r.year : ''}`, link: href(lang, `resources/${r.id}`) }; }),
+  tools: tools.map((x) => ({ name: x.name[lang], min: x.minAge * 12, max: x.maxAge * 12 + 11, age: `${x.minAge}–${x.maxAge}` })),
+  labels: { type: s.type, evidence: s.evidence, evidenceLabel: s.evidenceLabel },
+};
+const now = new Date();
+const years = Array.from({ length: 19 }, (_, i) => now.getFullYear() - i);
+const months = zh ? Array.from({ length: 12 }, (_, i) => `${i + 1} 月`) : ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+---
+<Base lang={lang} title={s.nav.me} active="me">
+<main tabindex="-1" class="wrap" style="padding-top:32px;display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start" id="me" data-json={JSON.stringify(data)}>
+  <aside style="flex:1 1 260px;display:flex;flex-direction:column;gap:14px">
+    <h1 class="h-serif" style="font-size:var(--type-feature)">{zh ? '我的孩子' : 'My children'}</h1>
+    <div class="stack" style="gap:8px" id="kids"></div>
+    <button class="btn btn-ghost" type="button" id="add-btn" style="justify-content:flex-start">+ {zh ? '添加孩子' : 'Add a child'}</button>
+    <div class="card soft" style="gap:8px;padding:16px">
+      <div style="font-weight:600">{zh ? '档案只保存在这台设备上' : 'Stored only on this device'}</div>
+      <p style="margin:0;font-size:var(--type-note)" class="muted">{zh ? '我们的服务器不保存任何孩子信息。换设备时可以导出档案码，在另一台设备上导入。' : 'Our servers keep nothing about your children. To move to another device, export a profile code and import it there.'}</p>
+      <div class="row" style="gap:8px">
+        <button class="btn btn-ghost" type="button" id="export-btn">{zh ? '导出档案码' : 'Export code'}</button>
+        <button class="btn btn-ghost" type="button" id="import-btn">{zh ? '导入档案码' : 'Import code'}</button>
+      </div>
+      <div id="code-box" class="stack" style="gap:6px" hidden>
+        <label for="code" style="font-size:var(--type-note);font-weight:600">{zh ? '档案码' : 'Profile code'}</label>
+        <input id="code" type="text" autocomplete="off" spellcheck="false" />
+        <div class="row" style="gap:8px"><button class="btn btn-ghost" type="button" id="copy-btn">{zh ? '复制' : 'Copy'}</button><button class="btn btn-primary" type="button" id="apply-code">{zh ? '导入' : 'Import'}</button></div>
+        <span class="muted" style="font-size:var(--type-note)" id="code-msg" role="status"></span>
+      </div>
+      <button class="btn btn-ghost btn-danger" type="button" id="clear-btn">{zh ? '清除这台设备上的全部档案' : 'Delete all profiles on this device'}</button>
+    </div>
+  </aside>
+
+  <section style="flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:22px">
+    <p id="profile-msg" class="callout" role="status" hidden></p>
+    <form class="card" id="form" style="padding:28px;gap:22px" hidden>
+      <div class="stack" style="gap:6px">
+        <h2 class="h-serif" style="font-size:var(--type-section)" id="form-title">{zh ? '添加孩子' : 'Add a child'}</h2>
+        <p class="muted" style="margin:0">{zh ? '只需要出生年月。推荐只按年龄筛选，最多可以添加 6 个孩子。' : 'All we need is the month and year of birth. Recommendations use age only. You can add up to six children.'}</p>
+      </div>
+      <div class="stack" style="gap:6px">
+        <label for="nick" style="font-weight:600">{zh ? '怎么称呼（可选）' : 'What should we call them? (optional)'}</label>
+        <input id="nick" type="text" maxlength="30" style="max-width:320px" />
+        <span class="muted" style="font-size:var(--type-note)">{zh ? '用小名或代号就行，只用来在多个孩子之间切换。' : 'A nickname is enough. It only helps you switch between children.'}</span>
+      </div>
+      <fieldset style="border:0;padding:0;margin:0" class="stack">
+        <legend style="font-weight:600;padding:0;margin-bottom:8px">{zh ? '出生年月' : 'Month and year of birth'}</legend>
+        <div class="row" style="gap:10px">
+          <label for="bm" class="sr-only">{zh ? '月' : 'Month'}</label>
+          <select id="bm" required>{months.map((m, i) => <option value={i + 1}>{m}</option>)}</select>
+          <label for="by" class="sr-only">{zh ? '年' : 'Year'}</label>
+          <select id="by" required>{years.map((y) => <option value={y}>{y}</option>)}</select>
+        </div>
+      </fieldset>
+      <fieldset style="border:0;padding:0;margin:0" class="stack">
+        <legend style="font-weight:600;padding:0;margin-bottom:8px">{zh ? '性别（可选）' : 'Sex (optional)'}</legend>
+        <div class="row" style="gap:8px" id="sex">
+          <button class="pill" type="button" data-sex="male" aria-pressed="false">{zh ? '男孩' : 'Boy'}</button>
+          <button class="pill" type="button" data-sex="female" aria-pressed="false">{zh ? '女孩' : 'Girl'}</button>
+          <button class="pill" type="button" data-sex="" aria-pressed="true">{zh ? '不填' : 'Prefer not to say'}</button>
+        </div>
+        <span class="muted" style="font-size:var(--type-note)">{zh ? '只用于青春期身体发育内容，不影响其他推荐。' : 'Used only for puberty resources. It never changes other recommendations.'}</span>
+      </fieldset>
+      <p class="muted" style="margin:0;font-size:var(--type-note)">{zh ? '我们不会询问姓名、照片、学校、具体生日或健康状况。' : 'We never ask for names, photos, schools, exact birthdays or health details.'}</p>
+      <div class="row" style="gap:10px;border-top:1px solid var(--line);padding-top:18px">
+        <button class="btn btn-primary" type="submit">{zh ? '保存' : 'Save'}</button>
+        <button class="btn btn-ghost" type="button" id="cancel">{zh ? '取消' : 'Cancel'}</button>
+        <button class="btn btn-ghost btn-danger" type="button" id="remove" hidden>{zh ? '删除这个孩子' : 'Remove this child'}</button>
+      </div>
+    </form>
+
+    <div id="empty" class="card" style="padding:28px;gap:12px" hidden>
+      <h2 class="h-serif" style="font-size:var(--type-section)">{zh ? '还没有孩子档案' : 'No children added yet'}</h2>
+      <p class="prose">{zh ? '添加孩子的出生年月后，这里会显示这个年龄孩子在发展什么、可以一起做什么、健康与安全要点，以及每天一条可以做的事。' : "Add your child's month and year of birth to see what they are developing, what you can do together, health and safety essentials, and one thing to try each day."}</p>
+      <div><button class="btn btn-primary" type="button" id="empty-add">{zh ? '添加孩子' : 'Add a child'}</button></div>
+    </div>
+
+    <div id="view" class="stack" style="gap:22px" hidden>
+      <div class="card" style="padding:24px;gap:8px">
+        <div class="split"><h2 class="h-serif" style="font-size:var(--type-section)" id="v-title"></h2><a class="chip" id="v-stage" style="font-size:var(--type-note);text-decoration:none"></a></div>
+        <span class="muted" style="font-size:var(--type-note)" id="v-note"></span>
+        <div class="callout" id="v-outside" hidden></div>
+        <div><button class="btn btn-ghost" type="button" id="edit-btn">{zh ? '编辑档案' : 'Edit profile'}</button></div>
+      </div>
+      <div class="card hl" style="padding:22px;gap:10px" id="v-tip">
+        <span style="font-size:var(--type-note);font-weight:600;color:var(--accent)">{zh ? '今天可以做的一件事' : 'One thing to try today'}</span>
+        <p class="h-serif" style="font-size:var(--type-section);line-height:var(--leading-heading)" data-text></p>
+        <div style="font-size:var(--type-note);color:var(--ink-2)"><b>{zh ? '背后的依据：' : 'Why: '}</b><span data-why></span> <a data-link></a></div>
+      </div>
+      <section class="stack" style="gap:12px" id="v-develop-section"><h3 class="h-serif" style="margin:0;font-size:var(--type-section)"><span class="muted" style="font-size:var(--type-note);margin-right:8px">1</span>{s.blocks.develop}</h3><div class="grid" id="v-dev" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))"></div><div class="callout" id="v-concern"></div></section>
+      <section class="stack" style="gap:12px" id="v-together-section"><h3 class="h-serif" style="margin:0;font-size:var(--type-section)"><span class="muted" style="font-size:var(--type-note);margin-right:8px">2</span>{s.blocks.together}</h3><ul class="claims card" id="v-act" style="padding:20px"></ul><a class="card soft" href={href(lang, 'tools')} id="v-tools" style="flex-direction:row;flex-wrap:wrap;gap:10px;align-items:center;padding:16px"></a></section>
+      <section class="stack" style="gap:12px" id="v-health-section"><h3 style="margin:0;font-size:var(--type-section)"><span class="muted" style="font-size:var(--type-note);margin-right:8px">3</span>{s.blocks.health}</h3><div class="grid" id="v-facts" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))"></div><div class="stack" id="v-picks" style="gap:6px"></div></section>
+    </div>
+  </section>
+</main>
+<script>
+  import { readProfiles, normalizeStore, save, clearAll, ageMonths, ageText, dailyIndex, selected, encodeCode, decodeCode, type Child, type Store } from '../lib/client';
+  const root = document.getElementById('me')!;
+  const D = JSON.parse(root.dataset.json || '{}');
+  const lang = document.body.dataset.lang || 'en';
+  const zh = lang === 'zh';
+  const $ = (id: string) => document.getElementById(id)!;
+  const esc = (x: string) => x.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+  const initial = readProfiles();
+  let store = initial.store;
+  let editing: string | null = null;
+  let sex: Child['sex'] = '';
+  let ownMutation = false;
+
+  function status(message: string) {
+    $('profile-msg').textContent = message;
+    $('profile-msg').hidden = !message;
+  }
+  function clearTransfer() {
+    ($('code') as HTMLInputElement).value = '';
+    $('code-msg').textContent = '';
+    $('code-box').hidden = true;
+  }
+  function commit(next: Store) {
+    ownMutation = true;
+    let saved;
+    try { saved = save(next); } finally { ownMutation = false; }
+    if (!saved) {
+      status(zh ? '无法保存到此浏览器，改动尚未保存。请检查浏览器的存储设置或可用空间，然后重试；仍可继续通用浏览。' : 'Changes have not been saved: this browser could not store them. Check storage settings or available space and try again. General browsing is still available.');
+      return false;
+    }
+    store = normalizeStore(next)!;
+    clearTransfer();
+    status(zh ? '已保存在此浏览器。' : 'Saved in this browser.');
+    return true;
+  }
+  function renderKids() {
+    const sel = selected(store);
+    $('kids').replaceChildren(...store.children.map((c, i) => {
+      const on = sel && c.id === sel.id;
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'card'; button.dataset.id = c.id;
+      button.setAttribute('aria-pressed', String(!!on));
+      button.style.cssText = `cursor:pointer;text-align:left;font-family:inherit;padding:12px 16px;gap:2px;${on ? 'background:var(--ink);color:var(--paper);border-color:var(--ink)' : 'color:var(--ink)'}`;
+      const name = document.createElement('span');
+      name.style.cssText = 'font-size:var(--type-body);font-weight:600';
+      name.textContent = c.name || (zh ? `孩子 ${i + 1}` : `Child ${i + 1}`);
+      const age = document.createElement('span');
+      age.style.cssText = 'font-size:var(--type-note);opacity:.85';
+      age.textContent = ageText(ageMonths(c), lang);
+      button.append(name, age);
+      button.addEventListener('click', () => {
+        if (commit({ ...store, sel: c.id })) {
+          render();
+          [...$('kids').querySelectorAll<HTMLButtonElement>('button')].find((b) => b.dataset.id === c.id)?.focus();
+        }
+      });
+      return button;
+    }));
+    ($('add-btn') as HTMLButtonElement).hidden = store.children.length >= 6;
+  }
+  function renderView() {
+    const c = selected(store);
+    $('empty').hidden = !!c || !($('form') as HTMLFormElement).hidden;
+    $('view').hidden = !c || !($('form') as HTMLFormElement).hidden;
+    if (!c) {
+      for (const id of ['v-title', 'v-stage', 'v-note', 'v-outside', 'v-dev', 'v-concern', 'v-act', 'v-tools', 'v-facts', 'v-picks']) $(id).replaceChildren();
+      $('v-stage').removeAttribute('href');
+      $('v-tip').querySelectorAll('[data-text], [data-why], [data-link]').forEach((node) => { node.textContent = ''; node.removeAttribute('href'); });
+      return;
+    }
+    const mo = ageMonths(c);
+    const name = c.name || (zh ? '孩子' : 'Your child');
+    $('v-title').textContent = `${name}${zh ? '，' : ', '}${ageText(mo, lang)}`;
+    const st = D.stages.find((x: any) => mo >= x.min && mo <= x.max);
+    const a = $('v-stage') as HTMLAnchorElement;
+    const outside = $('v-outside');
+    const sections = ['v-develop-section', 'v-together-section', 'v-health-section'];
+    if (!st) {
+      a.textContent = zh ? '浏览全部阶段' : 'Browse all stages';
+      a.href = D.stages[0]?.link.replace(/\/[^/]+\/?$/, '/') || '/ages/';
+      $('v-note').textContent = zh ? '本站目前按 0–17 岁提供阶段内容。你仍可以继续浏览资源库和工具。' : 'The site currently provides stage content from birth through age 17. You can still browse the library and tools.';
+      outside.hidden = false;
+      outside.textContent = zh ? '当前年龄超出本站阶段内容范围，暂时没有对应的阶段精选。' : 'This age is outside the site’s current stage range, so there is no matching stage selection yet.';
+      $('v-tip').hidden = true;
+      sections.forEach((id) => { $(id).hidden = true; });
+      return;
+    }
+    outside.hidden = true;
+    sections.forEach((id) => { $(id).hidden = false; });
+    a.textContent = (zh ? '阶段：' : 'Stage: ') + st.name; a.href = st.link;
+    $('v-note').textContent = zh ? `推荐只按年龄筛选：每条资源都有最小和最大月龄，这里显示适合 ${mo} 个月的内容。` : `Recommendations use age only. Each resource has a minimum and maximum age in months; these fit ${mo} months.`;
+    const fit = D.tips.filter((t: any) => mo >= t.min && mo <= t.max);
+    $('v-tip').hidden = !fit.length;
+    if (fit.length) {
+      const tp = fit[dailyIndex(fit.length)];
+      $('v-tip').querySelector('[data-text]')!.textContent = tp.text;
+      $('v-tip').querySelector('[data-why]')!.textContent = tp.why;
+      const l = $('v-tip').querySelector('[data-link]') as HTMLAnchorElement; l.textContent = tp.src; l.href = tp.link;
+    }
+    const citeAttrs = (p: any) => p.external ? ' target="_blank" rel="noopener noreferrer" aria-describedby="pwa-external-note"' : '';
+    $('v-facts').innerHTML = st.facts.filter((f: any) => f.min <= mo && f.max >= mo).map((f: any) => `<div class="card" style="gap:6px;padding:16px"><span class="muted" style="font-size:var(--type-note)">${esc(f.label)}</span><span style="font-size:var(--type-ui)">${esc(f.value)}</span><div class="row">${f.sources.map((source: any) => `<a class="cite" href="${esc(source.url)}"${citeAttrs(source)}>${esc(source.cite)}${source.external ? ' ↗' : ''}</a>`).join('')}</div></div>`).join('');
+    const li = (p: any) => `<li>${esc(p.text)}<a class="cite" href="${esc(p.url)}"${citeAttrs(p)}>${esc(p.cite)}${p.external ? ' ↗' : ''}</a></li>`;
+    $('v-dev').innerHTML = st.develop.map((a: any) => `<div class="card" style="gap:10px"><b>${esc(a.label)}</b><ul class="claims">${a.points.map(li).join('')}</ul></div>`).join('');
+    $('v-concern').innerHTML = `<b>${zh ? '什么时候找医生：' : 'When to talk to a doctor: '}</b>${esc(st.concern.text)}<a class="cite" href="${esc(st.concern.url)}"${citeAttrs(st.concern)}>${esc(st.concern.cite)}${st.concern.external ? ' ↗' : ''}</a>`;
+    $('v-act').innerHTML = st.activities.map(li).join('');
+    const fits = (r: any) => mo >= r.min && mo <= r.max && (r.sex === 'all' || r.sex === c.sex);
+    const links = st.health.map((id: string) => D.res.find((r: any) => r.id === id)).filter((r: any) => r && fits(r));
+    $('v-picks').innerHTML = links.map((r: any) => `<span><a href="${r.link}">${esc(r.title)}</a> <span class="muted" style="font-size:var(--type-note)">· ${esc(r.by.split(',')[0])}</span></span>`).join('');
+    const tl = D.tools.filter((x: any) => mo >= x.min && mo <= x.max);
+    $('v-tools').hidden = !tl.length;
+    $('v-tools').innerHTML = `<b>${zh ? '适合这个年龄的工具：' : 'Tools for this age:'}</b>` + tl.map((x: any) => `<span class="chip t-tool">${esc(x.name)} · ${x.age}</span>`).join('');
+  }
+  function render() { renderKids(); renderView(); }
+
+  function setSex(v: Child['sex']) { sex = v; $('sex').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.sex === v))); }
+  $('sex').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => setSex(((b as HTMLElement).dataset.sex || '') as Child['sex'])));
+  function openForm(c?: Child) {
+    editing = c ? c.id : null;
+    ($('nick') as HTMLInputElement).value = c?.name || '';
+    const now = new Date();
+    const birthYear = $('by') as HTMLSelectElement;
+    const firstYear = now.getFullYear();
+    const lastYear = Math.min(firstYear - 18, c?.y ?? firstYear);
+    birthYear.replaceChildren(...Array.from({ length: firstYear - lastYear + 1 }, (_, i) => new Option(String(firstYear - i), String(firstYear - i))));
+    birthYear.value = String(c?.y ?? firstYear);
+    ($('bm') as HTMLSelectElement).value = String(c?.m || now.getMonth() + 1);
+    setSex(c?.sex || '');
+    $('form-title').textContent = c ? (zh ? '编辑档案' : 'Edit profile') : (zh ? '添加孩子' : 'Add a child');
+    ($('remove') as HTMLButtonElement).hidden = !c;
+    ($('form') as HTMLFormElement).hidden = false;
+    renderView();
+    ($('nick') as HTMLInputElement).focus();
+  }
+  function closeForm() { ($('form') as HTMLFormElement).hidden = true; render(); }
+  $('add-btn').addEventListener('click', () => openForm());
+  $('empty-add').addEventListener('click', () => openForm());
+  $('edit-btn').addEventListener('click', () => openForm(selected(store)));
+  $('cancel').addEventListener('click', closeForm);
+  $('remove').addEventListener('click', () => {
+    const children = store.children.filter((c) => c.id !== editing);
+    if (commit({ v: 1, children, sel: children.some((c) => c.id === store.sel) ? store.sel : children[0]?.id })) {
+      ($('form') as HTMLFormElement).reset(); editing = null; setSex(''); closeForm();
+    }
+  });
+  $('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const y = Number(($('by') as HTMLSelectElement).value), m = Number(($('bm') as HTMLSelectElement).value);
+    const now = new Date();
+    if (y * 12 + m > now.getFullYear() * 12 + now.getMonth() + 1) { alertMsg(zh ? '出生年月不能晚于本月。' : 'The birth month cannot be in the future.'); return; }
+    const c: Child = { id: editing || Math.random().toString(36).slice(2, 10), name: ($('nick') as HTMLInputElement).value.trim().slice(0, 30), y, m, sex };
+    const children = editing ? store.children.map((x) => (x.id === editing ? c : x)) : [...store.children, c].slice(0, 6);
+    if (commit({ v: 1, children, sel: c.id })) {
+      ($('form') as HTMLFormElement).reset(); editing = null; setSex(''); closeForm();
+    }
+  });
+  function alertMsg(msg: string) { status(msg); }
+  $('export-btn').addEventListener('click', () => { $('code-box').hidden = false; ($('code') as HTMLInputElement).value = store.children.length ? encodeCode(store) : ''; $('code-msg').textContent = store.children.length ? (zh ? '复制这段档案码，在另一台设备上导入。' : 'Copy this code and import it on your other device.') : (zh ? '还没有可以导出的档案。' : 'There is nothing to export yet.'); });
+  $('import-btn').addEventListener('click', () => { $('code-box').hidden = false; ($('code') as HTMLInputElement).value = ''; ($('code') as HTMLInputElement).focus(); $('code-msg').textContent = zh ? '粘贴档案码后点“导入”。会替换这台设备上的档案。' : 'Paste a code and choose Import. It replaces the profiles on this device.'; });
+  $('copy-btn').addEventListener('click', async () => { try { await navigator.clipboard.writeText(($('code') as HTMLInputElement).value); $('code-msg').textContent = zh ? '已复制。' : 'Copied.'; } catch { ($('code') as HTMLInputElement).select(); } });
+  $('apply-code').addEventListener('click', () => {
+    const next = decodeCode(($('code') as HTMLInputElement).value);
+    if (!next) { $('code-msg').textContent = zh ? '档案码无效，或包含不合法的出生年月、重复或无效的标识。原有档案未改变。' : 'Invalid profile code, birth date or child identifiers. Existing profiles have not changed.'; return; }
+    if (commit(next)) {
+      ($('form') as HTMLFormElement).reset(); editing = null; setSex(''); closeForm();
+      status(zh ? '已导入并保存在此浏览器。' : 'Imported and saved in this browser.');
+    }
+  });
+  $('clear-btn').addEventListener('click', () => {
+    const b = $('clear-btn');
+    if (b.dataset.confirm !== '1') { b.dataset.confirm = '1'; b.textContent = zh ? '再点一次确认清除' : 'Select again to confirm'; return; }
+    b.dataset.confirm = ''; b.textContent = zh ? '清除这台设备上的全部档案' : 'Delete all profiles on this device';
+    ownMutation = true;
+    let cleared;
+    try { cleared = clearAll(); } finally { ownMutation = false; }
+    if (!cleared) {
+      status(zh ? '无法清除浏览器中的档案，记录仍被保留。请检查存储设置后重试，或使用浏览器设置清除本站数据。' : 'Profiles could not be deleted and are still stored. Check storage settings and try again, or clear this site’s data in browser settings.');
+      return;
+    }
+    store = { v: 1, children: [] }; editing = null;
+    clearTransfer(); ($('form') as HTMLFormElement).reset(); setSex(''); closeForm();
+    status(zh ? '已清除此浏览器中的全部档案。' : 'All profiles have been deleted from this browser.');
+  });
+  function refreshExternalProfiles() {
+    if (ownMutation) return;
+    const next = readProfiles();
+    if (JSON.stringify(next.store) === JSON.stringify(store)) return;
+    // Discard stale page copies before another tab's deletion can be undone by an old form.
+    store = next.store; editing = null;
+    clearTransfer(); ($('form') as HTMLFormElement).reset(); setSex(''); closeForm();
+    status(zh ? '档案已在其他位置更改，此页已刷新，未保存的编辑已取消。' : 'Profiles changed elsewhere. This page has refreshed and any unsaved edit has been cancelled.');
+  }
+  window.addEventListener('edustack:profilechange', refreshExternalProfiles);
+  render();
+  if (initial.status === 'invalid') status(zh ? '保存的档案格式无效，已恢复通用浏览，未覆盖原始记录。你可以清除后重新添加，或导入有效的档案码。' : 'Saved profiles are invalid. General browsing is available and the original records have not been overwritten. Delete them and start again, or import a valid profile code.');
+  if (initial.status === 'unavailable') status(zh ? '此浏览器暂时无法读取档案。你可以继续通用浏览；保存或清除失败时会在这里提示。' : 'This browser cannot currently read profiles. General browsing is available; any save or deletion failure will be reported here.');
+</script>
+</Base>
