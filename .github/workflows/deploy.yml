@@ -32,10 +32,8 @@ jobs:
       - name: 切分段落(翻译与阅读共用的对齐基准)
         run: node scripts/segment.js
 
-      - name: 构建站点(按仓库名设置子路径)
-        run: |
-          REPO_NAME=$(echo "${GITHUB_REPOSITORY#*/}" | tr '[:upper:]' '[:lower:]')
-          node scripts/build.js --base="/${REPO_NAME}/"
+      - name: 构建站点(仓库绑定自定义域名 reword.page,按根路径构建)
+        run: node scripts/build.js --base=/
 
       - name: 上传站点产物
         uses: actions/upload-pages-artifact@v3
