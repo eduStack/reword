@@ -14,7 +14,7 @@ const net = require('node:net');
 const tls = require('node:tls');
 const zlib = require('node:zlib');
 
-const UA = 'reword-catalog/1.0 (https://reword.page)';
+const UA = 'reword-catalog/1.0 (https://reword.page; https://github.com/eduStack/reword)';
 let minInterval = 1000;
 let lastAt = 0;
 
