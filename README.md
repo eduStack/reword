@@ -39,6 +39,20 @@ npm run preview   # 本地预览 http://localhost:1314
 
 Standard Ebooks、Wikisource、青空文库、Faded Page、Gallica、TextGrid、Liber Liber、Project Runeberg 的调研结论、版权规则、候选作品池、架构设计与分阶段方案见 [docs/public-domain-sources.md](docs/public-domain-sources.md)。
 
+## 目录索引(本地,不上线)
+
+`catalog/` 是候选作品的注册表与生成的索引(`works.json` → `INDEX.md`)。它只在本地使用,不进入站点构建。
+
+```bash
+npm run catalog -- build            # 校验注册表并生成 catalog/INDEX.md
+npm run catalog -- check <workKey>  # 查看一部作品的版权判定
+npm run catalog -- find <关键词>     # 在来源目录快照中检索书名/作者
+npm run catalog -- fetch            # 重新取来源目录快照(Gutenberg、Standard Ebooks)
+node scripts/catalog-job.js --dry-run   # 查看后台建目录任务的进度
+```
+
+后台任务只拉取目录页与元数据,不下载原书、不翻译;用法与停止方式见 `docs/public-domain-sources.md` 第 10 节。
+
 ## 目录结构
 
 ```

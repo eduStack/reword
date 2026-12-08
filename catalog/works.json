@@ -1,74 +1,1880 @@
 [
-  {
-    "workKey": "gatsby",
-    "titleNative": "The Great Gatsby",
-    "titleZh": "了不起的盖茨比",
-    "author": { "name": "F. Scott Fitzgerald", "deathYear": 1940 },
-    "lang": "en",
-    "pubYear": 1925,
-    "sources": [
-      { "source": "gutenberg", "ref": "64317" },
-      { "source": "standardebooks", "ref": "f-scott-fitzgerald_the-great-gatsby" }
-    ],
-    "status": "published",
-    "gap": "已有多个中译本",
-    "evidence": {
-      "deathYear": "Gutenberg 目录:1896-1940",
-      "pubYear": "初版 1925(人工,未交叉核对)",
-      "checkedAt": "2026-12-08"
-    },
-    "notes": "首本书,全书已译并上线(translations/64317)。译文与 Gutenberg 版逐段对齐,换版本需重新对齐。"
+ {
+  "workKey": "gatsby",
+  "titleNative": "The Great Gatsby",
+  "titleZh": "了不起的盖茨比",
+  "author": {
+   "name": "F. Scott Fitzgerald",
+   "deathYear": 1940
   },
-  {
-    "workKey": "damnation-of-theron-ware",
-    "titleNative": "The Damnation of Theron Ware",
-    "titleZh": null,
-    "author": { "name": "Harold Frederic", "deathYear": 1898 },
-    "lang": "en",
-    "pubYear": 1896,
-    "sources": [
-      { "source": "standardebooks", "ref": "harold-frederic_the-damnation-of-theron-ware" },
-      { "source": "gutenberg", "ref": "133" }
-    ],
-    "status": "candidate",
-    "gap": "待核",
-    "evidence": {
-      "deathYear": "Gutenberg 目录:1856-1898",
-      "pubYear": "初版 1896(人工,未交叉核对)",
-      "checkedAt": "2026-12-08"
-    }
+  "lang": "en",
+  "pubYear": 1925,
+  "sources": [
+   {
+    "source": "gutenberg",
+    "ref": "64317"
+   },
+   {
+    "source": "standardebooks",
+    "ref": "f-scott-fitzgerald_the-great-gatsby"
+   }
+  ],
+  "status": "published",
+  "gap": "已有多个中译本",
+  "evidence": {
+   "deathYear": "Gutenberg 目录:1896-1940",
+   "pubYear": "初版 1925(人工,未交叉核对)",
+   "checkedAt": "2026-12-08"
   },
-  {
-    "workKey": "south-wind",
-    "titleNative": "South Wind",
-    "titleZh": null,
-    "author": { "name": "Norman Douglas", "deathYear": 1952 },
-    "lang": "en",
-    "pubYear": 1917,
-    "sources": [{ "source": "gutenberg", "ref": "4508" }],
-    "status": "candidate",
-    "gap": "待核",
-    "evidence": {
-      "deathYear": "Gutenberg 目录:1868-1952",
-      "pubYear": "初版 1917(人工,未交叉核对)",
-      "checkedAt": "2026-12-08"
-    }
+  "notes": "首本书,全书已译并上线(translations/64317)。译文与 Gutenberg 版逐段对齐,换版本需重新对齐。"
+ },
+ {
+  "workKey": "damnation-of-theron-ware",
+  "titleNative": "The Damnation of Theron Ware",
+  "titleZh": null,
+  "author": {
+   "name": "Harold Frederic",
+   "deathYear": 1898
   },
-  {
-    "workKey": "pointed-roofs",
-    "titleNative": "Pointed Roofs",
-    "titleZh": null,
-    "author": { "name": "Dorothy Richardson", "deathYear": 1957 },
-    "lang": "en",
-    "pubYear": 1915,
-    "sources": [{ "source": "gutenberg", "ref": "3019" }],
-    "status": "candidate",
-    "gap": "待核",
-    "evidence": {
-      "deathYear": "Gutenberg 目录:1873-1957",
-      "pubYear": "初版 1915(人工,未交叉核对)",
-      "checkedAt": "2026-12-08"
-    },
-    "notes": "《朝圣》系列第一卷;其余各卷另行登记。"
-  }
+  "lang": "en",
+  "pubYear": 1896,
+  "sources": [
+   {
+    "source": "standardebooks",
+    "ref": "harold-frederic_the-damnation-of-theron-ware"
+   },
+   {
+    "source": "gutenberg",
+    "ref": "133"
+   }
+  ],
+  "status": "verified",
+  "gap": "待核",
+  "evidence": {
+   "deathYear": "Wikidata Q1585832 P570",
+   "pubYear": "Wikidata Q7728785 P577",
+   "checkedAt": "2026-12-08",
+   "verifyTried": 1,
+   "wikidata": "Q7728785",
+   "authorWikidata": [
+    "Q1585832"
+   ]
+  },
+  "hints": {
+   "search": [
+    "The Damnation of Theron Ware"
+   ],
+   "surname": "Frederic"
+  },
+  "tier": 2,
+  "issues": []
+ },
+ {
+  "workKey": "south-wind",
+  "titleNative": "South Wind",
+  "titleZh": null,
+  "author": {
+   "name": "Norman Douglas",
+   "deathYear": 1952
+  },
+  "lang": "en",
+  "pubYear": 1917,
+  "sources": [
+   {
+    "source": "gutenberg",
+    "ref": "4508"
+   }
+  ],
+  "status": "verified",
+  "gap": "待核",
+  "evidence": {
+   "deathYear": "Wikidata Q1243973 P570",
+   "pubYear": "Wikidata Q1236743 P577",
+   "checkedAt": "2026-12-08",
+   "verifyTried": 1,
+   "wikidata": "Q1236743",
+   "authorWikidata": [
+    "Q1243973"
+   ]
+  },
+  "hints": {
+   "search": [
+    "South Wind (novel)",
+    "South Wind"
+   ],
+   "surname": "Douglas"
+  },
+  "tier": 2,
+  "issues": []
+ },
+ {
+  "workKey": "pointed-roofs",
+  "titleNative": "Pointed Roofs",
+  "titleZh": null,
+  "author": {
+   "name": "Dorothy Richardson",
+   "deathYear": 1957
+  },
+  "lang": "en",
+  "pubYear": 1915,
+  "sources": [
+   {
+    "source": "gutenberg",
+    "ref": "3019"
+   }
+  ],
+  "status": "verified",
+  "gap": "待核",
+  "evidence": {
+   "deathYear": "Wikidata Q447268 P570",
+   "pubYear": "初版 1915(人工,未交叉核对)",
+   "checkedAt": "2026-12-08",
+   "verifyTried": 1,
+   "wikidata": "Q30324308",
+   "authorWikidata": [
+    "Q447268"
+   ]
+  },
+  "notes": "《朝圣》系列第一卷;其余各卷另行登记。",
+  "hints": {
+   "search": [
+    "Pointed Roofs"
+   ],
+   "surname": "Richardson"
+  },
+  "tier": 2,
+  "issues": [
+   "Wikidata 无出版年,沿用人工值"
+  ]
+ },
+ {
+  "workKey": "cane",
+  "titleNative": "Cane",
+  "titleZh": null,
+  "author": {
+   "name": "Jean Toomer",
+   "deathYear": 1967
+  },
+  "lang": "en",
+  "pubYear": 1923,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Cane (novel)"
+   ],
+   "surname": "Toomer"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "home-to-harlem",
+  "titleNative": "Home to Harlem",
+  "titleZh": null,
+  "author": {
+   "name": "Claude McKay",
+   "deathYear": 1948
+  },
+  "lang": "en",
+  "pubYear": 1928,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Home to Harlem"
+   ],
+   "surname": "McKay"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "banjo",
+  "titleNative": "Banjo",
+  "titleZh": null,
+  "author": {
+   "name": "Claude McKay",
+   "deathYear": 1948
+  },
+  "lang": "en",
+  "pubYear": 1929,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Banjo (novel)"
+   ],
+   "surname": "McKay"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "hazard-of-new-fortunes",
+  "titleNative": "A Hazard of New Fortunes",
+  "titleZh": null,
+  "author": {
+   "name": "William Dean Howells",
+   "deathYear": 1920
+  },
+  "lang": "en",
+  "pubYear": 1890,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "A Hazard of New Fortunes"
+   ],
+   "surname": "Howells"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "conjure-woman",
+  "titleNative": "The Conjure Woman",
+  "titleZh": null,
+  "author": {
+   "name": "Charles W. Chesnutt",
+   "deathYear": 1932
+  },
+  "lang": "en",
+  "pubYear": 1899,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "The Conjure Woman"
+   ],
+   "surname": "Chesnutt"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "marrow-of-tradition",
+  "titleNative": "The Marrow of Tradition",
+  "titleZh": null,
+  "author": {
+   "name": "Charles W. Chesnutt",
+   "deathYear": 1932
+  },
+  "lang": "en",
+  "pubYear": 1901,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "The Marrow of Tradition"
+   ],
+   "surname": "Chesnutt"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "iola-leroy",
+  "titleNative": "Iola Leroy",
+  "titleZh": null,
+  "author": {
+   "name": "Frances E. W. Harper",
+   "deathYear": 1911
+  },
+  "lang": "en",
+  "pubYear": 1892,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Iola Leroy"
+   ],
+   "surname": "Harper"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "my-brilliant-career",
+  "titleNative": "My Brilliant Career",
+  "titleZh": null,
+  "author": {
+   "name": "Miles Franklin",
+   "deathYear": 1954
+  },
+  "lang": "en",
+  "pubYear": 1901,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "My Brilliant Career"
+   ],
+   "surname": "Franklin"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "getting-of-wisdom",
+  "titleNative": "The Getting of Wisdom",
+  "titleZh": null,
+  "author": {
+   "name": "Henry Handel Richardson",
+   "deathYear": 1946
+  },
+  "lang": "en",
+  "pubYear": 1910,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "The Getting of Wisdom"
+   ],
+   "surname": "Richardson"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "crock-of-gold",
+  "titleNative": "The Crock of Gold",
+  "titleZh": null,
+  "author": {
+   "name": "James Stephens",
+   "deathYear": 1950
+  },
+  "lang": "en",
+  "pubYear": 1912,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "The Crock of Gold"
+   ],
+   "surname": "Stephens"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "poisoned-chocolates",
+  "titleNative": "The Poisoned Chocolates Case",
+  "titleZh": null,
+  "author": {
+   "name": "Anthony Berkeley",
+   "deathYear": 1971
+  },
+  "lang": "en",
+  "pubYear": 1929,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "疑已有中译(待核)",
+  "hints": {
+   "search": [
+    "The Poisoned Chocolates Case"
+   ],
+   "surname": "Berkeley"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "skylark-of-space",
+  "titleNative": "The Skylark of Space",
+  "titleZh": null,
+  "author": {
+   "name": "Edward Elmer Smith",
+   "deathYear": 1965
+  },
+  "lang": "en",
+  "pubYear": 1928,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "The Skylark of Space"
+   ],
+   "surname": "Smith"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "voyage-to-arcturus",
+  "titleNative": "A Voyage to Arcturus",
+  "titleZh": null,
+  "author": {
+   "name": "David Lindsay",
+   "deathYear": 1945
+  },
+  "lang": "en",
+  "pubYear": 1920,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "A Voyage to Arcturus"
+   ],
+   "surname": "Lindsay"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "night-land",
+  "titleNative": "The Night Land",
+  "titleZh": null,
+  "author": {
+   "name": "William Hope Hodgson",
+   "deathYear": 1918
+  },
+  "lang": "en",
+  "pubYear": 1912,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "The Night Land"
+   ],
+   "surname": "Hodgson"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "lud-in-the-mist",
+  "titleNative": "Lud-in-the-Mist",
+  "titleZh": null,
+  "author": {
+   "name": "Hope Mirrlees",
+   "deathYear": 1978
+  },
+  "lang": "en",
+  "pubYear": 1926,
+  "sources": [],
+  "status": "candidate",
+  "tier": 0,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Lud-in-the-Mist"
+   ],
+   "surname": "Mirrlees"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "作者 1978 年去世,中国线 2029 年开放"
+ },
+ {
+  "workKey": "elizabeth-german-garden",
+  "titleNative": "Elizabeth and Her German Garden",
+  "titleZh": null,
+  "author": {
+   "name": "Elizabeth von Arnim",
+   "deathYear": 1941
+  },
+  "lang": "en",
+  "pubYear": 1898,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Elizabeth and Her German Garden"
+   ],
+   "surname": "Arnim"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "new-grub-street",
+  "titleNative": "New Grub Street",
+  "titleZh": null,
+  "author": {
+   "name": "George Gissing",
+   "deathYear": 1903
+  },
+  "lang": "en",
+  "pubYear": 1891,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "New Grub Street"
+   ],
+   "surname": "Gissing"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "tarr",
+  "titleNative": "Tarr",
+  "titleZh": null,
+  "author": {
+   "name": "Wyndham Lewis",
+   "deathYear": 1957
+  },
+  "lang": "en",
+  "pubYear": 1918,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Tarr (novel)"
+   ],
+   "surname": "Lewis"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "1918 年与 1928 年两个版本,出版年以哪个为准需确认"
+ },
+ {
+  "workKey": "odd-women",
+  "titleNative": "The Odd Women",
+  "titleZh": null,
+  "author": {
+   "name": "George Gissing",
+   "deathYear": 1903
+  },
+  "lang": "en",
+  "pubYear": 1893,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "The Odd Women"
+   ],
+   "surname": "Gissing"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "grandissimes",
+  "titleNative": "The Grandissimes",
+  "titleZh": null,
+  "author": {
+   "name": "George Washington Cable",
+   "deathYear": 1925
+  },
+  "lang": "en",
+  "pubYear": 1880,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "The Grandissimes"
+   ],
+   "surname": "Cable"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "african-farm",
+  "titleNative": "The Story of an African Farm",
+  "titleZh": null,
+  "author": {
+   "name": "Olive Schreiner",
+   "deathYear": 1920
+  },
+  "lang": "en",
+  "pubYear": 1883,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "The Story of an African Farm"
+   ],
+   "surname": "Schreiner"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "esther-waters",
+  "titleNative": "Esther Waters",
+  "titleZh": null,
+  "author": {
+   "name": "George Moore",
+   "deathYear": 1933
+  },
+  "lang": "en",
+  "pubYear": 1894,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Esther Waters"
+   ],
+   "surname": "Moore"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "bread-givers",
+  "titleNative": "Bread Givers",
+  "titleZh": null,
+  "author": {
+   "name": "Anzia Yezierska",
+   "deathYear": 1970
+  },
+  "lang": "en",
+  "pubYear": 1925,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Bread Givers"
+   ],
+   "surname": "Yezierska"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "Gutenberg 与 Standard Ebooks 快照中均未找到"
+ },
+ {
+  "workKey": "jalna",
+  "titleNative": "Jalna",
+  "titleZh": null,
+  "author": {
+   "name": "Mazo de la Roche",
+   "deathYear": 1959
+  },
+  "lang": "en",
+  "pubYear": 1927,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Jalna (novel)"
+   ],
+   "surname": "Roche"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "Gutenberg 与 Standard Ebooks 快照中均未找到"
+ },
+ {
+  "workKey": "richard-mahony",
+  "titleNative": "The Fortunes of Richard Mahony",
+  "titleZh": null,
+  "author": {
+   "name": "Henry Handel Richardson",
+   "deathYear": 1946
+  },
+  "lang": "en",
+  "pubYear": 1929,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "The Fortunes of Richard Mahony"
+   ],
+   "surname": "Richardson"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "三部曲,1917–1929;出版年取最晚一卷。快照中未找到"
+ },
+ {
+  "workKey": "koya-hijiri",
+  "titleNative": "高野聖",
+  "titleZh": "高野圣",
+  "author": {
+   "name": "泉鏡花",
+   "deathYear": 1939
+  },
+  "lang": "ja",
+  "pubYear": 1900,
+  "sources": [],
+  "status": "candidate",
+  "tier": 3,
+  "gap": "中译零散(待核)",
+  "hints": {
+   "search": [
+    "高野聖"
+   ],
+   "surname": "泉鏡花"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "utajima",
+  "titleNative": "歌行燈",
+  "titleZh": "歌行灯",
+  "author": {
+   "name": "泉鏡花",
+   "deathYear": 1939
+  },
+  "lang": "ja",
+  "pubYear": 1910,
+  "sources": [],
+  "status": "candidate",
+  "tier": 3,
+  "gap": "中译零散(待核)",
+  "hints": {
+   "search": [
+    "歌行燈"
+   ],
+   "surname": "泉鏡花"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "kikai",
+  "titleNative": "機械",
+  "titleZh": null,
+  "author": {
+   "name": "横光利一",
+   "deathYear": 1947
+  },
+  "lang": "ja",
+  "pubYear": 1930,
+  "sources": [],
+  "status": "candidate",
+  "tier": 3,
+  "gap": "中译零散(待核)",
+  "hints": {
+   "search": [
+    "機械 (小説)",
+    "機械 横光利一"
+   ],
+   "surname": "横光利一"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "nichirin",
+  "titleNative": "日輪",
+  "titleZh": null,
+  "author": {
+   "name": "横光利一",
+   "deathYear": 1947
+  },
+  "lang": "ja",
+  "pubYear": 1923,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "中译零散(待核)",
+  "hints": {
+   "search": [
+    "日輪 (小説)",
+    "日輪 横光利一"
+   ],
+   "surname": "横光利一"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "gojuno-to",
+  "titleNative": "五重塔",
+  "titleZh": "五重塔",
+  "author": {
+   "name": "幸田露伴",
+   "deathYear": 1947
+  },
+  "lang": "ja",
+  "pubYear": 1892,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "中译少(待核)",
+  "hints": {
+   "search": [
+    "五重塔 (小説)",
+    "五重塔 幸田露伴"
+   ],
+   "surname": "幸田露伴"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "takekurabe",
+  "titleNative": "たけくらべ",
+  "titleZh": "青梅竹马",
+  "author": {
+   "name": "樋口一葉",
+   "deathYear": 1896
+  },
+  "lang": "ja",
+  "pubYear": 1895,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "已有中译,篇幅短",
+  "hints": {
+   "search": [
+    "たけくらべ"
+   ],
+   "surname": "樋口一葉"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "nigorie",
+  "titleNative": "にごりえ",
+  "titleZh": "浊流",
+  "author": {
+   "name": "樋口一葉",
+   "deathYear": 1896
+  },
+  "lang": "ja",
+  "pubYear": 1895,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "已有中译,篇幅短",
+  "hints": {
+   "search": [
+    "にごりえ"
+   ],
+   "surname": "樋口一葉"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "shisei",
+  "titleNative": "刺青",
+  "titleZh": "刺青",
+  "author": {
+   "name": "谷崎潤一郎",
+   "deathYear": 1965
+  },
+  "lang": "ja",
+  "pubYear": 1910,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "已有中译",
+  "hints": {
+   "search": [
+    "刺青 (小説)",
+    "刺青 谷崎潤一郎"
+   ],
+   "surname": "谷崎潤一郎"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "chino-ashigaru",
+  "titleNative": "痴人の愛",
+  "titleZh": "痴人之爱",
+  "author": {
+   "name": "谷崎潤一郎",
+   "deathYear": 1965
+  },
+  "lang": "ja",
+  "pubYear": 1924,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "已有中译",
+  "hints": {
+   "search": [
+    "痴人の愛"
+   ],
+   "surname": "谷崎潤一郎"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "maihime",
+  "titleNative": "舞姫",
+  "titleZh": "舞姬",
+  "author": {
+   "name": "森鷗外",
+   "deathYear": 1922
+  },
+  "lang": "ja",
+  "pubYear": 1890,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "已有中译",
+  "hints": {
+   "search": [
+    "舞姫 (小説)",
+    "舞姫 森鷗外"
+   ],
+   "surname": "森鷗外"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "ude-kurabe",
+  "titleNative": "腕くらべ",
+  "titleZh": null,
+  "author": {
+   "name": "永井荷風",
+   "deathYear": 1959
+  },
+  "lang": "ja",
+  "pubYear": 1916,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "腕くらべ"
+   ],
+   "surname": "永井荷風"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "daibosatsu-toge",
+  "titleNative": "大菩薩峠",
+  "titleZh": null,
+  "author": {
+   "name": "中里介山",
+   "deathYear": 1944
+  },
+  "lang": "ja",
+  "pubYear": 1913,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "大菩薩峠"
+   ],
+   "surname": "中里介山"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "长篇连载,体量大"
+ },
+ {
+  "workKey": "shanhai",
+  "titleNative": "上海",
+  "titleZh": "上海",
+  "author": {
+   "name": "横光利一",
+   "deathYear": 1947
+  },
+  "lang": "ja",
+  "pubYear": 1932,
+  "sources": [],
+  "status": "candidate",
+  "tier": 0,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "上海 (小説)",
+    "上海 横光利一"
+   ],
+   "surname": "横光利一"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "单行本 1932 年,美国线 2028 年开放"
+ },
+ {
+  "workKey": "shunkinsho",
+  "titleNative": "春琴抄",
+  "titleZh": "春琴抄",
+  "author": {
+   "name": "谷崎潤一郎",
+   "deathYear": 1965
+  },
+  "lang": "ja",
+  "pubYear": 1933,
+  "sources": [],
+  "status": "candidate",
+  "tier": 0,
+  "gap": "已有中译",
+  "hints": {
+   "search": [
+    "春琴抄"
+   ],
+   "surname": "谷崎潤一郎"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "1933 年,美国线 2029 年开放"
+ },
+ {
+  "workKey": "dogura-magura",
+  "titleNative": "ドグラ・マグラ",
+  "titleZh": "脑髓地狱",
+  "author": {
+   "name": "夢野久作",
+   "deathYear": 1936
+  },
+  "lang": "ja",
+  "pubYear": 1935,
+  "sources": [],
+  "status": "candidate",
+  "tier": 0,
+  "gap": "已有中译",
+  "hints": {
+   "search": [
+    "ドグラ・マグラ"
+   ],
+   "surname": "夢野久作"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "1935 年,美国线 2031 年开放"
+ },
+ {
+  "workKey": "hashire-merosu",
+  "titleNative": "走れメロス",
+  "titleZh": "跑吧!梅洛斯",
+  "author": {
+   "name": "太宰治",
+   "deathYear": 1948
+  },
+  "lang": "ja",
+  "pubYear": 1940,
+  "sources": [],
+  "status": "candidate",
+  "tier": 0,
+  "gap": "已有中译",
+  "hints": {
+   "search": [
+    "走れメロス"
+   ],
+   "surname": "太宰治"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "1940 年,美国线 2036 年开放"
+ },
+ {
+  "workKey": "sangetsuki",
+  "titleNative": "山月記",
+  "titleZh": "山月记",
+  "author": {
+   "name": "中島敦",
+   "deathYear": 1942
+  },
+  "lang": "ja",
+  "pubYear": 1942,
+  "sources": [],
+  "status": "candidate",
+  "tier": 0,
+  "gap": "已有中译",
+  "hints": {
+   "search": [
+    "山月記"
+   ],
+   "surname": "中島敦"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "1942 年,美国线 2038 年开放"
+ },
+ {
+  "workKey": "i-malavoglia",
+  "titleNative": "I Malavoglia",
+  "titleZh": null,
+  "author": {
+   "name": "Giovanni Verga",
+   "deathYear": 1922
+  },
+  "lang": "it",
+  "pubYear": 1881,
+  "sources": [],
+  "status": "candidate",
+  "tier": 3,
+  "gap": "中译极少(待核)",
+  "hints": {
+   "search": [
+    "I Malavoglia"
+   ],
+   "surname": "Verga"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "canne-al-vento",
+  "titleNative": "Canne al vento",
+  "titleZh": "风中芦苇",
+  "author": {
+   "name": "Grazia Deledda",
+   "deathYear": 1936
+  },
+  "lang": "it",
+  "pubYear": 1913,
+  "sources": [],
+  "status": "candidate",
+  "tier": 3,
+  "gap": "中译极少(待核)",
+  "hints": {
+   "search": [
+    "Canne al vento"
+   ],
+   "surname": "Deledda"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "la-madre",
+  "titleNative": "La madre",
+  "titleZh": "母亲",
+  "author": {
+   "name": "Grazia Deledda",
+   "deathYear": 1936
+  },
+  "lang": "it",
+  "pubYear": 1920,
+  "sources": [],
+  "status": "candidate",
+  "tier": 3,
+  "gap": "中译极少(待核)",
+  "hints": {
+   "search": [
+    "La madre (romanzo)",
+    "La madre romanzo Deledda"
+   ],
+   "surname": "Deledda"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "uno-nessuno-centomila",
+  "titleNative": "Uno, nessuno e centomila",
+  "titleZh": null,
+  "author": {
+   "name": "Luigi Pirandello",
+   "deathYear": 1936
+  },
+  "lang": "it",
+  "pubYear": 1926,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "中译少(待核)",
+  "hints": {
+   "search": [
+    "Uno, nessuno e centomila"
+   ],
+   "surname": "Pirandello"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "coscienza-di-zeno",
+  "titleNative": "La coscienza di Zeno",
+  "titleZh": "泽诺的意识",
+  "author": {
+   "name": "Italo Svevo",
+   "deathYear": 1928
+  },
+  "lang": "it",
+  "pubYear": 1923,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "已有中译",
+  "hints": {
+   "search": [
+    "La coscienza di Zeno"
+   ],
+   "surname": "Svevo"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "piccolo-mondo-antico",
+  "titleNative": "Piccolo mondo antico",
+  "titleZh": null,
+  "author": {
+   "name": "Antonio Fogazzaro",
+   "deathYear": 1911
+  },
+  "lang": "it",
+  "pubYear": 1895,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "中译少(待核)",
+  "hints": {
+   "search": [
+    "Piccolo mondo antico"
+   ],
+   "surname": "Fogazzaro"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "der-nachtsommer",
+  "titleNative": "Der Nachsommer",
+  "titleZh": null,
+  "author": {
+   "name": "Adalbert Stifter",
+   "deathYear": 1868
+  },
+  "lang": "de",
+  "pubYear": 1857,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Der Nachsommer"
+   ],
+   "surname": "Stifter"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "effi-briest",
+  "titleNative": "Effi Briest",
+  "titleZh": "艾菲·布里斯特",
+  "author": {
+   "name": "Theodor Fontane",
+   "deathYear": 1898
+  },
+  "lang": "de",
+  "pubYear": 1895,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "已有中译",
+  "hints": {
+   "search": [
+    "Effi Briest"
+   ],
+   "surname": "Fontane"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "juerg-jenatsch",
+  "titleNative": "Jürg Jenatsch",
+  "titleZh": null,
+  "author": {
+   "name": "Conrad Ferdinand Meyer",
+   "deathYear": 1898
+  },
+  "lang": "de",
+  "pubYear": 1876,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Jürg Jenatsch (Roman)",
+    "Jürg Jenatsch Romans"
+   ],
+   "surname": "Meyer"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "der-fall-maurizius",
+  "titleNative": "Der Fall Maurizius",
+  "titleZh": null,
+  "author": {
+   "name": "Jakob Wassermann",
+   "deathYear": 1934
+  },
+  "lang": "de",
+  "pubYear": 1928,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Der Fall Maurizius"
+   ],
+   "surname": "Wassermann"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "der-weg-ins-freie",
+  "titleNative": "Der Weg ins Freie",
+  "titleZh": null,
+  "author": {
+   "name": "Arthur Schnitzler",
+   "deathYear": 1931
+  },
+  "lang": "de",
+  "pubYear": 1908,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Der Weg ins Freie"
+   ],
+   "surname": "Schnitzler"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "kristin-lavransdatter",
+  "titleNative": "Kristin Lavransdatter",
+  "titleZh": null,
+  "author": {
+   "name": "Sigrid Undset",
+   "deathYear": 1949
+  },
+  "lang": "en",
+  "pubYear": 1922,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "已有中译",
+  "hints": {
+   "search": [
+    "Kristin Lavransdatter"
+   ],
+   "surname": "Undset"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "三部曲,1920–1922;出版年取最晚一卷"
+ },
+ {
+  "workKey": "markens-groede",
+  "titleNative": "Markens grøde",
+  "titleZh": "大地的成长",
+  "author": {
+   "name": "Knut Hamsun",
+   "deathYear": 1952
+  },
+  "lang": "no",
+  "pubYear": 1917,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "旧译(待核)",
+  "hints": {
+   "search": [
+    "Markens grøde"
+   ],
+   "surname": "Hamsun"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "pan",
+  "titleNative": "Pan",
+  "titleZh": "潘",
+  "author": {
+   "name": "Knut Hamsun",
+   "deathYear": 1952
+  },
+  "lang": "en",
+  "pubYear": 1894,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "旧译(待核)",
+  "hints": {
+   "search": [
+    "Pan (roman)",
+    "Pan Hamsun roman"
+   ],
+   "surname": "Hamsun"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "doktor-glas",
+  "titleNative": "Doktor Glas",
+  "titleZh": null,
+  "author": {
+   "name": "Hjalmar Söderberg",
+   "deathYear": 1941
+  },
+  "lang": "sv",
+  "pubYear": 1905,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Doktor Glas"
+   ],
+   "surname": "Söderberg"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "niels-lyhne",
+  "titleNative": "Niels Lyhne",
+  "titleZh": null,
+  "author": {
+   "name": "Jens Peter Jacobsen",
+   "deathYear": 1886
+  },
+  "lang": "da",
+  "pubYear": 1880,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Niels Lyhne"
+   ],
+   "surname": "Jacobsen"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "lalka",
+  "titleNative": "Lalka",
+  "titleZh": "玩偶",
+  "author": {
+   "name": "Bolesław Prus",
+   "deathYear": 1912
+  },
+  "lang": "pl",
+  "pubYear": 1890,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "旧译(待核)",
+  "hints": {
+   "search": [
+    "Lalka (powieść)",
+    "Lalka"
+   ],
+   "surname": "Prus"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "kamen",
+  "titleNative": "Камень",
+  "titleZh": "石头",
+  "author": {
+   "name": "Осип Мандельштам",
+   "deathYear": 1938
+  },
+  "lang": "ru",
+  "pubYear": 1913,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "有译(待核)",
+  "hints": {
+   "search": [
+    "Камень (сборник Мандельштама)",
+    "Камень Мандельштам"
+   ],
+   "surname": "мандельштам"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "诗集"
+ },
+ {
+  "workKey": "tristia",
+  "titleNative": "Tristia",
+  "titleZh": null,
+  "author": {
+   "name": "Осип Мандельштам",
+   "deathYear": 1938
+  },
+  "lang": "ru",
+  "pubYear": 1922,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "有译(待核)",
+  "hints": {
+   "search": [
+    "Tristia (Мандельштам)",
+    "Тристиа Осип Мандельштам"
+   ],
+   "surname": "мандельштам"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "诗集"
+ },
+ {
+  "workKey": "niebla",
+  "titleNative": "Niebla",
+  "titleZh": "雾",
+  "author": {
+   "name": "Miguel de Unamuno",
+   "deathYear": 1936
+  },
+  "lang": "es",
+  "pubYear": 1914,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Niebla (novela)",
+    "Niebla novela"
+   ],
+   "surname": "Unamuno"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "os-maias",
+  "titleNative": "Os Maias",
+  "titleZh": null,
+  "author": {
+   "name": "Eça de Queirós",
+   "deathYear": 1900
+  },
+  "lang": "pt",
+  "pubYear": 1888,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Os Maias"
+   ],
+   "surname": "Queirós"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "marie-claire",
+  "titleNative": "Marie-Claire",
+  "titleZh": null,
+  "author": {
+   "name": "Marguerite Audoux",
+   "deathYear": 1937
+  },
+  "lang": "fr",
+  "pubYear": 1910,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Marie-Claire (roman)",
+    "Marie-Claire roman Audoux"
+   ],
+   "surname": "Audoux"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "jardin-des-supplices",
+  "titleNative": "Le Jardin des supplices",
+  "titleZh": "酷刑花园",
+  "author": {
+   "name": "Octave Mirbeau",
+   "deathYear": 1917
+  },
+  "lang": "fr",
+  "pubYear": 1899,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "已有中译(待核)",
+  "hints": {
+   "search": [
+    "Le Jardin des supplices"
+   ],
+   "surname": "Mirbeau"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ },
+ {
+  "workKey": "eve-future",
+  "titleNative": "L'Ève future",
+  "titleZh": "未来的夏娃",
+  "author": {
+   "name": "Villiers de L'Isle-Adam",
+   "deathYear": 1889
+  },
+  "lang": "fr",
+  "pubYear": 1886,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "已有中译(待核)",
+  "hints": {
+   "search": [
+    "L'Ève future"
+   ],
+   "surname": "Villiers"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": ""
+ }
 ]

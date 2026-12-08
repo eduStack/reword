@@ -79,13 +79,26 @@
     "ref": "133"
    }
   ],
-  "status": "candidate",
+  "status": "verified",
   "gap": "待核",
   "evidence": {
-   "deathYear": "Gutenberg 目录:1856-1898",
-   "pubYear": "初版 1896(人工,未交叉核对)",
-   "checkedAt": "2026-12-08"
+   "deathYear": "Wikidata Q1585832 P570",
+   "pubYear": "Wikidata Q7728785 P577",
+   "checkedAt": "2026-12-08",
+   "verifyTried": 1,
+   "wikidata": "Q7728785",
+   "authorWikidata": [
+    "Q1585832"
+   ]
   },
+  "hints": {
+   "search": [
+    "The Damnation of Theron Ware"
+   ],
+   "surname": "Frederic"
+  },
+  "tier": 2,
+  "issues": [],
   "copyright": {
    "checkedYear": 2026,
    "us": {
@@ -134,13 +147,27 @@
     "ref": "4508"
    }
   ],
-  "status": "candidate",
+  "status": "verified",
   "gap": "待核",
   "evidence": {
-   "deathYear": "Gutenberg 目录:1868-1952",
-   "pubYear": "初版 1917(人工,未交叉核对)",
-   "checkedAt": "2026-12-08"
+   "deathYear": "Wikidata Q1243973 P570",
+   "pubYear": "Wikidata Q1236743 P577",
+   "checkedAt": "2026-12-08",
+   "verifyTried": 1,
+   "wikidata": "Q1236743",
+   "authorWikidata": [
+    "Q1243973"
+   ]
   },
+  "hints": {
+   "search": [
+    "South Wind (novel)",
+    "South Wind"
+   ],
+   "surname": "Douglas"
+  },
+  "tier": 2,
+  "issues": [],
   "copyright": {
    "checkedYear": 2026,
    "us": {
@@ -189,14 +216,29 @@
     "ref": "3019"
    }
   ],
-  "status": "candidate",
+  "status": "verified",
   "gap": "待核",
   "evidence": {
-   "deathYear": "Gutenberg 目录:1873-1957",
+   "deathYear": "Wikidata Q447268 P570",
    "pubYear": "初版 1915(人工,未交叉核对)",
-   "checkedAt": "2026-12-08"
+   "checkedAt": "2026-12-08",
+   "verifyTried": 1,
+   "wikidata": "Q30324308",
+   "authorWikidata": [
+    "Q447268"
+   ]
   },
   "notes": "《朝圣》系列第一卷;其余各卷另行登记。",
+  "hints": {
+   "search": [
+    "Pointed Roofs"
+   ],
+   "surname": "Richardson"
+  },
+  "tier": 2,
+  "issues": [
+   "Wikidata 无出版年,沿用人工值"
+  ],
   "copyright": {
    "checkedYear": 2026,
    "us": {
@@ -227,6 +269,3782 @@
    "status": "pd",
    "basis": "出版年 1915 ≤ 1930;作者卒年 1957,中国卒后 50 年",
    "availableYear": 2011
+  }
+ },
+ {
+  "workKey": "cane",
+  "titleNative": "Cane",
+  "titleZh": null,
+  "author": {
+   "name": "Jean Toomer",
+   "deathYear": 1967
+  },
+  "lang": "en",
+  "pubYear": 1923,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Cane (novel)"
+   ],
+   "surname": "Toomer"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1923 ≤ 1930",
+    "pdYear": 2019
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1967,中国卒后 50 年",
+    "pdYear": 2018
+   },
+   "eu": {
+    "status": "protected",
+    "basis": "作者卒年 1967,欧盟卒后 70 年",
+    "pdYear": 2038
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1967,加拿大旧法下已公版",
+    "pdYear": 2018
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1967,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 2018
+   },
+   "status": "pd",
+   "basis": "出版年 1923 ≤ 1930;作者卒年 1967,中国卒后 50 年",
+   "availableYear": 2019
+  }
+ },
+ {
+  "workKey": "home-to-harlem",
+  "titleNative": "Home to Harlem",
+  "titleZh": null,
+  "author": {
+   "name": "Claude McKay",
+   "deathYear": 1948
+  },
+  "lang": "en",
+  "pubYear": 1928,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Home to Harlem"
+   ],
+   "surname": "McKay"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1928 ≤ 1930",
+    "pdYear": 2024
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1948,中国卒后 50 年",
+    "pdYear": 1999
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1948,欧盟卒后 70 年",
+    "pdYear": 2019
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1948,加拿大旧法下已公版",
+    "pdYear": 1999
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1948,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1999
+   },
+   "status": "pd",
+   "basis": "出版年 1928 ≤ 1930;作者卒年 1948,中国卒后 50 年",
+   "availableYear": 2024
+  }
+ },
+ {
+  "workKey": "banjo",
+  "titleNative": "Banjo",
+  "titleZh": null,
+  "author": {
+   "name": "Claude McKay",
+   "deathYear": 1948
+  },
+  "lang": "en",
+  "pubYear": 1929,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Banjo (novel)"
+   ],
+   "surname": "McKay"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1929 ≤ 1930",
+    "pdYear": 2025
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1948,中国卒后 50 年",
+    "pdYear": 1999
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1948,欧盟卒后 70 年",
+    "pdYear": 2019
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1948,加拿大旧法下已公版",
+    "pdYear": 1999
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1948,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1999
+   },
+   "status": "pd",
+   "basis": "出版年 1929 ≤ 1930;作者卒年 1948,中国卒后 50 年",
+   "availableYear": 2025
+  }
+ },
+ {
+  "workKey": "hazard-of-new-fortunes",
+  "titleNative": "A Hazard of New Fortunes",
+  "titleZh": null,
+  "author": {
+   "name": "William Dean Howells",
+   "deathYear": 1920
+  },
+  "lang": "en",
+  "pubYear": 1890,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "A Hazard of New Fortunes"
+   ],
+   "surname": "Howells"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1890 ≤ 1930",
+    "pdYear": 1986
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1920,中国卒后 50 年",
+    "pdYear": 1971
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1920,欧盟卒后 70 年",
+    "pdYear": 1991
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1920,加拿大旧法下已公版",
+    "pdYear": 1971
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1920,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1971
+   },
+   "status": "pd",
+   "basis": "出版年 1890 ≤ 1930;作者卒年 1920,中国卒后 50 年",
+   "availableYear": 1986
+  }
+ },
+ {
+  "workKey": "conjure-woman",
+  "titleNative": "The Conjure Woman",
+  "titleZh": null,
+  "author": {
+   "name": "Charles W. Chesnutt",
+   "deathYear": 1932
+  },
+  "lang": "en",
+  "pubYear": 1899,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "The Conjure Woman"
+   ],
+   "surname": "Chesnutt"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1899 ≤ 1930",
+    "pdYear": 1995
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1932,中国卒后 50 年",
+    "pdYear": 1983
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1932,欧盟卒后 70 年",
+    "pdYear": 2003
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1932,加拿大旧法下已公版",
+    "pdYear": 1983
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1932,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1983
+   },
+   "status": "pd",
+   "basis": "出版年 1899 ≤ 1930;作者卒年 1932,中国卒后 50 年",
+   "availableYear": 1995
+  }
+ },
+ {
+  "workKey": "marrow-of-tradition",
+  "titleNative": "The Marrow of Tradition",
+  "titleZh": null,
+  "author": {
+   "name": "Charles W. Chesnutt",
+   "deathYear": 1932
+  },
+  "lang": "en",
+  "pubYear": 1901,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "The Marrow of Tradition"
+   ],
+   "surname": "Chesnutt"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1901 ≤ 1930",
+    "pdYear": 1997
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1932,中国卒后 50 年",
+    "pdYear": 1983
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1932,欧盟卒后 70 年",
+    "pdYear": 2003
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1932,加拿大旧法下已公版",
+    "pdYear": 1983
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1932,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1983
+   },
+   "status": "pd",
+   "basis": "出版年 1901 ≤ 1930;作者卒年 1932,中国卒后 50 年",
+   "availableYear": 1997
+  }
+ },
+ {
+  "workKey": "iola-leroy",
+  "titleNative": "Iola Leroy",
+  "titleZh": null,
+  "author": {
+   "name": "Frances E. W. Harper",
+   "deathYear": 1911
+  },
+  "lang": "en",
+  "pubYear": 1892,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Iola Leroy"
+   ],
+   "surname": "Harper"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1892 ≤ 1930",
+    "pdYear": 1988
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1911,中国卒后 50 年",
+    "pdYear": 1962
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1911,欧盟卒后 70 年",
+    "pdYear": 1982
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1911,加拿大旧法下已公版",
+    "pdYear": 1962
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1911,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1962
+   },
+   "status": "pd",
+   "basis": "出版年 1892 ≤ 1930;作者卒年 1911,中国卒后 50 年",
+   "availableYear": 1988
+  }
+ },
+ {
+  "workKey": "my-brilliant-career",
+  "titleNative": "My Brilliant Career",
+  "titleZh": null,
+  "author": {
+   "name": "Miles Franklin",
+   "deathYear": 1954
+  },
+  "lang": "en",
+  "pubYear": 1901,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "My Brilliant Career"
+   ],
+   "surname": "Franklin"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1901 ≤ 1930",
+    "pdYear": 1997
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1954,中国卒后 50 年",
+    "pdYear": 2005
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1954,欧盟卒后 70 年",
+    "pdYear": 2025
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1954,加拿大旧法下已公版",
+    "pdYear": 2005
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1954,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 2005
+   },
+   "status": "pd",
+   "basis": "出版年 1901 ≤ 1930;作者卒年 1954,中国卒后 50 年",
+   "availableYear": 2005
+  }
+ },
+ {
+  "workKey": "getting-of-wisdom",
+  "titleNative": "The Getting of Wisdom",
+  "titleZh": null,
+  "author": {
+   "name": "Henry Handel Richardson",
+   "deathYear": 1946
+  },
+  "lang": "en",
+  "pubYear": 1910,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "The Getting of Wisdom"
+   ],
+   "surname": "Richardson"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1910 ≤ 1930",
+    "pdYear": 2006
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1946,中国卒后 50 年",
+    "pdYear": 1997
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1946,欧盟卒后 70 年",
+    "pdYear": 2017
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1946,加拿大旧法下已公版",
+    "pdYear": 1997
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1946,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1997
+   },
+   "status": "pd",
+   "basis": "出版年 1910 ≤ 1930;作者卒年 1946,中国卒后 50 年",
+   "availableYear": 2006
+  }
+ },
+ {
+  "workKey": "crock-of-gold",
+  "titleNative": "The Crock of Gold",
+  "titleZh": null,
+  "author": {
+   "name": "James Stephens",
+   "deathYear": 1950
+  },
+  "lang": "en",
+  "pubYear": 1912,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "The Crock of Gold"
+   ],
+   "surname": "Stephens"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1912 ≤ 1930",
+    "pdYear": 2008
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1950,中国卒后 50 年",
+    "pdYear": 2001
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1950,欧盟卒后 70 年",
+    "pdYear": 2021
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1950,加拿大旧法下已公版",
+    "pdYear": 2001
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1950,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 2001
+   },
+   "status": "pd",
+   "basis": "出版年 1912 ≤ 1930;作者卒年 1950,中国卒后 50 年",
+   "availableYear": 2008
+  }
+ },
+ {
+  "workKey": "poisoned-chocolates",
+  "titleNative": "The Poisoned Chocolates Case",
+  "titleZh": null,
+  "author": {
+   "name": "Anthony Berkeley",
+   "deathYear": 1971
+  },
+  "lang": "en",
+  "pubYear": 1929,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "疑已有中译(待核)",
+  "hints": {
+   "search": [
+    "The Poisoned Chocolates Case"
+   ],
+   "surname": "Berkeley"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1929 ≤ 1930",
+    "pdYear": 2025
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1971,中国卒后 50 年",
+    "pdYear": 2022
+   },
+   "eu": {
+    "status": "protected",
+    "basis": "作者卒年 1971,欧盟卒后 70 年",
+    "pdYear": 2042
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1971,加拿大旧法下已公版",
+    "pdYear": 2022
+   },
+   "jp": {
+    "status": "protected",
+    "basis": "作者卒年 1971,日本卒后 70 年",
+    "pdYear": 2042
+   },
+   "status": "pd",
+   "basis": "出版年 1929 ≤ 1930;作者卒年 1971,中国卒后 50 年",
+   "availableYear": 2025
+  }
+ },
+ {
+  "workKey": "skylark-of-space",
+  "titleNative": "The Skylark of Space",
+  "titleZh": null,
+  "author": {
+   "name": "Edward Elmer Smith",
+   "deathYear": 1965
+  },
+  "lang": "en",
+  "pubYear": 1928,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "The Skylark of Space"
+   ],
+   "surname": "Smith"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1928 ≤ 1930",
+    "pdYear": 2024
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1965,中国卒后 50 年",
+    "pdYear": 2016
+   },
+   "eu": {
+    "status": "protected",
+    "basis": "作者卒年 1965,欧盟卒后 70 年",
+    "pdYear": 2036
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1965,加拿大旧法下已公版",
+    "pdYear": 2016
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1965,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 2016
+   },
+   "status": "pd",
+   "basis": "出版年 1928 ≤ 1930;作者卒年 1965,中国卒后 50 年",
+   "availableYear": 2024
+  }
+ },
+ {
+  "workKey": "voyage-to-arcturus",
+  "titleNative": "A Voyage to Arcturus",
+  "titleZh": null,
+  "author": {
+   "name": "David Lindsay",
+   "deathYear": 1945
+  },
+  "lang": "en",
+  "pubYear": 1920,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "A Voyage to Arcturus"
+   ],
+   "surname": "Lindsay"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1920 ≤ 1930",
+    "pdYear": 2016
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1945,中国卒后 50 年",
+    "pdYear": 1996
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1945,欧盟卒后 70 年",
+    "pdYear": 2016
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1945,加拿大旧法下已公版",
+    "pdYear": 1996
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1945,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1996
+   },
+   "status": "pd",
+   "basis": "出版年 1920 ≤ 1930;作者卒年 1945,中国卒后 50 年",
+   "availableYear": 2016
+  }
+ },
+ {
+  "workKey": "night-land",
+  "titleNative": "The Night Land",
+  "titleZh": null,
+  "author": {
+   "name": "William Hope Hodgson",
+   "deathYear": 1918
+  },
+  "lang": "en",
+  "pubYear": 1912,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "The Night Land"
+   ],
+   "surname": "Hodgson"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1912 ≤ 1930",
+    "pdYear": 2008
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1918,中国卒后 50 年",
+    "pdYear": 1969
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1918,欧盟卒后 70 年",
+    "pdYear": 1989
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1918,加拿大旧法下已公版",
+    "pdYear": 1969
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1918,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1969
+   },
+   "status": "pd",
+   "basis": "出版年 1912 ≤ 1930;作者卒年 1918,中国卒后 50 年",
+   "availableYear": 2008
+  }
+ },
+ {
+  "workKey": "lud-in-the-mist",
+  "titleNative": "Lud-in-the-Mist",
+  "titleZh": null,
+  "author": {
+   "name": "Hope Mirrlees",
+   "deathYear": 1978
+  },
+  "lang": "en",
+  "pubYear": 1926,
+  "sources": [],
+  "status": "candidate",
+  "tier": 0,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Lud-in-the-Mist"
+   ],
+   "surname": "Mirrlees"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "作者 1978 年去世,中国线 2029 年开放",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1926 ≤ 1930",
+    "pdYear": 2022
+   },
+   "cn": {
+    "status": "protected",
+    "basis": "作者卒年 1978,中国卒后 50 年",
+    "pdYear": 2029
+   },
+   "eu": {
+    "status": "protected",
+    "basis": "作者卒年 1978,欧盟卒后 70 年",
+    "pdYear": 2049
+   },
+   "ca": {
+    "status": "protected",
+    "basis": "作者卒年 1978,加拿大卒后 70 年",
+    "pdYear": 2049
+   },
+   "jp": {
+    "status": "protected",
+    "basis": "作者卒年 1978,日本卒后 70 年",
+    "pdYear": 2049
+   },
+   "status": "protected",
+   "basis": "作者卒年 1978,中国卒后 50 年",
+   "availableYear": 2029
+  }
+ },
+ {
+  "workKey": "elizabeth-german-garden",
+  "titleNative": "Elizabeth and Her German Garden",
+  "titleZh": null,
+  "author": {
+   "name": "Elizabeth von Arnim",
+   "deathYear": 1941
+  },
+  "lang": "en",
+  "pubYear": 1898,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Elizabeth and Her German Garden"
+   ],
+   "surname": "Arnim"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1898 ≤ 1930",
+    "pdYear": 1994
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1941,中国卒后 50 年",
+    "pdYear": 1992
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1941,欧盟卒后 70 年",
+    "pdYear": 2012
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1941,加拿大旧法下已公版",
+    "pdYear": 1992
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1941,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1992
+   },
+   "status": "pd",
+   "basis": "出版年 1898 ≤ 1930;作者卒年 1941,中国卒后 50 年",
+   "availableYear": 1994
+  }
+ },
+ {
+  "workKey": "new-grub-street",
+  "titleNative": "New Grub Street",
+  "titleZh": null,
+  "author": {
+   "name": "George Gissing",
+   "deathYear": 1903
+  },
+  "lang": "en",
+  "pubYear": 1891,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "New Grub Street"
+   ],
+   "surname": "Gissing"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1891 ≤ 1930",
+    "pdYear": 1987
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1903,中国卒后 50 年",
+    "pdYear": 1954
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1903,欧盟卒后 70 年",
+    "pdYear": 1974
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1903,加拿大旧法下已公版",
+    "pdYear": 1954
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1903,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1954
+   },
+   "status": "pd",
+   "basis": "出版年 1891 ≤ 1930;作者卒年 1903,中国卒后 50 年",
+   "availableYear": 1987
+  }
+ },
+ {
+  "workKey": "tarr",
+  "titleNative": "Tarr",
+  "titleZh": null,
+  "author": {
+   "name": "Wyndham Lewis",
+   "deathYear": 1957
+  },
+  "lang": "en",
+  "pubYear": 1918,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Tarr (novel)"
+   ],
+   "surname": "Lewis"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "1918 年与 1928 年两个版本,出版年以哪个为准需确认",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1918 ≤ 1930",
+    "pdYear": 2014
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1957,中国卒后 50 年",
+    "pdYear": 2008
+   },
+   "eu": {
+    "status": "protected",
+    "basis": "作者卒年 1957,欧盟卒后 70 年",
+    "pdYear": 2028
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1957,加拿大旧法下已公版",
+    "pdYear": 2008
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1957,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 2008
+   },
+   "status": "pd",
+   "basis": "出版年 1918 ≤ 1930;作者卒年 1957,中国卒后 50 年",
+   "availableYear": 2014
+  }
+ },
+ {
+  "workKey": "odd-women",
+  "titleNative": "The Odd Women",
+  "titleZh": null,
+  "author": {
+   "name": "George Gissing",
+   "deathYear": 1903
+  },
+  "lang": "en",
+  "pubYear": 1893,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "The Odd Women"
+   ],
+   "surname": "Gissing"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1893 ≤ 1930",
+    "pdYear": 1989
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1903,中国卒后 50 年",
+    "pdYear": 1954
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1903,欧盟卒后 70 年",
+    "pdYear": 1974
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1903,加拿大旧法下已公版",
+    "pdYear": 1954
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1903,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1954
+   },
+   "status": "pd",
+   "basis": "出版年 1893 ≤ 1930;作者卒年 1903,中国卒后 50 年",
+   "availableYear": 1989
+  }
+ },
+ {
+  "workKey": "grandissimes",
+  "titleNative": "The Grandissimes",
+  "titleZh": null,
+  "author": {
+   "name": "George Washington Cable",
+   "deathYear": 1925
+  },
+  "lang": "en",
+  "pubYear": 1880,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "The Grandissimes"
+   ],
+   "surname": "Cable"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1880 ≤ 1930",
+    "pdYear": 1976
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1925,中国卒后 50 年",
+    "pdYear": 1976
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1925,欧盟卒后 70 年",
+    "pdYear": 1996
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1925,加拿大旧法下已公版",
+    "pdYear": 1976
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1925,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1976
+   },
+   "status": "pd",
+   "basis": "出版年 1880 ≤ 1930;作者卒年 1925,中国卒后 50 年",
+   "availableYear": 1976
+  }
+ },
+ {
+  "workKey": "african-farm",
+  "titleNative": "The Story of an African Farm",
+  "titleZh": null,
+  "author": {
+   "name": "Olive Schreiner",
+   "deathYear": 1920
+  },
+  "lang": "en",
+  "pubYear": 1883,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "The Story of an African Farm"
+   ],
+   "surname": "Schreiner"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1883 ≤ 1930",
+    "pdYear": 1979
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1920,中国卒后 50 年",
+    "pdYear": 1971
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1920,欧盟卒后 70 年",
+    "pdYear": 1991
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1920,加拿大旧法下已公版",
+    "pdYear": 1971
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1920,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1971
+   },
+   "status": "pd",
+   "basis": "出版年 1883 ≤ 1930;作者卒年 1920,中国卒后 50 年",
+   "availableYear": 1979
+  }
+ },
+ {
+  "workKey": "esther-waters",
+  "titleNative": "Esther Waters",
+  "titleZh": null,
+  "author": {
+   "name": "George Moore",
+   "deathYear": 1933
+  },
+  "lang": "en",
+  "pubYear": 1894,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Esther Waters"
+   ],
+   "surname": "Moore"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1894 ≤ 1930",
+    "pdYear": 1990
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1933,中国卒后 50 年",
+    "pdYear": 1984
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1933,欧盟卒后 70 年",
+    "pdYear": 2004
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1933,加拿大旧法下已公版",
+    "pdYear": 1984
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1933,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1984
+   },
+   "status": "pd",
+   "basis": "出版年 1894 ≤ 1930;作者卒年 1933,中国卒后 50 年",
+   "availableYear": 1990
+  }
+ },
+ {
+  "workKey": "bread-givers",
+  "titleNative": "Bread Givers",
+  "titleZh": null,
+  "author": {
+   "name": "Anzia Yezierska",
+   "deathYear": 1970
+  },
+  "lang": "en",
+  "pubYear": 1925,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Bread Givers"
+   ],
+   "surname": "Yezierska"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "Gutenberg 与 Standard Ebooks 快照中均未找到",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1925 ≤ 1930",
+    "pdYear": 2021
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1970,中国卒后 50 年",
+    "pdYear": 2021
+   },
+   "eu": {
+    "status": "protected",
+    "basis": "作者卒年 1970,欧盟卒后 70 年",
+    "pdYear": 2041
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1970,加拿大旧法下已公版",
+    "pdYear": 2021
+   },
+   "jp": {
+    "status": "protected",
+    "basis": "作者卒年 1970,日本卒后 70 年",
+    "pdYear": 2041
+   },
+   "status": "pd",
+   "basis": "出版年 1925 ≤ 1930;作者卒年 1970,中国卒后 50 年",
+   "availableYear": 2021
+  }
+ },
+ {
+  "workKey": "jalna",
+  "titleNative": "Jalna",
+  "titleZh": null,
+  "author": {
+   "name": "Mazo de la Roche",
+   "deathYear": 1959
+  },
+  "lang": "en",
+  "pubYear": 1927,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Jalna (novel)"
+   ],
+   "surname": "Roche"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "Gutenberg 与 Standard Ebooks 快照中均未找到",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1927 ≤ 1930",
+    "pdYear": 2023
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1959,中国卒后 50 年",
+    "pdYear": 2010
+   },
+   "eu": {
+    "status": "protected",
+    "basis": "作者卒年 1959,欧盟卒后 70 年",
+    "pdYear": 2030
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1959,加拿大旧法下已公版",
+    "pdYear": 2010
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1959,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 2010
+   },
+   "status": "pd",
+   "basis": "出版年 1927 ≤ 1930;作者卒年 1959,中国卒后 50 年",
+   "availableYear": 2023
+  }
+ },
+ {
+  "workKey": "richard-mahony",
+  "titleNative": "The Fortunes of Richard Mahony",
+  "titleZh": null,
+  "author": {
+   "name": "Henry Handel Richardson",
+   "deathYear": 1946
+  },
+  "lang": "en",
+  "pubYear": 1929,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "The Fortunes of Richard Mahony"
+   ],
+   "surname": "Richardson"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "三部曲,1917–1929;出版年取最晚一卷。快照中未找到",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1929 ≤ 1930",
+    "pdYear": 2025
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1946,中国卒后 50 年",
+    "pdYear": 1997
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1946,欧盟卒后 70 年",
+    "pdYear": 2017
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1946,加拿大旧法下已公版",
+    "pdYear": 1997
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1946,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1997
+   },
+   "status": "pd",
+   "basis": "出版年 1929 ≤ 1930;作者卒年 1946,中国卒后 50 年",
+   "availableYear": 2025
+  }
+ },
+ {
+  "workKey": "koya-hijiri",
+  "titleNative": "高野聖",
+  "titleZh": "高野圣",
+  "author": {
+   "name": "泉鏡花",
+   "deathYear": 1939
+  },
+  "lang": "ja",
+  "pubYear": 1900,
+  "sources": [],
+  "status": "candidate",
+  "tier": 3,
+  "gap": "中译零散(待核)",
+  "hints": {
+   "search": [
+    "高野聖"
+   ],
+   "surname": "泉鏡花"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1900 ≤ 1930",
+    "pdYear": 1996
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1939,中国卒后 50 年",
+    "pdYear": 1990
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1939,欧盟卒后 70 年",
+    "pdYear": 2010
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1939,加拿大旧法下已公版",
+    "pdYear": 1990
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1939,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1990
+   },
+   "status": "pd",
+   "basis": "出版年 1900 ≤ 1930;作者卒年 1939,中国卒后 50 年",
+   "availableYear": 1996
+  }
+ },
+ {
+  "workKey": "utajima",
+  "titleNative": "歌行燈",
+  "titleZh": "歌行灯",
+  "author": {
+   "name": "泉鏡花",
+   "deathYear": 1939
+  },
+  "lang": "ja",
+  "pubYear": 1910,
+  "sources": [],
+  "status": "candidate",
+  "tier": 3,
+  "gap": "中译零散(待核)",
+  "hints": {
+   "search": [
+    "歌行燈"
+   ],
+   "surname": "泉鏡花"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1910 ≤ 1930",
+    "pdYear": 2006
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1939,中国卒后 50 年",
+    "pdYear": 1990
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1939,欧盟卒后 70 年",
+    "pdYear": 2010
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1939,加拿大旧法下已公版",
+    "pdYear": 1990
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1939,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1990
+   },
+   "status": "pd",
+   "basis": "出版年 1910 ≤ 1930;作者卒年 1939,中国卒后 50 年",
+   "availableYear": 2006
+  }
+ },
+ {
+  "workKey": "kikai",
+  "titleNative": "機械",
+  "titleZh": null,
+  "author": {
+   "name": "横光利一",
+   "deathYear": 1947
+  },
+  "lang": "ja",
+  "pubYear": 1930,
+  "sources": [],
+  "status": "candidate",
+  "tier": 3,
+  "gap": "中译零散(待核)",
+  "hints": {
+   "search": [
+    "機械 (小説)",
+    "機械 横光利一"
+   ],
+   "surname": "横光利一"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1930 ≤ 1930",
+    "pdYear": 2026
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1947,中国卒后 50 年",
+    "pdYear": 1998
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1947,欧盟卒后 70 年",
+    "pdYear": 2018
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1947,加拿大旧法下已公版",
+    "pdYear": 1998
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1947,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1998
+   },
+   "status": "pd",
+   "basis": "出版年 1930 ≤ 1930;作者卒年 1947,中国卒后 50 年",
+   "availableYear": 2026
+  }
+ },
+ {
+  "workKey": "nichirin",
+  "titleNative": "日輪",
+  "titleZh": null,
+  "author": {
+   "name": "横光利一",
+   "deathYear": 1947
+  },
+  "lang": "ja",
+  "pubYear": 1923,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "中译零散(待核)",
+  "hints": {
+   "search": [
+    "日輪 (小説)",
+    "日輪 横光利一"
+   ],
+   "surname": "横光利一"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1923 ≤ 1930",
+    "pdYear": 2019
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1947,中国卒后 50 年",
+    "pdYear": 1998
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1947,欧盟卒后 70 年",
+    "pdYear": 2018
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1947,加拿大旧法下已公版",
+    "pdYear": 1998
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1947,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1998
+   },
+   "status": "pd",
+   "basis": "出版年 1923 ≤ 1930;作者卒年 1947,中国卒后 50 年",
+   "availableYear": 2019
+  }
+ },
+ {
+  "workKey": "gojuno-to",
+  "titleNative": "五重塔",
+  "titleZh": "五重塔",
+  "author": {
+   "name": "幸田露伴",
+   "deathYear": 1947
+  },
+  "lang": "ja",
+  "pubYear": 1892,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "中译少(待核)",
+  "hints": {
+   "search": [
+    "五重塔 (小説)",
+    "五重塔 幸田露伴"
+   ],
+   "surname": "幸田露伴"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1892 ≤ 1930",
+    "pdYear": 1988
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1947,中国卒后 50 年",
+    "pdYear": 1998
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1947,欧盟卒后 70 年",
+    "pdYear": 2018
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1947,加拿大旧法下已公版",
+    "pdYear": 1998
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1947,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1998
+   },
+   "status": "pd",
+   "basis": "出版年 1892 ≤ 1930;作者卒年 1947,中国卒后 50 年",
+   "availableYear": 1998
+  }
+ },
+ {
+  "workKey": "takekurabe",
+  "titleNative": "たけくらべ",
+  "titleZh": "青梅竹马",
+  "author": {
+   "name": "樋口一葉",
+   "deathYear": 1896
+  },
+  "lang": "ja",
+  "pubYear": 1895,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "已有中译,篇幅短",
+  "hints": {
+   "search": [
+    "たけくらべ"
+   ],
+   "surname": "樋口一葉"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1895 ≤ 1930",
+    "pdYear": 1991
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1896,中国卒后 50 年",
+    "pdYear": 1947
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1896,欧盟卒后 70 年",
+    "pdYear": 1967
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1896,加拿大旧法下已公版",
+    "pdYear": 1947
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1896,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1947
+   },
+   "status": "pd",
+   "basis": "出版年 1895 ≤ 1930;作者卒年 1896,中国卒后 50 年",
+   "availableYear": 1991
+  }
+ },
+ {
+  "workKey": "nigorie",
+  "titleNative": "にごりえ",
+  "titleZh": "浊流",
+  "author": {
+   "name": "樋口一葉",
+   "deathYear": 1896
+  },
+  "lang": "ja",
+  "pubYear": 1895,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "已有中译,篇幅短",
+  "hints": {
+   "search": [
+    "にごりえ"
+   ],
+   "surname": "樋口一葉"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1895 ≤ 1930",
+    "pdYear": 1991
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1896,中国卒后 50 年",
+    "pdYear": 1947
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1896,欧盟卒后 70 年",
+    "pdYear": 1967
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1896,加拿大旧法下已公版",
+    "pdYear": 1947
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1896,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1947
+   },
+   "status": "pd",
+   "basis": "出版年 1895 ≤ 1930;作者卒年 1896,中国卒后 50 年",
+   "availableYear": 1991
+  }
+ },
+ {
+  "workKey": "shisei",
+  "titleNative": "刺青",
+  "titleZh": "刺青",
+  "author": {
+   "name": "谷崎潤一郎",
+   "deathYear": 1965
+  },
+  "lang": "ja",
+  "pubYear": 1910,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "已有中译",
+  "hints": {
+   "search": [
+    "刺青 (小説)",
+    "刺青 谷崎潤一郎"
+   ],
+   "surname": "谷崎潤一郎"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1910 ≤ 1930",
+    "pdYear": 2006
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1965,中国卒后 50 年",
+    "pdYear": 2016
+   },
+   "eu": {
+    "status": "protected",
+    "basis": "作者卒年 1965,欧盟卒后 70 年",
+    "pdYear": 2036
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1965,加拿大旧法下已公版",
+    "pdYear": 2016
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1965,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 2016
+   },
+   "status": "pd",
+   "basis": "出版年 1910 ≤ 1930;作者卒年 1965,中国卒后 50 年",
+   "availableYear": 2016
+  }
+ },
+ {
+  "workKey": "chino-ashigaru",
+  "titleNative": "痴人の愛",
+  "titleZh": "痴人之爱",
+  "author": {
+   "name": "谷崎潤一郎",
+   "deathYear": 1965
+  },
+  "lang": "ja",
+  "pubYear": 1924,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "已有中译",
+  "hints": {
+   "search": [
+    "痴人の愛"
+   ],
+   "surname": "谷崎潤一郎"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1924 ≤ 1930",
+    "pdYear": 2020
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1965,中国卒后 50 年",
+    "pdYear": 2016
+   },
+   "eu": {
+    "status": "protected",
+    "basis": "作者卒年 1965,欧盟卒后 70 年",
+    "pdYear": 2036
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1965,加拿大旧法下已公版",
+    "pdYear": 2016
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1965,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 2016
+   },
+   "status": "pd",
+   "basis": "出版年 1924 ≤ 1930;作者卒年 1965,中国卒后 50 年",
+   "availableYear": 2020
+  }
+ },
+ {
+  "workKey": "maihime",
+  "titleNative": "舞姫",
+  "titleZh": "舞姬",
+  "author": {
+   "name": "森鷗外",
+   "deathYear": 1922
+  },
+  "lang": "ja",
+  "pubYear": 1890,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "已有中译",
+  "hints": {
+   "search": [
+    "舞姫 (小説)",
+    "舞姫 森鷗外"
+   ],
+   "surname": "森鷗外"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1890 ≤ 1930",
+    "pdYear": 1986
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1922,中国卒后 50 年",
+    "pdYear": 1973
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1922,欧盟卒后 70 年",
+    "pdYear": 1993
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1922,加拿大旧法下已公版",
+    "pdYear": 1973
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1922,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1973
+   },
+   "status": "pd",
+   "basis": "出版年 1890 ≤ 1930;作者卒年 1922,中国卒后 50 年",
+   "availableYear": 1986
+  }
+ },
+ {
+  "workKey": "ude-kurabe",
+  "titleNative": "腕くらべ",
+  "titleZh": null,
+  "author": {
+   "name": "永井荷風",
+   "deathYear": 1959
+  },
+  "lang": "ja",
+  "pubYear": 1916,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "腕くらべ"
+   ],
+   "surname": "永井荷風"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1916 ≤ 1930",
+    "pdYear": 2012
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1959,中国卒后 50 年",
+    "pdYear": 2010
+   },
+   "eu": {
+    "status": "protected",
+    "basis": "作者卒年 1959,欧盟卒后 70 年",
+    "pdYear": 2030
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1959,加拿大旧法下已公版",
+    "pdYear": 2010
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1959,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 2010
+   },
+   "status": "pd",
+   "basis": "出版年 1916 ≤ 1930;作者卒年 1959,中国卒后 50 年",
+   "availableYear": 2012
+  }
+ },
+ {
+  "workKey": "daibosatsu-toge",
+  "titleNative": "大菩薩峠",
+  "titleZh": null,
+  "author": {
+   "name": "中里介山",
+   "deathYear": 1944
+  },
+  "lang": "ja",
+  "pubYear": 1913,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "大菩薩峠"
+   ],
+   "surname": "中里介山"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "长篇连载,体量大",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1913 ≤ 1930",
+    "pdYear": 2009
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1944,中国卒后 50 年",
+    "pdYear": 1995
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1944,欧盟卒后 70 年",
+    "pdYear": 2015
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1944,加拿大旧法下已公版",
+    "pdYear": 1995
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1944,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1995
+   },
+   "status": "pd",
+   "basis": "出版年 1913 ≤ 1930;作者卒年 1944,中国卒后 50 年",
+   "availableYear": 2009
+  }
+ },
+ {
+  "workKey": "shanhai",
+  "titleNative": "上海",
+  "titleZh": "上海",
+  "author": {
+   "name": "横光利一",
+   "deathYear": 1947
+  },
+  "lang": "ja",
+  "pubYear": 1932,
+  "sources": [],
+  "status": "candidate",
+  "tier": 0,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "上海 (小説)",
+    "上海 横光利一"
+   ],
+   "surname": "横光利一"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "单行本 1932 年,美国线 2028 年开放",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "protected",
+    "basis": "出版年 1932 > 1930",
+    "pdYear": 2028
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1947,中国卒后 50 年",
+    "pdYear": 1998
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1947,欧盟卒后 70 年",
+    "pdYear": 2018
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1947,加拿大旧法下已公版",
+    "pdYear": 1998
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1947,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1998
+   },
+   "status": "protected",
+   "basis": "出版年 1932 > 1930",
+   "availableYear": 2028
+  }
+ },
+ {
+  "workKey": "shunkinsho",
+  "titleNative": "春琴抄",
+  "titleZh": "春琴抄",
+  "author": {
+   "name": "谷崎潤一郎",
+   "deathYear": 1965
+  },
+  "lang": "ja",
+  "pubYear": 1933,
+  "sources": [],
+  "status": "candidate",
+  "tier": 0,
+  "gap": "已有中译",
+  "hints": {
+   "search": [
+    "春琴抄"
+   ],
+   "surname": "谷崎潤一郎"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "1933 年,美国线 2029 年开放",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "protected",
+    "basis": "出版年 1933 > 1930",
+    "pdYear": 2029
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1965,中国卒后 50 年",
+    "pdYear": 2016
+   },
+   "eu": {
+    "status": "protected",
+    "basis": "作者卒年 1965,欧盟卒后 70 年",
+    "pdYear": 2036
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1965,加拿大旧法下已公版",
+    "pdYear": 2016
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1965,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 2016
+   },
+   "status": "protected",
+   "basis": "出版年 1933 > 1930",
+   "availableYear": 2029
+  }
+ },
+ {
+  "workKey": "dogura-magura",
+  "titleNative": "ドグラ・マグラ",
+  "titleZh": "脑髓地狱",
+  "author": {
+   "name": "夢野久作",
+   "deathYear": 1936
+  },
+  "lang": "ja",
+  "pubYear": 1935,
+  "sources": [],
+  "status": "candidate",
+  "tier": 0,
+  "gap": "已有中译",
+  "hints": {
+   "search": [
+    "ドグラ・マグラ"
+   ],
+   "surname": "夢野久作"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "1935 年,美国线 2031 年开放",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "protected",
+    "basis": "出版年 1935 > 1930",
+    "pdYear": 2031
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1936,中国卒后 50 年",
+    "pdYear": 1987
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1936,欧盟卒后 70 年",
+    "pdYear": 2007
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1936,加拿大旧法下已公版",
+    "pdYear": 1987
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1936,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1987
+   },
+   "status": "protected",
+   "basis": "出版年 1935 > 1930",
+   "availableYear": 2031
+  }
+ },
+ {
+  "workKey": "hashire-merosu",
+  "titleNative": "走れメロス",
+  "titleZh": "跑吧!梅洛斯",
+  "author": {
+   "name": "太宰治",
+   "deathYear": 1948
+  },
+  "lang": "ja",
+  "pubYear": 1940,
+  "sources": [],
+  "status": "candidate",
+  "tier": 0,
+  "gap": "已有中译",
+  "hints": {
+   "search": [
+    "走れメロス"
+   ],
+   "surname": "太宰治"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "1940 年,美国线 2036 年开放",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "protected",
+    "basis": "出版年 1940 > 1930",
+    "pdYear": 2036
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1948,中国卒后 50 年",
+    "pdYear": 1999
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1948,欧盟卒后 70 年",
+    "pdYear": 2019
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1948,加拿大旧法下已公版",
+    "pdYear": 1999
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1948,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1999
+   },
+   "status": "protected",
+   "basis": "出版年 1940 > 1930",
+   "availableYear": 2036
+  }
+ },
+ {
+  "workKey": "sangetsuki",
+  "titleNative": "山月記",
+  "titleZh": "山月记",
+  "author": {
+   "name": "中島敦",
+   "deathYear": 1942
+  },
+  "lang": "ja",
+  "pubYear": 1942,
+  "sources": [],
+  "status": "candidate",
+  "tier": 0,
+  "gap": "已有中译",
+  "hints": {
+   "search": [
+    "山月記"
+   ],
+   "surname": "中島敦"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "1942 年,美国线 2038 年开放",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "protected",
+    "basis": "出版年 1942 > 1930",
+    "pdYear": 2038
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1942,中国卒后 50 年",
+    "pdYear": 1993
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1942,欧盟卒后 70 年",
+    "pdYear": 2013
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1942,加拿大旧法下已公版",
+    "pdYear": 1993
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1942,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1993
+   },
+   "status": "protected",
+   "basis": "出版年 1942 > 1930",
+   "availableYear": 2038
+  }
+ },
+ {
+  "workKey": "i-malavoglia",
+  "titleNative": "I Malavoglia",
+  "titleZh": null,
+  "author": {
+   "name": "Giovanni Verga",
+   "deathYear": 1922
+  },
+  "lang": "it",
+  "pubYear": 1881,
+  "sources": [],
+  "status": "candidate",
+  "tier": 3,
+  "gap": "中译极少(待核)",
+  "hints": {
+   "search": [
+    "I Malavoglia"
+   ],
+   "surname": "Verga"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1881 ≤ 1930",
+    "pdYear": 1977
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1922,中国卒后 50 年",
+    "pdYear": 1973
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1922,欧盟卒后 70 年",
+    "pdYear": 1993
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1922,加拿大旧法下已公版",
+    "pdYear": 1973
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1922,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1973
+   },
+   "status": "pd",
+   "basis": "出版年 1881 ≤ 1930;作者卒年 1922,中国卒后 50 年",
+   "availableYear": 1977
+  }
+ },
+ {
+  "workKey": "canne-al-vento",
+  "titleNative": "Canne al vento",
+  "titleZh": "风中芦苇",
+  "author": {
+   "name": "Grazia Deledda",
+   "deathYear": 1936
+  },
+  "lang": "it",
+  "pubYear": 1913,
+  "sources": [],
+  "status": "candidate",
+  "tier": 3,
+  "gap": "中译极少(待核)",
+  "hints": {
+   "search": [
+    "Canne al vento"
+   ],
+   "surname": "Deledda"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1913 ≤ 1930",
+    "pdYear": 2009
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1936,中国卒后 50 年",
+    "pdYear": 1987
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1936,欧盟卒后 70 年",
+    "pdYear": 2007
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1936,加拿大旧法下已公版",
+    "pdYear": 1987
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1936,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1987
+   },
+   "status": "pd",
+   "basis": "出版年 1913 ≤ 1930;作者卒年 1936,中国卒后 50 年",
+   "availableYear": 2009
+  }
+ },
+ {
+  "workKey": "la-madre",
+  "titleNative": "La madre",
+  "titleZh": "母亲",
+  "author": {
+   "name": "Grazia Deledda",
+   "deathYear": 1936
+  },
+  "lang": "it",
+  "pubYear": 1920,
+  "sources": [],
+  "status": "candidate",
+  "tier": 3,
+  "gap": "中译极少(待核)",
+  "hints": {
+   "search": [
+    "La madre (romanzo)",
+    "La madre romanzo Deledda"
+   ],
+   "surname": "Deledda"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1920 ≤ 1930",
+    "pdYear": 2016
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1936,中国卒后 50 年",
+    "pdYear": 1987
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1936,欧盟卒后 70 年",
+    "pdYear": 2007
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1936,加拿大旧法下已公版",
+    "pdYear": 1987
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1936,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1987
+   },
+   "status": "pd",
+   "basis": "出版年 1920 ≤ 1930;作者卒年 1936,中国卒后 50 年",
+   "availableYear": 2016
+  }
+ },
+ {
+  "workKey": "uno-nessuno-centomila",
+  "titleNative": "Uno, nessuno e centomila",
+  "titleZh": null,
+  "author": {
+   "name": "Luigi Pirandello",
+   "deathYear": 1936
+  },
+  "lang": "it",
+  "pubYear": 1926,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "中译少(待核)",
+  "hints": {
+   "search": [
+    "Uno, nessuno e centomila"
+   ],
+   "surname": "Pirandello"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1926 ≤ 1930",
+    "pdYear": 2022
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1936,中国卒后 50 年",
+    "pdYear": 1987
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1936,欧盟卒后 70 年",
+    "pdYear": 2007
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1936,加拿大旧法下已公版",
+    "pdYear": 1987
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1936,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1987
+   },
+   "status": "pd",
+   "basis": "出版年 1926 ≤ 1930;作者卒年 1936,中国卒后 50 年",
+   "availableYear": 2022
+  }
+ },
+ {
+  "workKey": "coscienza-di-zeno",
+  "titleNative": "La coscienza di Zeno",
+  "titleZh": "泽诺的意识",
+  "author": {
+   "name": "Italo Svevo",
+   "deathYear": 1928
+  },
+  "lang": "it",
+  "pubYear": 1923,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "已有中译",
+  "hints": {
+   "search": [
+    "La coscienza di Zeno"
+   ],
+   "surname": "Svevo"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1923 ≤ 1930",
+    "pdYear": 2019
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1928,中国卒后 50 年",
+    "pdYear": 1979
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1928,欧盟卒后 70 年",
+    "pdYear": 1999
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1928,加拿大旧法下已公版",
+    "pdYear": 1979
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1928,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1979
+   },
+   "status": "pd",
+   "basis": "出版年 1923 ≤ 1930;作者卒年 1928,中国卒后 50 年",
+   "availableYear": 2019
+  }
+ },
+ {
+  "workKey": "piccolo-mondo-antico",
+  "titleNative": "Piccolo mondo antico",
+  "titleZh": null,
+  "author": {
+   "name": "Antonio Fogazzaro",
+   "deathYear": 1911
+  },
+  "lang": "it",
+  "pubYear": 1895,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "中译少(待核)",
+  "hints": {
+   "search": [
+    "Piccolo mondo antico"
+   ],
+   "surname": "Fogazzaro"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1895 ≤ 1930",
+    "pdYear": 1991
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1911,中国卒后 50 年",
+    "pdYear": 1962
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1911,欧盟卒后 70 年",
+    "pdYear": 1982
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1911,加拿大旧法下已公版",
+    "pdYear": 1962
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1911,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1962
+   },
+   "status": "pd",
+   "basis": "出版年 1895 ≤ 1930;作者卒年 1911,中国卒后 50 年",
+   "availableYear": 1991
+  }
+ },
+ {
+  "workKey": "der-nachtsommer",
+  "titleNative": "Der Nachsommer",
+  "titleZh": null,
+  "author": {
+   "name": "Adalbert Stifter",
+   "deathYear": 1868
+  },
+  "lang": "de",
+  "pubYear": 1857,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Der Nachsommer"
+   ],
+   "surname": "Stifter"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1857 ≤ 1930",
+    "pdYear": 1953
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1868,中国卒后 50 年",
+    "pdYear": 1919
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1868,欧盟卒后 70 年",
+    "pdYear": 1939
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1868,加拿大旧法下已公版",
+    "pdYear": 1919
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1868,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1919
+   },
+   "status": "pd",
+   "basis": "出版年 1857 ≤ 1930;作者卒年 1868,中国卒后 50 年",
+   "availableYear": 1953
+  }
+ },
+ {
+  "workKey": "effi-briest",
+  "titleNative": "Effi Briest",
+  "titleZh": "艾菲·布里斯特",
+  "author": {
+   "name": "Theodor Fontane",
+   "deathYear": 1898
+  },
+  "lang": "de",
+  "pubYear": 1895,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "已有中译",
+  "hints": {
+   "search": [
+    "Effi Briest"
+   ],
+   "surname": "Fontane"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1895 ≤ 1930",
+    "pdYear": 1991
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1898,中国卒后 50 年",
+    "pdYear": 1949
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1898,欧盟卒后 70 年",
+    "pdYear": 1969
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1898,加拿大旧法下已公版",
+    "pdYear": 1949
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1898,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1949
+   },
+   "status": "pd",
+   "basis": "出版年 1895 ≤ 1930;作者卒年 1898,中国卒后 50 年",
+   "availableYear": 1991
+  }
+ },
+ {
+  "workKey": "juerg-jenatsch",
+  "titleNative": "Jürg Jenatsch",
+  "titleZh": null,
+  "author": {
+   "name": "Conrad Ferdinand Meyer",
+   "deathYear": 1898
+  },
+  "lang": "de",
+  "pubYear": 1876,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Jürg Jenatsch (Roman)",
+    "Jürg Jenatsch Romans"
+   ],
+   "surname": "Meyer"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1876 ≤ 1930",
+    "pdYear": 1972
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1898,中国卒后 50 年",
+    "pdYear": 1949
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1898,欧盟卒后 70 年",
+    "pdYear": 1969
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1898,加拿大旧法下已公版",
+    "pdYear": 1949
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1898,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1949
+   },
+   "status": "pd",
+   "basis": "出版年 1876 ≤ 1930;作者卒年 1898,中国卒后 50 年",
+   "availableYear": 1972
+  }
+ },
+ {
+  "workKey": "der-fall-maurizius",
+  "titleNative": "Der Fall Maurizius",
+  "titleZh": null,
+  "author": {
+   "name": "Jakob Wassermann",
+   "deathYear": 1934
+  },
+  "lang": "de",
+  "pubYear": 1928,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Der Fall Maurizius"
+   ],
+   "surname": "Wassermann"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1928 ≤ 1930",
+    "pdYear": 2024
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1934,中国卒后 50 年",
+    "pdYear": 1985
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1934,欧盟卒后 70 年",
+    "pdYear": 2005
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1934,加拿大旧法下已公版",
+    "pdYear": 1985
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1934,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1985
+   },
+   "status": "pd",
+   "basis": "出版年 1928 ≤ 1930;作者卒年 1934,中国卒后 50 年",
+   "availableYear": 2024
+  }
+ },
+ {
+  "workKey": "der-weg-ins-freie",
+  "titleNative": "Der Weg ins Freie",
+  "titleZh": null,
+  "author": {
+   "name": "Arthur Schnitzler",
+   "deathYear": 1931
+  },
+  "lang": "de",
+  "pubYear": 1908,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Der Weg ins Freie"
+   ],
+   "surname": "Schnitzler"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1908 ≤ 1930",
+    "pdYear": 2004
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1931,中国卒后 50 年",
+    "pdYear": 1982
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1931,欧盟卒后 70 年",
+    "pdYear": 2002
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1931,加拿大旧法下已公版",
+    "pdYear": 1982
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1931,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1982
+   },
+   "status": "pd",
+   "basis": "出版年 1908 ≤ 1930;作者卒年 1931,中国卒后 50 年",
+   "availableYear": 2004
+  }
+ },
+ {
+  "workKey": "kristin-lavransdatter",
+  "titleNative": "Kristin Lavransdatter",
+  "titleZh": null,
+  "author": {
+   "name": "Sigrid Undset",
+   "deathYear": 1949
+  },
+  "lang": "en",
+  "pubYear": 1922,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "已有中译",
+  "hints": {
+   "search": [
+    "Kristin Lavransdatter"
+   ],
+   "surname": "Undset"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "三部曲,1920–1922;出版年取最晚一卷",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1922 ≤ 1930",
+    "pdYear": 2018
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1949,中国卒后 50 年",
+    "pdYear": 2000
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1949,欧盟卒后 70 年",
+    "pdYear": 2020
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1949,加拿大旧法下已公版",
+    "pdYear": 2000
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1949,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 2000
+   },
+   "status": "pd",
+   "basis": "出版年 1922 ≤ 1930;作者卒年 1949,中国卒后 50 年",
+   "availableYear": 2018
+  }
+ },
+ {
+  "workKey": "markens-groede",
+  "titleNative": "Markens grøde",
+  "titleZh": "大地的成长",
+  "author": {
+   "name": "Knut Hamsun",
+   "deathYear": 1952
+  },
+  "lang": "no",
+  "pubYear": 1917,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "旧译(待核)",
+  "hints": {
+   "search": [
+    "Markens grøde"
+   ],
+   "surname": "Hamsun"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1917 ≤ 1930",
+    "pdYear": 2013
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1952,中国卒后 50 年",
+    "pdYear": 2003
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1952,欧盟卒后 70 年",
+    "pdYear": 2023
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1952,加拿大旧法下已公版",
+    "pdYear": 2003
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1952,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 2003
+   },
+   "status": "pd",
+   "basis": "出版年 1917 ≤ 1930;作者卒年 1952,中国卒后 50 年",
+   "availableYear": 2013
+  }
+ },
+ {
+  "workKey": "pan",
+  "titleNative": "Pan",
+  "titleZh": "潘",
+  "author": {
+   "name": "Knut Hamsun",
+   "deathYear": 1952
+  },
+  "lang": "en",
+  "pubYear": 1894,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "旧译(待核)",
+  "hints": {
+   "search": [
+    "Pan (roman)",
+    "Pan Hamsun roman"
+   ],
+   "surname": "Hamsun"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1894 ≤ 1930",
+    "pdYear": 1990
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1952,中国卒后 50 年",
+    "pdYear": 2003
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1952,欧盟卒后 70 年",
+    "pdYear": 2023
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1952,加拿大旧法下已公版",
+    "pdYear": 2003
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1952,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 2003
+   },
+   "status": "pd",
+   "basis": "出版年 1894 ≤ 1930;作者卒年 1952,中国卒后 50 年",
+   "availableYear": 2003
+  }
+ },
+ {
+  "workKey": "doktor-glas",
+  "titleNative": "Doktor Glas",
+  "titleZh": null,
+  "author": {
+   "name": "Hjalmar Söderberg",
+   "deathYear": 1941
+  },
+  "lang": "sv",
+  "pubYear": 1905,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Doktor Glas"
+   ],
+   "surname": "Söderberg"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1905 ≤ 1930",
+    "pdYear": 2001
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1941,中国卒后 50 年",
+    "pdYear": 1992
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1941,欧盟卒后 70 年",
+    "pdYear": 2012
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1941,加拿大旧法下已公版",
+    "pdYear": 1992
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1941,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1992
+   },
+   "status": "pd",
+   "basis": "出版年 1905 ≤ 1930;作者卒年 1941,中国卒后 50 年",
+   "availableYear": 2001
+  }
+ },
+ {
+  "workKey": "niels-lyhne",
+  "titleNative": "Niels Lyhne",
+  "titleZh": null,
+  "author": {
+   "name": "Jens Peter Jacobsen",
+   "deathYear": 1886
+  },
+  "lang": "da",
+  "pubYear": 1880,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Niels Lyhne"
+   ],
+   "surname": "Jacobsen"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1880 ≤ 1930",
+    "pdYear": 1976
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1886,中国卒后 50 年",
+    "pdYear": 1937
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1886,欧盟卒后 70 年",
+    "pdYear": 1957
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1886,加拿大旧法下已公版",
+    "pdYear": 1937
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1886,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1937
+   },
+   "status": "pd",
+   "basis": "出版年 1880 ≤ 1930;作者卒年 1886,中国卒后 50 年",
+   "availableYear": 1976
+  }
+ },
+ {
+  "workKey": "lalka",
+  "titleNative": "Lalka",
+  "titleZh": "玩偶",
+  "author": {
+   "name": "Bolesław Prus",
+   "deathYear": 1912
+  },
+  "lang": "pl",
+  "pubYear": 1890,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "旧译(待核)",
+  "hints": {
+   "search": [
+    "Lalka (powieść)",
+    "Lalka"
+   ],
+   "surname": "Prus"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1890 ≤ 1930",
+    "pdYear": 1986
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1912,中国卒后 50 年",
+    "pdYear": 1963
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1912,欧盟卒后 70 年",
+    "pdYear": 1983
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1912,加拿大旧法下已公版",
+    "pdYear": 1963
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1912,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1963
+   },
+   "status": "pd",
+   "basis": "出版年 1890 ≤ 1930;作者卒年 1912,中国卒后 50 年",
+   "availableYear": 1986
+  }
+ },
+ {
+  "workKey": "kamen",
+  "titleNative": "Камень",
+  "titleZh": "石头",
+  "author": {
+   "name": "Осип Мандельштам",
+   "deathYear": 1938
+  },
+  "lang": "ru",
+  "pubYear": 1913,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "有译(待核)",
+  "hints": {
+   "search": [
+    "Камень (сборник Мандельштама)",
+    "Камень Мандельштам"
+   ],
+   "surname": "мандельштам"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "诗集",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1913 ≤ 1930",
+    "pdYear": 2009
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1938,中国卒后 50 年",
+    "pdYear": 1989
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1938,欧盟卒后 70 年",
+    "pdYear": 2009
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1938,加拿大旧法下已公版",
+    "pdYear": 1989
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1938,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1989
+   },
+   "status": "pd",
+   "basis": "出版年 1913 ≤ 1930;作者卒年 1938,中国卒后 50 年",
+   "availableYear": 2009
+  }
+ },
+ {
+  "workKey": "tristia",
+  "titleNative": "Tristia",
+  "titleZh": null,
+  "author": {
+   "name": "Осип Мандельштам",
+   "deathYear": 1938
+  },
+  "lang": "ru",
+  "pubYear": 1922,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "有译(待核)",
+  "hints": {
+   "search": [
+    "Tristia (Мандельштам)",
+    "Тристиа Осип Мандельштам"
+   ],
+   "surname": "мандельштам"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "诗集",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1922 ≤ 1930",
+    "pdYear": 2018
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1938,中国卒后 50 年",
+    "pdYear": 1989
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1938,欧盟卒后 70 年",
+    "pdYear": 2009
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1938,加拿大旧法下已公版",
+    "pdYear": 1989
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1938,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1989
+   },
+   "status": "pd",
+   "basis": "出版年 1922 ≤ 1930;作者卒年 1938,中国卒后 50 年",
+   "availableYear": 2018
+  }
+ },
+ {
+  "workKey": "niebla",
+  "titleNative": "Niebla",
+  "titleZh": "雾",
+  "author": {
+   "name": "Miguel de Unamuno",
+   "deathYear": 1936
+  },
+  "lang": "es",
+  "pubYear": 1914,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Niebla (novela)",
+    "Niebla novela"
+   ],
+   "surname": "Unamuno"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1914 ≤ 1930",
+    "pdYear": 2010
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1936,中国卒后 50 年",
+    "pdYear": 1987
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1936,欧盟卒后 70 年",
+    "pdYear": 2007
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1936,加拿大旧法下已公版",
+    "pdYear": 1987
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1936,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1987
+   },
+   "status": "pd",
+   "basis": "出版年 1914 ≤ 1930;作者卒年 1936,中国卒后 50 年",
+   "availableYear": 2010
+  }
+ },
+ {
+  "workKey": "os-maias",
+  "titleNative": "Os Maias",
+  "titleZh": null,
+  "author": {
+   "name": "Eça de Queirós",
+   "deathYear": 1900
+  },
+  "lang": "pt",
+  "pubYear": 1888,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Os Maias"
+   ],
+   "surname": "Queirós"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1888 ≤ 1930",
+    "pdYear": 1984
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1900,中国卒后 50 年",
+    "pdYear": 1951
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1900,欧盟卒后 70 年",
+    "pdYear": 1971
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1900,加拿大旧法下已公版",
+    "pdYear": 1951
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1900,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1951
+   },
+   "status": "pd",
+   "basis": "出版年 1888 ≤ 1930;作者卒年 1900,中国卒后 50 年",
+   "availableYear": 1984
+  }
+ },
+ {
+  "workKey": "marie-claire",
+  "titleNative": "Marie-Claire",
+  "titleZh": null,
+  "author": {
+   "name": "Marguerite Audoux",
+   "deathYear": 1937
+  },
+  "lang": "fr",
+  "pubYear": 1910,
+  "sources": [],
+  "status": "candidate",
+  "tier": 2,
+  "gap": "待核",
+  "hints": {
+   "search": [
+    "Marie-Claire (roman)",
+    "Marie-Claire roman Audoux"
+   ],
+   "surname": "Audoux"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1910 ≤ 1930",
+    "pdYear": 2006
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1937,中国卒后 50 年",
+    "pdYear": 1988
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1937,欧盟卒后 70 年",
+    "pdYear": 2008
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1937,加拿大旧法下已公版",
+    "pdYear": 1988
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1937,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1988
+   },
+   "status": "pd",
+   "basis": "出版年 1910 ≤ 1930;作者卒年 1937,中国卒后 50 年",
+   "availableYear": 2006
+  }
+ },
+ {
+  "workKey": "jardin-des-supplices",
+  "titleNative": "Le Jardin des supplices",
+  "titleZh": "酷刑花园",
+  "author": {
+   "name": "Octave Mirbeau",
+   "deathYear": 1917
+  },
+  "lang": "fr",
+  "pubYear": 1899,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "已有中译(待核)",
+  "hints": {
+   "search": [
+    "Le Jardin des supplices"
+   ],
+   "surname": "Mirbeau"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1899 ≤ 1930",
+    "pdYear": 1995
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1917,中国卒后 50 年",
+    "pdYear": 1968
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1917,欧盟卒后 70 年",
+    "pdYear": 1988
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1917,加拿大旧法下已公版",
+    "pdYear": 1968
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1917,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1968
+   },
+   "status": "pd",
+   "basis": "出版年 1899 ≤ 1930;作者卒年 1917,中国卒后 50 年",
+   "availableYear": 1995
+  }
+ },
+ {
+  "workKey": "eve-future",
+  "titleNative": "L'Ève future",
+  "titleZh": "未来的夏娃",
+  "author": {
+   "name": "Villiers de L'Isle-Adam",
+   "deathYear": 1889
+  },
+  "lang": "fr",
+  "pubYear": 1886,
+  "sources": [],
+  "status": "candidate",
+  "tier": 1,
+  "gap": "已有中译(待核)",
+  "hints": {
+   "search": [
+    "L'Ève future"
+   ],
+   "surname": "Villiers"
+  },
+  "evidence": {
+   "deathYear": "人工,未交叉核对",
+   "pubYear": "人工,未交叉核对"
+  },
+  "notes": "",
+  "copyright": {
+   "checkedYear": 2026,
+   "us": {
+    "status": "pd",
+    "basis": "出版年 1886 ≤ 1930",
+    "pdYear": 1982
+   },
+   "cn": {
+    "status": "pd",
+    "basis": "作者卒年 1889,中国卒后 50 年",
+    "pdYear": 1940
+   },
+   "eu": {
+    "status": "pd",
+    "basis": "作者卒年 1889,欧盟卒后 70 年",
+    "pdYear": 1960
+   },
+   "ca": {
+    "status": "pd",
+    "basis": "作者卒年 1889,加拿大旧法下已公版",
+    "pdYear": 1940
+   },
+   "jp": {
+    "status": "pd",
+    "basis": "作者卒年 1889,日本旧法(卒后 50 年)下已公版",
+    "pdYear": 1940
+   },
+   "status": "pd",
+   "basis": "出版年 1886 ≤ 1930;作者卒年 1889,中国卒后 50 年",
+   "availableYear": 1982
   }
  }
 ]

@@ -357,9 +357,46 @@ module.exports = {
 6. **译文来源**:将来全部由 reword 重译,不以公版旧译为底本;不做旧译对照。
 7. **目录索引**:不一次建全,采用定时增量策略(§10)。先建本地索引,索引不上线。
 
-## 10. 增量与定时策略(草案,待确认)
+## 10. 增量推进策略
 
-**原则**:不一次建全。每部书按固定小步推进,每步可中断、可续作;先定策略,再启用。
+**原则**:不一次建全。每部书按固定小步推进,每步可中断、可续作。
+
+**当前执行方式(2026-12-08 决定)**
+
+- **建目录**:由后台任务 `scripts/catalog-job.js` 分批、慢速进行——只取**目录页与元数据**,不下载原书正文。
+- **下载原书、翻译**:不自动进行,都由人工单独发起。译完一本、上一本。
+
+**后台任务做什么**
+
+| 阶段 | 内容 | 请求节奏 |
+|------|------|---------|
+| 青空文库 | 遍历作品索引(47 个假名入口及其分页),得到全部书名、作者、译者与卡片编号 | 每 8 秒 1 次 |
+| Faded Page | 翻完全部书目列表(37 页,9232 本,自带年份) | 每 5 秒 1 次 |
+| 核验候选 | 用 Wikidata 交叉核对卒年与出版年,在本地目录快照里定位来源 | 每 3 秒 1 次 |
+
+每 15 次请求休息 1 分钟;单次运行最长 3 小时。进度写入 `data/catalogs/journal.log`,断点存于 `data/catalogs/job-state.json`。
+
+```bash
+# 运行(会自动续作)
+HTTPS_PROXY=<代理> NO_PROXY=aozora.gr.jp,fadedpage.com nohup node scripts/catalog-job.js > data/catalogs/job.out 2>&1 &
+touch data/catalogs/STOP          # 停止(当前请求结束后停下并保存进度)
+tail -f data/catalogs/journal.log # 看进度
+node scripts/catalog.js build     # 重新生成 catalog/INDEX.md
+```
+
+**每部书的状态**
+
+```
+candidate(线索)→ verified(核验完成)→ downloaded(原文入库)→ translating → translated → published(上线)
+```
+
+- **核验**包括:补齐作者卒年与出版年并交叉核对、版权判定、来源定位(在哪个平台、编号)。
+- 注册表为 `catalog/works.json`;`node scripts/catalog.js build` 生成 `catalog/INDEX.md`;`check <workKey>` 查看单本判定。
+- 后台任务只把作品从 candidate 推进到 verified;后面的状态只能由人工发起的下载、翻译来推进。
+
+**仍待确定的参数**:翻译的频率与每次额度、翻译预算。
+
+**限速与合规**:单次运行对每个站点有请求上限,请求间隔不少于 3 秒,使用带站点标识的 User-Agent;遇到限流即停,下次续作。
 
 **每部书的状态**
 
@@ -390,6 +427,9 @@ candidate(线索)→ verified(核验完成)→ downloaded(原文入库)→ trans
 **待定参数**:触发频率、每次额度、翻译预算、触发方式(由谁在什么时间发起)。
 
 ## 附:已有的工具与数据(本地)
+
+- `scripts/catalog-job.js`:后台建目录任务(只取目录与元数据)。
+
 
 - `scripts/lib/copyright.js`:版权规则引擎(美国、中国、欧盟、日本、加拿大)。
 - `scripts/lib/http.js`:HTTP 客户端(强制 IPv4,支持代理与限速)。
