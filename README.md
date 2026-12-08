@@ -1,6 +1,6 @@
-# 古登堡书屋
+# reword
 
-基于 [Project Gutenberg](https://www.gutenberg.org) 公版书数据的静态图书网站,版式仿 Gutenberg 经典界面。当前收录:《了不起的盖茨比》(The Great Gatsby, PG #64317),附 **AI 中文全译**,支持英文原文 / 中文译文 / 双语对照三种阅读模式。零运行时依赖(Node 内置模块),部署于 GitHub Pages。
+公有领域经典图书阅读站,版式仿 Gutenberg 经典界面。所有图书均为公有领域作品(原文来源包括 [Project Gutenberg](https://www.gutenberg.org) 等),附 **AI 中文全译**,支持英文原文 / 中文译文 / 双语对照三种阅读模式。零运行时依赖(Node 内置模块),部署于 GitHub Pages,域名 reword.page。
 
 ## 功能
 

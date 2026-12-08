@@ -57,8 +57,8 @@ function layout({ title, content }) {
 ${content}
 <footer class="pg-footer">
   <div class="wrap">
-    <p>${esc(CONFIG.siteTitle)} — 书目数据与原文来自 <a href="https://www.gutenberg.org" rel="noopener" target="_blank">Project Gutenberg</a>(美国公有领域作品)。</p>
-    <p>中文译文由 AI 辅助翻译,仅供学习交流,可能存在偏差,以原文为准。电子书文件由 gutenberg.org 官方服务器提供。</p>
+    <p><strong>${esc(CONFIG.siteTitle)}</strong> — 本站收录的所有图书均为<strong>公有领域(Public Domain)作品</strong>,原文来源包括 <a href="https://www.gutenberg.org" rel="noopener" target="_blank">Project Gutenberg</a> 等公有领域书目。</p>
+    <p>中文译文由 AI 辅助翻译,仅供学习交流,可能存在偏差,以原文为准。部分电子书文件由 gutenberg.org 官方服务器提供。</p>
   </div>
 </footer>
 </body>
@@ -103,7 +103,7 @@ function buildIndexPage(catalog) {
     <h2>最新发布</h2>
     <ul class="pg-booklist">${items}</ul>
     <h2>关于本站</h2>
-    <p>本站选取 Project Gutenberg 的经典公版书,提供<strong>英文原文、AI 中文全译、逐段双语对照</strong>三种在线阅读方式。</p>
+    <p>本站收录<strong>公有领域</strong>经典图书(原文来源包括 Project Gutenberg 等),提供<strong>英文原文、AI 中文全译、逐段双语对照</strong>三种在线阅读方式。</p>
   </main>
   <aside class="pg-side">
     <h3>在线阅读</h3>

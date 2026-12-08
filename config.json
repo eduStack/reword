@@ -1,6 +1,6 @@
 {
-  "siteTitle": "古登堡书屋",
-  "siteTagline": "免费公版电子书 · AI 中译",
+  "siteTitle": "reword",
+  "siteTagline": "公有领域经典 · AI 中译",
   "basePath": "/",
   "books": [
     { "id": 64317, "t": "Great Gatsby" }
