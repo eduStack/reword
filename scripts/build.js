@@ -312,10 +312,12 @@ function buildReaderPage(w) {
 </main>
 <footer class="reader-nav">
   <div class="reader-nav-inner">
-    <button id="btn-prev" class="btn">上一页</button>
     <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
-    <span id="reader-pos" class="tool tool-static">…</span>
-    <button id="btn-next" class="btn btn-primary">下一页</button>
+    <div class="reader-nav-row">
+      <button id="btn-prev" class="btn">上一页</button>
+      <span id="reader-pos" class="tool tool-static">…</span>
+      <button id="btn-next" class="btn btn-primary">下一页</button>
+    </div>
   </div>
 </footer>
 </div>
