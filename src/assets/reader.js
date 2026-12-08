@@ -1,4 +1,4 @@
-/* reader.js — 在线阅读器:加载纯文本 → 分章分页 → 翻页/目录/进度 */
+/* reader.js — 在线阅读器:原文 / 译文 / 双语对照 三种模式 */
 (function () {
   'use strict';
 
@@ -6,8 +6,7 @@
   if (!root) return;
 
   var bookId = root.getAttribute('data-book-id');
-  var lang = root.getAttribute('data-book-lang') || 'en';
-  var isCJK = lang.indexOf('zh') === 0 || lang === 'ja' || lang === 'ko';
+  var BASE = window.READER_BASE || '/';
 
   var pageEl = document.getElementById('reader-page');
   var posEl = document.getElementById('reader-pos');
@@ -19,161 +18,197 @@
   var btnFontDec = document.getElementById('btn-font-dec');
   var btnFontInc = document.getElementById('btn-font-inc');
   var mainEl = document.getElementById('reader-main');
+  var tabsEl = document.getElementById('mode-tabs');
 
-  var PAGE_CHARS = 7000;
-  var PROGRESS_KEY = 'read-progress:' + bookId;
   var FONT_KEY = 'reader-font-size';
-  var pages = [];      // 每页 = 段落数组 [{text, heading}]
-  var chapters = [];   // {title, page}
+  var MODE_KEY = 'reader-mode';
+  var PROG_KEY = 'read-progress:' + bookId;
+
+  var enParas = [];   // [{t,h}]
+  var zhParas = null; // [string] 或 null
+  var chapters = [];  // {i,title,n}
+  var mode = 'both';
+  var pages = [];     // 每页 = [{en,zh,h}]
   var current = 0;
 
-  // ---------- 文本处理 ----------
+  function pageChars() {
+    if (mode === 'zh') return 2600;
+    if (mode === 'both') return 5200;
+    return 7000;
+  }
 
-  /** 去掉 Project Gutenberg 的头部/尾部样板文字 */
-  function stripBoilerplate(text) {
-    var startRe = /^\*\*\*\s*START OF (?:THE|THIS) PROJECT GUTENBERG EBOOK[^\n]*$/m;
-    var endRe = /^\*\*\*\s*END OF (?:THE|THIS) PROJECT GUTENBERG EBOOK[^\n]*$/m;
-    var s = text.match(startRe);
-    var e = text.match(endRe);
-    if (s && e && e.index > s.index) {
-      return text.slice(s.index + s[0].length, e.index);
+  // ---------- 数据加载 ----------
+  function fetchJSON(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+
+  Promise.all([
+    fetchJSON(BASE + 'assets/books/' + bookId + '.json'),
+    fetchJSON(BASE + 'assets/translations/' + bookId + '.zh.json').catch(function () { return null; })
+  ]).then(function (res) {
+    enParas = res[0].paragraphs;
+    chapters = res[0].chapters || [];
+    zhParas = res[1];
+    init();
+  }).catch(function (err) {
+    pageEl.innerHTML = '<p>加载失败:' + esc(err.message) + '</p>';
+  });
+
+  // ---------- 初始化 ----------
+  function init() {
+    // 模式:URL 参数 > localStorage > 默认(有译文则双语,否则原文)
+    var q = /[?&]mode=(en|zh|both)/.exec(location.search);
+    var savedMode = localStorage.getItem(MODE_KEY);
+    if (q) mode = q[1];
+    else if (savedMode) mode = savedMode;
+    else mode = zhParas ? 'both' : 'en';
+    if (mode === 'zh' && !zhParas) mode = 'en';
+    updateTabs();
+
+    buildToc();
+
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(PROG_KEY)); } catch (e) {}
+    paginate();
+    if (saved && saved.mode === mode && saved.page >= 0 && saved.page < pages.length) {
+      current = saved.page;
     }
-    return text;
+    render();
+
+    var savedFont = parseFloat(localStorage.getItem(FONT_KEY));
+    if (savedFont) applyFont(savedFont);
   }
 
-  /** 拆分段落;段内换行按语言合并(中文直接连接,西文以空格连接) */
-  function toParagraphs(text) {
-    return text
-      .replace(/\r\n?/g, '\n')
-      .split(/\n[ \t]*\n+/)
-      .map(function (p) {
-        var lines = p.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
-        if (!lines.length) return null;
-        return lines.join(isCJK ? '' : ' ');
-      })
-      .filter(Boolean);
-  }
-
-  var HEADINGS = [
-    /^(?:CHAPTER|Chapter|Kapitel|Capitulo|Chapitre)\s+[IVXLCDM\d]+\b.{0,80}$/,
-    /^(?:PROLOGUE|EPILOGUE|FOREWORD|PREFACE|INTRODUCTION|CONCLUSION)\.?$/,
-    /^第[一二三四五六七八九十百千万零〇两\d]+[回章節节卷篇].{0,60}$/,
-    /^[一二三四五六七八九十]{1,3}$/
-  ];
-
-  function isHeading(p) {
-    if (p.length > 80) return false;
-    return HEADINGS.some(function (re) { return re.test(p); });
-  }
-
-  /** 段落流 → 分页;同时记录章节标题所在页 */
-  function paginate(paras) {
-    var result = [];
-    var chs = [];
+  // ---------- 分页 ----------
+  function paginate() {
+    pages = [];
     var page = [];
     var size = 0;
+    var limit = pageChars();
 
-    paras.forEach(function (p) {
-      var heading = isHeading(p);
-      if (heading) chs.push({ title: p, page: result.length });
+    enParas.forEach(function (p, i) {
+      var en = p.t;
+      var zh = zhParas ? zhParas[i] : '';
+      var h = !!p.h;
+      var item = { en: en, zh: zh, h: h };
+      var cost = en.length + (mode !== 'en' ? zh.length * 2 : 0);
 
-      var rest = p;
-      while (rest.length > 0) {
-        if (size >= PAGE_CHARS && page.length) {
-          result.push(page);
-          page = [];
-          size = 0;
-        }
-        var room = PAGE_CHARS - size;
-        if (rest.length <= room) {
-          page.push({ text: rest, heading: heading && rest === p });
-          size += rest.length;
-          rest = '';
-        } else {
-          // 长段落按句子边界切块
-          var cut = findSentenceCut(rest, room);
-          page.push({ text: rest.slice(0, cut), heading: heading && rest === p });
-          size += cut;
-          rest = rest.slice(cut);
-        }
+      if (cost > limit && page.length) {
+        pages.push(page); page = []; size = 0;
+      }
+      // 长段落按句子边界切块
+      var restEn = en, restZh = zh;
+      while (restEn.length > limit && page.length >= 0) {
+        var cut = findCut(restEn, limit);
+        var frac = cut / restEn.length;
+        var zcut = Math.max(1, Math.round(restZh.length * frac)) || restZh.length;
+        page.push({ en: restEn.slice(0, cut), zh: restZh.slice(0, zcut), h: h && restEn === en });
+        pages.push(page); page = []; size = 0;
+        restEn = restEn.slice(cut); restZh = restZh.slice(zcut);
+        h = false;
+      }
+      if (restEn.length) {
+        page.push({ en: restEn, zh: restZh, h: h });
+        size += restEn.length + (mode !== 'en' ? restZh.length * 2 : 0);
+        if (size >= limit) { pages.push(page); page = []; size = 0; }
       }
     });
-    if (page.length) result.push(page);
-
-    return { pages: result, chapters: chs };
+    if (page.length) pages.push(page);
   }
 
-  function findSentenceCut(s, limit) {
+  function findCut(s, limit) {
     var best = -1;
-    for (var i = Math.min(limit, s.length - 1); i > limit * 0.6; i--) {
-      if (/[.!?;"”』」…)。!?…]/.test(s[i])) { best = i + 1; break; }
+    for (var i = Math.min(limit, s.length - 1); i > limit * 0.55; i--) {
+      if (/[.!?;"”…。!?.!?]/.test(s[i])) { best = i + 1; break; }
     }
     return best > 0 ? best : limit;
   }
 
   // ---------- 渲染 ----------
-
   function render() {
-    var paras = pages[current] || [];
-    pageEl.innerHTML = paras
-      .map(function (p) {
-        return p.heading
-          ? '<p class="heading">' + esc(p.text) + '</p>'
-          : '<p>' + esc(p.text) + '</p>';
-      })
-      .join('');
+    var html = '';
+    (pages[current] || []).forEach(function (it) {
+      var enCls = it.h ? 'en heading-en' : 'en';
+      var zhCls = it.h ? 'zh heading' : 'zh';
+      if (mode === 'en') {
+        html += '<p class="' + (it.h ? 'heading' : '') + '">' + esc(it.en) + '</p>';
+      } else if (mode === 'zh') {
+        html += '<p class="' + (it.h ? 'heading' : '') + '">' + esc(it.zh || it.en) + '</p>';
+      } else {
+        if (it.zh) html += '<p class="' + zhCls + '">' + esc(it.zh) + '</p>';
+        html += '<p class="' + enCls + '">' + esc(it.en) + '</p>';
+      }
+    });
+    pageEl.innerHTML = html || '<p>(空白页)</p>';
+
     var pct = pages.length ? ((current + 1) / pages.length) * 100 : 0;
-    posEl.textContent = current + 1 + ' / ' + pages.length + ' · ' + Math.round(pct) + '%';
+    posEl.textContent = (current + 1) + ' / ' + pages.length + ' · ' + Math.round(pct) + '%';
     barEl.style.width = pct + '%';
     btnPrev.disabled = current === 0;
     btnNext.disabled = current === pages.length - 1;
     mainEl.scrollTop = 0;
-    markCurrentChapter();
+    markChapter();
     try {
-      localStorage.setItem(
-        PROGRESS_KEY,
-        JSON.stringify({ page: current, pages: pages.length, pct: pct })
-      );
-    } catch (e) { /* 隐私模式下忽略 */ }
+      localStorage.setItem(PROG_KEY, JSON.stringify({ page: current, pages: pages.length, mode: mode }));
+    } catch (e) {}
   }
 
   function esc(s) {
-    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  // ---------- 目录 ----------
+  function chapterTitle(n) {
+    var t = '第' + '一二三四五六七八九十'[n - 1] + '章';
+    if (mode !== 'zh') t += ' · Chapter ' + n;
+    return t;
   }
 
   function buildToc() {
-    if (chapters.length < 2) {
-      btnToc.style.display = 'none';
-      return;
-    }
+    if (!chapters.length) { btnToc.style.display = 'none'; return; }
     var html = '<h2>目录</h2><ol>';
-    chapters.forEach(function (c, i) {
-      html += '<li><a href="#" data-page="' + c.page + '">' + esc(c.title) + '</a></li>';
+    chapters.forEach(function (c) {
+      var title = c.title;
+      var m = /^Chapter\s+(\d+)$/i.exec(c.title);
+      if (m) title = chapterTitle(Number(m[1]));
+      html += '<li><a href="#" data-i="' + c.i + '">' + esc(title) + '</a></li>';
     });
     html += '</ol>';
     tocEl.innerHTML = html;
     tocEl.addEventListener('click', function (ev) {
-      var a = ev.target.closest('a[data-page]');
+      var a = ev.target.closest('a[data-i]');
       if (!a) return;
       ev.preventDefault();
-      current = Math.min(pages.length - 1, Number(a.getAttribute('data-page')));
-      render();
+      gotoPara(Number(a.getAttribute('data-i')));
       toggleToc(false);
     });
   }
 
-  function markCurrentChapter() {
-    if (chapters.length < 2) return;
-    var curIdx = -1;
-    for (var i = 0; i < chapters.length; i++) {
-      if (chapters[i].page <= current) curIdx = i;
-      else break;
+  function gotoPara(pi) {
+    // 找到包含该段的页
+    var count = 0;
+    for (var p = 0; p < pages.length; p++) {
+      var n = pages[p].length;
+      if (pi < count + n) { current = p; render(); return; }
+      count += n;
     }
-    tocEl.querySelectorAll('a[data-page]').forEach(function (a) {
-      a.classList.remove('current');
-    });
-    if (curIdx >= 0) {
-      var el = tocEl.querySelector('a[data-page="' + chapters[curIdx].page + '"]');
+  }
+
+  function markChapter() {
+    if (!chapters.length) return;
+    // 当前页首段对应的全局段号
+    var count = 0, para = 0;
+    for (var p = 0; p < current; p++) count += pages[p].length;
+    para = count;
+    var cur = null;
+    chapters.forEach(function (c) { if (c.i <= para) cur = c; });
+    var links = tocEl.querySelectorAll('a[data-i]');
+    links.forEach(function (a) { a.classList.remove('current'); });
+    if (cur) {
+      var el = tocEl.querySelector('a[data-i="' + cur.i + '"]');
       if (el) el.classList.add('current');
     }
   }
@@ -183,14 +218,38 @@
     tocEl.hidden = !show;
   }
 
-  function go(delta) {
-    var next = current + delta;
+  // ---------- 模式切换 ----------
+  function setMode(m) {
+    if (m === 'zh' && !zhParas) return;
+    mode = m;
+    try {
+      localStorage.setItem(MODE_KEY, m);
+      localStorage.removeItem(PROG_KEY); // 换模式后从头开始(或按比例定位)
+    } catch (e) {}
+    updateTabs();
+    paginate();
+    current = 0;
+    render();
+  }
+
+  function updateTabs() {
+    tabsEl.querySelectorAll('button').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-mode') === mode);
+    });
+  }
+
+  tabsEl.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-mode]');
+    if (b) setMode(b.getAttribute('data-mode'));
+  });
+
+  // ---------- 事件 ----------
+  function go(d) {
+    var next = current + d;
     if (next < 0 || next >= pages.length) return;
     current = next;
     render();
   }
-
-  // ---------- 事件 ----------
 
   btnPrev.addEventListener('click', function () { go(-1); });
   btnNext.addEventListener('click', function () { go(1); });
@@ -208,46 +267,14 @@
   });
 
   function applyFont(px) {
-    px = Math.max(14, Math.min(26, px));
+    px = Math.max(14, Math.min(28, px));
     document.documentElement.style.setProperty('--reader-font-size', px + 'px');
     try { localStorage.setItem(FONT_KEY, String(px)); } catch (e) {}
   }
   btnFontDec.addEventListener('click', function () {
-    applyFont((parseFloat(getComputedStyle(pageEl).fontSize) || 19) - 1);
+    applyFont((parseFloat(getComputedStyle(pageEl).fontSize) || 18) - 1);
   });
   btnFontInc.addEventListener('click', function () {
-    applyFont((parseFloat(getComputedStyle(pageEl).fontSize) || 19) + 1);
+    applyFont((parseFloat(getComputedStyle(pageEl).fontSize) || 18) + 1);
   });
-  try {
-    var savedFont = parseFloat(localStorage.getItem(FONT_KEY));
-    if (savedFont) applyFont(savedFont);
-  } catch (e) {}
-
-  // ---------- 启动 ----------
-
-  var url = (window.READER_BASE || '/') + 'assets/books/' + bookId + '.txt';
-  fetch(url)
-    .then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.text();
-    })
-    .then(function (text) {
-      var paras = toParagraphs(stripBoilerplate(text));
-      var r = paginate(paras);
-      pages = r.pages;
-      chapters = r.chapters;
-      buildToc();
-
-      // 恢复上次阅读进度
-      var saved = null;
-      try { saved = JSON.parse(localStorage.getItem(PROGRESS_KEY)); } catch (e) {}
-      if (saved && saved.page >= 0 && saved.page < pages.length &&
-          saved.pages === pages.length) {
-        current = saved.page;
-      }
-      render();
-    })
-    .catch(function (err) {
-      pageEl.innerHTML = '<p>文本加载失败:' + esc(err.message) + '</p>';
-    });
 })();

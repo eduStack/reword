@@ -1,13 +1,8 @@
 {
   "siteTitle": "古登堡书屋",
-  "siteTagline": "基于 Project Gutenberg 公版书的静态图书馆",
+  "siteTagline": "免费公版电子书 · AI 中译",
   "basePath": "/",
   "books": [
-    { "id": 1342, "t": "Pride and Prejudice" },
-    { "id": 84, "t": "Frankenstein" },
-    { "id": 11, "t": "Alice" },
-    { "id": 345, "t": "Dracula" },
-    { "id": 23950, "t": "三國", "lang": "zh" },
-    { "id": 3330, "t": "Analects" }
+    { "id": 64317, "t": "Great Gatsby" }
   ]
 }

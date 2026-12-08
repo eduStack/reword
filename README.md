@@ -1,64 +1,53 @@
 # 古登堡书屋
 
-基于 [Project Gutenberg](https://www.gutenberg.org) 公版书数据的纯静态图书网站:浏览、搜索、在线阅读、下载电子书。零运行时依赖(Node 内置模块),适合部署到 GitHub Pages。
+基于 [Project Gutenberg](https://www.gutenberg.org) 公版书数据的静态图书网站,版式仿 Gutenberg 经典界面。当前收录:《了不起的盖茨比》(The Great Gatsby, PG #64317),附 **AI 中文全译**,支持英文原文 / 中文译文 / 双语对照三种阅读模式。零运行时依赖(Node 内置模块),部署于 GitHub Pages。
 
 ## 功能
 
-- **书目总览**:卡片式书墙,支持书名/作者/主题搜索、语言筛选、三种排序
-- **在线阅读**:浏览器按需加载纯文本,自动去除样板文字、识别章节、分页排版;记忆阅读进度、可调字号
-- **电子书下载**:EPUB / Kindle / TXT 链接直达 Gutenberg 官方文件
-- **浅色 / 深色**主题自适应
+- **经典版式**:首页搜索 + "最新发布"书目列表;图书页含书目记录表、下载格式表
+- **三种阅读模式**:原文、译文、逐段双语对照,阅读中随时切换
+- **阅读器**:章节目录、按句分页、翻页(方向键)、阅读进度记忆、字号调节
+- **逐段对齐**:译文与原文按段落一一对应(全书 1650 段,已校验零错位)
 
 ## 本地开发
 
 ```bash
-npm run fetch     # 从 gutenberg.org 抓取元数据、正文、封面 → data/(有缓存,可断点续抓)
-npm run build     # 生成静态站点 → site/
+npm run fetch     # 抓取元数据、正文、封面 → data/(带缓存)
+node scripts/segment.js   # 切分段落 → data/books/<id>/paras.json
+npm run build     # 生成静态站点 → site/(自动合并译文并校验段数)
 npm run preview   # 本地预览 http://localhost:1314
-
-# 或者一条命令完成抓取+构建:
-npm run all
 ```
 
-模拟 GitHub Pages 子路径构建(仓库部署后链接才正确):
-
-```bash
-npm run build -- --base=/gutenberg/
-```
+模拟 GitHub Pages 子路径构建:`npm run build -- --base=/reword/`
 
 ## 增删书目
 
-编辑 `config.json` 的 `books` 数组,每项是 Gutenberg 书目 ID 和一个用于校验的期望书名片段:
+1. 编辑 `config.json` 的 `books` 数组(Gutenberg 书目 ID + 期望书名片段)
+2. 依次运行 `npm run fetch`、`node scripts/segment.js`、`npm run build`
 
-```json
-{ "id": 1342, "t": "Pride and Prejudice" }
-```
+## 翻译一本书
 
-然后重新 `npm run all`。若实际书名与预期不符,抓取结束会在终端列出警示。
+译文放在 `data/translations/<id>/` 下,按章节存 `ch00.json`、`ch01.json`…(JSON 字符串数组,与原文段落逐一对齐)。构建时会合并为 `assets/translations/<id>.zh.json` 并**校验段数一致**,不一致则构建失败。无译文的书自动只提供原文模式。
 
-## 部署到 GitHub Pages
+## 部署
 
-1. 将本仓库推送到 GitHub 的 `main` 分支
-2. 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**
-3. 之后每次 push 会自动执行 `.github/workflows/deploy.yml`:抓取数据 → 构建(自动按仓库名设置子路径)→ 部署
+推送到 `main` 后,GitHub Actions 自动执行 抓取 → 构建(按仓库名设置子路径)→ 部署 Pages。站点:`https://edustack.github.io/reword/`。
 
-> 站点地址为 `https://<用户名>.github.io/<仓库名>/`。若使用 `<用户名>.github.io` 仓库或自定义域名(根路径),把 `deploy.yml` 中构建步骤的 `--base` 参数改为 `/` 即可。
+> 译文为 AI 辅助翻译的原创译文,仅供学习交流,以原文为准。
 
 ## 目录结构
 
 ```
-├── config.json              # 站点配置与精选书目
+├── config.json              # 站点配置与书目
 ├── scripts/
-│   ├── fetch.js             # 数据抓取(限速 + 重试 + 断点续抓)
-│   ├── build.js             # 静态站点生成(含页面模板)
+│   ├── fetch.js             # 数据抓取(限速 + 断点续抓)
+│   ├── segment.js           # 段落切分(翻译与阅读共用同一切分)
+│   ├── build.js             # 静态站生成(含三种模式阅读器)
 │   └── preview.js           # 本地预览服务器
-├── src/assets/              # 样式与前端脚本(构建时复制)
+├── src/assets/              # 样式与前端脚本
+├── data/
+│   ├── books/<id>/          # 元数据、正文、封面、paras.json
+│   └── translations/<id>/   # 分章 JSON 译文(全书对齐)
 ├── .github/workflows/       # CI 自动部署
-├── data/                    # 抓取的书目数据(不入库)
 └── site/                    # 生成的站点(不入库)
 ```
-
-## 版权说明
-
-- 书目数据与文本均来自 Project Gutenberg,属美国公有领域作品
-- 电子书文件由 gutenberg.org 官方服务器直接提供,本站不存储副本(仅缓存纯文本用于在线阅读)
