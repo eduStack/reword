@@ -16,7 +16,8 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+/* html 也写上底色:页面正好占满可见区域时,iOS Safari 底部工具栏后面露出的是根背景,不写会是白的 */
+html { -webkit-text-size-adjust: 100%; background: var(--paper); }
 img { max-width: 100%; height: auto; }
 
 body {
@@ -141,7 +142,11 @@ table.biblio, table.dl-table { border-collapse: collapse; width: 100%; font-fami
 .pg-note { font-size: 0.85rem; color: var(--muted); font-family: var(--sans); }
 
 /* ---------- 阅读器 ---------- */
-.reader { display: flex; flex-direction: column; height: 100vh; position: relative; }
+/* 高度:浏览器标签页里用 100dvh——iPhone Safari 的 100vh 是底部标签栏收起时的高度,标签栏一展开,
+   底栏(进度、页码、翻页)就被盖在下面;100dvh 跟着可见区域走。不支持 dvh 的浏览器退回 100vh。
+   添加到主屏幕的独立窗口没有浏览器工具栏,iOS 上 100dvh 冷启动时会算错,那里仍用 100vh */
+.reader { display: flex; flex-direction: column; height: 100vh; height: 100dvh; position: relative; }
+@media (display-mode: standalone) { .reader { height: 100vh; } }
 .reader-bar {
   display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
   padding: 6px 16px; border-bottom: 2px solid var(--maroon); background: var(--paper);
@@ -314,6 +319,22 @@ table.biblio, table.dl-table { border-collapse: collapse; width: 100%; font-fami
   .reader-main { padding-top: 12px; }
   .reader-nav { padding-top: 6px; padding-bottom: 5px; padding-bottom: calc(5px + env(safe-area-inset-bottom)); }
   :root { --reader-font-size: 15px; }
+}
+
+/* iOS 上添加到主屏幕后,页面一直铺到屏幕底边,底栏靠系统报的底部安全区(iPhone 横条,竖屏 34pt)往上让。
+   但独立窗口冷启动时这个值可能报成 0,底栏就只剩几像素边距,被横条和圆角吃掉(进度、页码、翻页按钮)。
+   所以按横条的高度给底栏保底:竖屏 34pt,横屏矮屏时 21pt;系统正常报了安全区,保底值就不起作用。
+   -webkit-touch-callout 只有 iOS 认,安卓上不生效 */
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: standalone) {
+    .reader-nav { padding-bottom: max(calc(8px + env(safe-area-inset-bottom, 0px)), 42px); }
+  }
+  @media (display-mode: standalone) and (max-width: 560px) {
+    .reader-nav { padding-bottom: max(calc(6px + env(safe-area-inset-bottom, 0px)), 40px); }
+  }
+  @media (display-mode: standalone) and (max-height: 480px) and (max-width: 900px) {
+    .reader-nav { padding-bottom: max(calc(5px + env(safe-area-inset-bottom, 0px)), 26px); }
+  }
 }
 
 /* ---------- 原文—中文体系:新增元素 ---------- */
