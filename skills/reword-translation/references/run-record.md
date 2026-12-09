@@ -26,6 +26,40 @@
 
 恢复：会话切换、压缩或上下文丢失后核对固定版本与目标 ID，重新加载已确认 KB、样本及必要前文；仅复用适用的有效状态；源字节、章界、KB/规则或稿件变动导致旧验收失效则重开影响范围，保留旧合格稿。切片/章节状态不得根据文件存在自动推定。全书接受及发布另有维护者确认，禁止从章级记录直接生成正式发布。
 
+## manifest 与恢复工具
+
+manifest.json 置于独立私有工作区根目录，作为已有证据的索引，不替代上面的作品及章级记录。Agent 按真实状态更新；无需另建数据库或人工批准节点。初始示例（占位值非有效哈希、非实际记录）：
+
+```json
+{
+  "work_id": "example",
+  "source_sha256": "<source SHA-256>",
+  "versions": {
+    "guide_commit": "<fixed commit>",
+    "skill_commit": "<fixed commit>",
+    "kb_version": "<confirmed version>",
+    "prompt_version": "<fixed version>",
+    "model_id": null
+  },
+  "inputs": [
+    {"role": "guide", "path": "guide.md", "sha256": "<SHA-256>"},
+    {"role": "skill", "path": "skill.md", "sha256": "<SHA-256>"},
+    {"role": "kb", "path": "confirmed-kb.json", "sha256": "<SHA-256>"},
+    {"role": "prompt", "path": "prompt.md", "sha256": "<SHA-256>"}
+  ],
+  "chapters": [
+    {"id": "01", "first_id": "p000000", "last_id": "p000002", "status": "pending"}
+  ]
+}
+```
+
+- 输入文件引用使用工作区内相对路径及实际文件字节 SHA-256；至少 guide、skill、kb、prompt 四种 role，可列多项。版本填写实际固定值；model_id 未知可为 null。固定规范及 KB 的本地副本必须与实际采用版本一致，不伪造哈希。
+- 章范围按确认顺序列出，不重叠，允许经授权的非全书范围；该索引不自动推断章界或全书覆盖。pending 可无记录；已有切片检查点则引用 record。
+- 章级非 pending 状态（以及有 record 的 pending）保存当时 versions 的完整五字段副本、record={path,sha256}。record 指向原有章级记录，不另造验收证据。blocked 记录失败原因；translated/reviewed/revised/unchanged/accepted 另有 draft={path,sha256} 指向冻结初稿。
+- reviewed/revised/unchanged/accepted 还须有 review={path,sha256}，指向独立综合审校最终报告（与底本及冻结初稿哈希一致，实际中文及双语覆盖目标全部 ID，未审列表为空，独立于译者的声明为 true）。未完成审校继续保持 translated 或 blocked，并在记录中保留部分证据。
+- revised/unchanged/accepted 还须有 current={path,sha256}，指向当前实际候选；unchanged 与初稿哈希相同。accepted 的 current 须通过 final 结构检查；章级记录另须证明全部语义门禁、必要回归、未决项及接受授权。工具只核对记录文件的哈希、版本、审校覆盖声明及结构，不能核实语义、真实审校隔离或接受决定。
+- 运行 work-status.mjs 时传 WORKSPACE 和固定 SOURCE_JSON（底本可以在工作区外，只读）。next 指向第一个声明未接受或证据不通过的章；next=null 只表示列出的检查点声明均为 accepted 且通过程序范围内检查，不是出版许可。pending 先读已有章级记录再继续切片。版本变化一律提示复核检查点，实际影响由 Agent 核实，保留旧记录和旧合格稿；仅对已确认可复用或已重查的范围更新引用和版本。
+
 ## 调优记录
 
 复用章级证据，遵循 `docs/translation/tuning-guide.md`：问题及证据 → 根因假设 → 最小改进 → 已知案例回归 → 后续真实章节观察 → 接受/待观察/回退。只在实际需要时创建案例库；不自动从单一审校偏好修改通用规范。

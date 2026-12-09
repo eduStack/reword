@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, existsSync, symlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import { sha, encoded, json, inspectWork, workspace, privateFile, writeOutput } from './work-status.mjs';
+import { prepareReview } from './prepare-review.mjs';
+import { applyPatches } from './apply-patches.mjs';
+
+const bytes = x => Buffer.from(encoded(x));
+const source = bytes({ paragraphs: [{ t: 'A bird waited.', h: false }, { t: '---', h: false }, { t: 'She smiled.', h: false }] });
+const draft = bytes([{ id: 'p000000', text: '一只鸟静静等着。' }, { id: 'p000001', text: '※ ※ ※' }, { id: 'p000002', text: '她笑了。' }]);
+const first = 'p000000', last = 'p000002', hash = sha(source);
+const versions = { guide_commit: 'guide-v', skill_commit: 'skill-v', kb_version: 'kb-v', prompt_version: 'prompt-v', model_id: null };
+const patch = (old_anchor = '静静', replacement = '安静地', paragraph_id = first) => ({ finding_id: 'F1', decision: 'accept', paragraph_id, old_anchor, replacement });
+const plan = patches => ({ source_sha256: hash, draft_sha256: sha(draft), patches });
+const revise = patches => applyPatches(source, draft, first, last, hash, plan(patches));
+const prepare = (zh = {}, bi = {}) => prepareReview(source, draft, first, last, hash, zh, bi);
+function fixture(t) {
+  const root = mkdtempSync(join(tmpdir(), 'reword-test-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const put = (path, content) => { const b = Buffer.isBuffer(content) ? content : bytes(content); writeFileSync(join(root, path), b); return { path, sha256: sha(b) }; };
+  const manifest = { work_id: 'synthetic', source_sha256: hash, versions: { ...versions }, inputs: ['guide', 'skill', 'kb', 'prompt'].map(role => ({ role, ...put(role + '.json', { synthetic: role }) })), chapters: [{ id: '01', first_id: first, last_id: last, status: 'pending' }] };
+  const ids = json(draft).map(r => r.id);
+  const review = { source_sha256: hash, draft_sha256: sha(draft), independence: { separate_from_translator: true }, coverage: { chinese_ids: ids, bilingual_ids: ids, unreviewed_ids: [] } };
+  const checkpoint = (state = 'reviewed') => Object.assign(manifest.chapters[0], { status: state, versions: { ...versions }, record: put('record.json', { declared: state }), draft: put('draft.json', draft), review: put('review.json', review), current: put('current.json', draft) });
+  return { root, put, manifest, review, checkpoint, inspect: () => inspectWork(root, source, manifest) };
+}
+const cli = (file, args) => spawnSync(process.execPath, [fileURLToPath(new URL(file, import.meta.url)), ...args], { encoding: 'utf8' });
+
+test('status locates pending chapter', t => { const f = fixture(t); assert.equal(f.inspect().next.declared_status, 'pending'); });
+test('status reads declared accepted checkpoint without granting acceptance', t => { const f = fixture(t); f.checkpoint('accepted'); const r = f.inspect(); assert.equal(r.ok, true); assert.equal(r.next, null); assert.match(r.scope, /no semantic/); });
+test('status rejects changed dependency', t => { const f = fixture(t); f.put('kb.json', { changed: true }); assert.throws(f.inspect, /file_hash_mismatch/); });
+test('status rejects changed source hash', t => { const f = fixture(t); f.manifest.source_sha256 = '0'.repeat(64); assert.throws(f.inspect, /source_or_work_mismatch/); });
+test('status flags stale chapter versions', t => { const f = fixture(t); f.checkpoint(); f.manifest.versions.kb_version = 'new'; assert.equal(f.inspect().next.error, 'checkpoint_versions_changed'); });
+test('status flags missing evidence', t => { const f = fixture(t); f.checkpoint(); rmSync(join(f.root, 'record.json')); assert.equal(f.inspect().next.evidence_ok, false); });
+test('status flags incomplete review coverage', t => { const f = fixture(t); f.checkpoint(); f.review.coverage.bilingual_ids = [first]; f.manifest.chapters[0].review = f.put('review.json', f.review); assert.equal(f.inspect().next.error, 'review_coverage_incomplete'); });
+test('status flags review tied to wrong draft', t => { const f = fixture(t); f.checkpoint(); f.review.draft_sha256 = '0'.repeat(64); f.manifest.chapters[0].review = f.put('review.json', f.review); assert.equal(f.inspect().next.error, 'review_version_mismatch'); });
+test('status flags non-independent review declaration', t => { const f = fixture(t); f.checkpoint(); f.review.independence.separate_from_translator = false; f.manifest.chapters[0].review = f.put('review.json', f.review); assert.equal(f.inspect().next.error, 'independence_not_declared'); });
+test('status rejects overlapping chapter scopes', t => { const f = fixture(t); f.manifest.chapters.push({ id: '02', first_id: last, last_id: last, status: 'pending' }); assert.throws(f.inspect, /invalid_chapter_manifest/); });
+test('workspace refuses Git checkout and traversal or escaping symlink', t => { const f = fixture(t); assert.throws(() => privateFile(f.root, '../outside')); symlinkSync(tmpdir(), join(f.root, 'outside')); assert.throws(() => privateFile(f.root, 'outside'), /file_outside_workspace/); mkdirSync(join(f.root, '.git')); assert.throws(() => workspace(f.root), /workspace_inside_git_checkout/); });
+test('review pack splits source from Chinese pass and preserves draft hash', () => { const f = prepare({ rules: ['中文规则'] }, { rules: ['SECRET_SOURCE_RULE'] }); const chinese = Object.entries(f).filter(([p]) => p.startsWith('01-chinese/')).map(([,v]) => String(v)).join('\n'); assert.ok(!chinese.includes('A bird waited.') && !chinese.includes('SECRET_SOURCE_RULE')); assert.deepEqual(f['01-chinese/candidate.json'], draft); assert.equal(JSON.parse(f['02-bilingual/metadata.json']).draft_sha256, sha(draft)); assert.equal(JSON.parse(f['02-bilingual/source.json']).length, 3); });
+test('review rejects uncontrolled context keys', () => assert.throws(() => prepare({ historical_reviews: ['other review'] }), /invalid_curated_context/));
+test('review rejects structurally invalid draft', () => assert.throws(() => prepareReview(source, bytes([]), first, last, hash, {}, {}), /draft_structure_failed/));
+test('exclusive output refuses overwrite and path traversal', t => { const f = fixture(t); writeOutput(f.root, 'pack', prepare()); assert.ok(existsSync(join(f.root, 'pack', 'COMPLETE'))); assert.throws(() => writeOutput(f.root, 'pack', prepare())); assert.throws(() => writeOutput(f.root, '../bad', prepare()), /invalid_output_name/); });
+test('patch modifies only target paragraph and keeps regression pending', () => { const r = revise([patch()]); const rows = json(r.candidate); assert.equal(rows[0].text, '一只鸟安静地等着。'); assert.deepEqual(rows.slice(1), json(draft).slice(1)); assert.equal(r.report.regression_status, 'pending'); assert.equal(r.report.result_sha256, sha(r.candidate)); });
+test('patches on same original paragraph use stable offsets', () => { const r = revise([patch('等着', '等待'), patch('一只鸟', '鸟儿')]); assert.equal(json(r.candidate)[0].text, '鸟儿静静等待。'); });
+test('patch rejects stale draft hash', () => assert.throws(() => applyPatches(source, draft, first, last, hash, { ...plan([patch()]), draft_sha256: '0'.repeat(64) }), /patch_version_mismatch/));
+test('patch rejects unapproved decision', () => assert.throws(() => revise([{ ...patch(), decision: 'defer' }]), /invalid_patch/));
+test('patch rejects missing or ambiguous anchor', () => { assert.throws(() => revise([patch('缺失')]), /anchor_missing_or_ambiguous/); assert.throws(() => revise([patch('静')]), /anchor_missing_or_ambiguous/); });
+test('patch rejects overlapping anchors', () => assert.throws(() => revise([patch('静静'), patch('鸟静静', '鸟儿')]), /overlapping_patches/));
+test('patch rejects unknown ID', () => assert.throws(() => revise([patch('静静', '安静', 'p000009')]), /invalid_patch/));
+test('patch rejects empty paragraph or invalid separator', () => { assert.throws(() => revise([patch('她笑了。', '', last)]), /revised_structure_failed/); assert.throws(() => revise([patch('※ ※ ※', '分隔', 'p000001')]), /revised_structure_failed/); });
+test('CLI status, review and patch produce expected results without overwriting old draft', t => { const f = fixture(t); f.put('source.json', source); f.put('draft.json', draft); f.put('zh.json', {}); f.put('bi.json', {}); f.put('plan.json', plan([patch()])); f.put('manifest.json', f.manifest); const sourcePath = join(f.root, 'source.json'); assert.equal(cli('./work-status.mjs', [f.root, sourcePath]).status, 0); const args = [f.root, sourcePath, 'draft.json', first, last, hash]; assert.equal(cli('./prepare-review.mjs', [...args, 'zh.json', 'bi.json', 'review-pack']).status, 0); assert.equal(cli('./apply-patches.mjs', [...args, 'plan.json', 'revision']).status, 0); assert.equal(cli('./apply-patches.mjs', [...args, 'plan.json', 'revision']).status, 2); assert.deepEqual(readFileSync(join(f.root, 'draft.json')), draft); assert.ok(existsSync(join(f.root, 'revision', 'COMPLETE'))); });
