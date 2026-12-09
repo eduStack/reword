@@ -88,8 +88,17 @@ const esc = (s) =>
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-const CN_NUM = '一二三四五六七八九十';
-const chapterName = (n) => '第' + CN_NUM[n - 1] + '章';
+/** 章序号 → 中文数字:第一章 … 第九章、第十章、第十一章 … 第二十章 … 第九十九章 */
+const CN_DIGIT = '零一二三四五六七八九';
+const chineseNum = (n) =>
+  n < 10
+    ? CN_DIGIT[n]
+    : n < 20
+      ? '十' + (n % 10 ? CN_DIGIT[n % 10] : '')
+      : n < 100
+        ? CN_DIGIT[Math.floor(n / 10)] + '十' + (n % 10 ? CN_DIGIT[n % 10] : '')
+        : String(n);
+const chapterName = (n) => '第' + chineseNum(n) + '章';
 
 /** 把段落流切成:扉页段落 + 各章段落(章标题段落作为每章首段) */
 function splitSections(paragraphs) {

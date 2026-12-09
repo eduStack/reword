@@ -1,0 +1,40 @@
+{
+ "id": "67138",
+ "workKey": "sun-also-rises",
+ "title": "The Sun Also Rises",
+ "titleZh": "太阳照常升起",
+ "author": "Hemingway, Ernest",
+ "authorDeathYear": 1961,
+ "lang": "en",
+ "pubYear": 1926,
+ "subjects": [],
+ "source": {
+  "id": "gutenberg",
+  "ref": "67138",
+  "url": "https://www.gutenberg.org/ebooks/67138"
+ },
+ "originalDownloads": [
+  [
+   "EPUB",
+   "https://www.gutenberg.org/ebooks/67138.epub.noimages",
+   "无插图,适合大多数阅读器"
+  ],
+  [
+   "Kindle",
+   "https://www.gutenberg.org/ebooks/67138.kf8.images",
+   "MOBI / AZW3"
+  ],
+  [
+   "纯文本",
+   "https://www.gutenberg.org/cache/epub/67138/pg67138.txt",
+   "UTF-8"
+  ]
+ ],
+ "attribution": "英文原文取自 Project Gutenberg 第 67138 号电子书(据 1926 年 Charles Scribner's Sons 初版),属公有领域。",
+ "copyright": {
+  "policy": "美国 ∩ 中国",
+  "checkedAt": "2026-12-08",
+  "evidence": "出版年 1926(初版);作者卒年 1961(Gutenberg 目录)"
+ },
+ "published": true
+}

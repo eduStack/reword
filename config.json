@@ -3,6 +3,7 @@
   "siteTagline": "公有领域图书 · 原文—中文对照",
   "basePath": "/",
   "books": [
-    { "id": 64317, "t": "Great Gatsby" }
+    { "id": 64317, "t": "Great Gatsby" },
+    { "id": 67138, "t": "The Sun Also Rises" }
   ]
 }
