@@ -248,21 +248,45 @@ table.biblio, table.dl-table { border-collapse: collapse; width: 100%; font-fami
   .dl-table tr:first-child { display: none; }
   .biblio th { background: var(--panel); }
 
-  /* 阅读器:顶栏压成一行,把高度让给正文 */
+  /* 阅读器:顶栏固定一行,把高度让给正文。
+     返回、目录、字号去掉按钮边框,只留图标(点击区仍 ≥40px),省下的宽度给"原文 / 中文 / 对照":
+     ‹  ☰  │  原文 中文 对照  │  A−  A+ */
   :root { --reader-font-size: 17px; }
-  .reader-bar { gap: 8px; padding: 6px 10px; flex-wrap: nowrap; }
-  .reader-back {
-    max-width: none; flex: 0 0 auto;
-    display: inline-flex; align-items: center; justify-content: center;
-    min-width: 42px; min-height: 40px; padding: 0 6px;   /* 触控目标 ≥40px */
-    font-size: 1.5rem; line-height: 1; text-decoration: none;
-    border: 1px solid var(--line); border-radius: 4px;
+  .reader-bar { gap: 4px; padding: 3px 6px; flex-wrap: nowrap; overflow-x: auto; } /* 再窄也只横向滑动,不折行 */
+  .reader-tools { display: contents; }               /* 工具按钮升为顶栏的直接子项 */
+  .reader-bar .reader-back, #btn-toc { order: -1; }  /* 目录排到返回旁边:左右各两个图标,模式切换居中 */
+  .reader-bar .reader-back, .reader-tools .tool {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    height: 44px; padding: 0; border: 0; background: none; border-radius: 0;
+    font-size: 0; line-height: 1; text-decoration: none; color: var(--ink);
   }
-  .reader-back:hover { border-color: var(--maroon); }
-  .reader-back-title { display: none; }      /* 只留 ‹,书名让位给模式切换 */
-  .mode-tabs { flex: 1; min-width: 0; justify-content: center; }
-  .mode-tabs button { flex: 1; max-width: 110px; padding: 6px 4px; font-size: 0.9rem; }
-  .reader-tools .tool { padding: 5px 8px; }
+  .reader-bar .reader-back { width: 40px; max-width: none; }
+  .reader-bar .reader-back::before {   /* 返回:左尖角号 */
+    content: ''; width: 12px; height: 12px; margin-left: 3px;
+    border-left: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .reader-back-title { display: none; }      /* 书名让位给模式切换 */
+  #btn-toc { width: 44px; }
+  #btn-toc::before {                   /* 目录:长短不一的三行 */
+    content: ''; width: 20px; height: 16.5px;
+    background:
+      linear-gradient(currentColor, currentColor) 0 0 / 20px 2.5px,
+      linear-gradient(currentColor, currentColor) 0 7px / 12px 2.5px,
+      linear-gradient(currentColor, currentColor) 0 14px / 17px 2.5px;
+    background-repeat: no-repeat;
+  }
+  #btn-font-dec { width: 40px; }
+  #btn-font-inc { width: 44px; }
+  #btn-font-dec::before, #btn-font-inc::before { content: 'A'; font-weight: 700; }  /* 字号:小 A − / 大 A + */
+  #btn-font-dec::after, #btn-font-inc::after { font-size: 15px; }
+  #btn-font-dec::before { font-size: 15px; }
+  #btn-font-dec::after { content: '−'; }
+  #btn-font-inc::before { font-size: 23px; }
+  #btn-font-inc::after { content: '+'; }
+  .reader-bar .reader-back:active, .reader-tools .tool:active { color: var(--maroon); }
+  .mode-tabs { flex: 1 1 auto; justify-content: center; }  /* 不设 min-width:0,三个标签不被挤到折行 */
+  .mode-tabs button { flex: 1; max-width: 110px; padding: 6px 3px; font-size: 0.9rem; white-space: nowrap; }
   .toc { width: min(300px, 88vw); }
   .reader-main { padding: 14px 12px 24px; }
   .reader-page { line-height: 1.85; text-align: left; } /* 小屏禁用两端对齐,避免空洞 */
