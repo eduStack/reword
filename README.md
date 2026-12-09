@@ -10,6 +10,7 @@
 - **阅读器**:章节目录、按句分页、方向键翻页、进度记忆、字号调节;电脑、平板、手机自适应
 - **中文电子书**:有译文的书自动生成中文 TXT 与 EPUB 下载
 - **排行榜**:各来源平台自己的总榜前 100,只反映各站读者的访问与下载热度
+- **PWA**:可添加到主屏幕当应用用;打开过的书离线可读,联网后自动换成最新内容
 
 ## 本地开发
 
@@ -72,6 +73,27 @@ npm run catalog -- export-rankings  # 把榜单导出为站点"排行榜"页的�
 
 后台任务只拉取目录页、榜单与元数据,不下载原书、不翻译;用法与停止方式见 `docs/public-domain-sources.md` 第 10 节。
 
+## PWA 与缓存
+
+站点可以添加到主屏幕当应用用(安卓的 Chrome、Edge 会提示安装;iOS 在 Safari 里"添加到主屏幕"),打开过的书断网也能读。构建为此多生成三个文件:`manifest.json`(应用清单)、`offline.html`(断网时的提示页)、`sw.js`(service worker;源码是 `src/service-worker.js`,由 `scripts/lib/pwa.js` 填入配置)。图标 PNG 由 `src/assets/favicon.svg` 与 `src/assets/icon-maskable.svg` 渲染而来(192、512、可遮罩 512、iOS 180)。
+
+**译文更新怎么送到读者手上**:构建时给每份原文、译文、封面、样式、脚本算一个内容版本号(`scripts/lib/version.js`),页面里写的地址是 `文件?v=版本号`。内容一改地址就变,旧缓存自然失效,读者下次打开就是新版。阅读进度记的是"读到原文第几段"而不是页码,所以换了新版也不会跳位置。贡献者不需要为此做任何事。
+
+| 请求 | service worker 的做法 |
+|------|----------------------|
+| 页面 | 在线时取最新(每次向服务器校验);离线,或在线但 4 秒没响应,就用缓存里的上一版 |
+| 样式、脚本、图标、原文、译文、封面 | 地址带版本号,内容不会变:有缓存就直接用,没有才下载 |
+| EPUB、TXT 下载,站外的请求 | 不经过 service worker |
+
+几点行为细节:
+
+- 第一次打开一本书时,页面会把已经取到的原文、译文交给 service worker 存一份,这本书当场就能离线读。
+- 访问过的页面按路径缓存,跨版本保留。更新之后,旧版文件只要还有缓存里的页面在引用就先留着(读者离线时打开的仍是那份旧页面,要配齐才读得成),等那些页面在线时更新过再清掉。
+- 安装时预取外壳、封面和首页,所以添加到主屏幕之后,首页立刻能离线打开。
+- service worker 的版本号是清单、离线页内容和全部带版本号地址的哈希,内容没变的重复构建不会让读者白白更新一遍。
+
+调试时想清掉缓存:浏览器开发者工具的 Application(应用)面板 → Service Workers → Unregister,再删掉 Cache storage(`reword-pages`、`reword-shell-*`、`reword-data-1`);勾上 Update on reload 可以让每次刷新都检查 `sw.js`。本地预览(`npm run preview`)同样会注册 service worker。
+
 ## 部署
 
 推送到 `main` 后,GitHub Actions 自动构建并部署(作品数据已在仓库内,构建不联网)。站点:https://reword.page/ 。
@@ -91,9 +113,10 @@ npm run catalog -- export-rankings  # 把榜单导出为站点"排行榜"页的�
 │   ├── catalog-job.js       # 后台建目录任务(只取目录与元数据)
 │   ├── fetch.js · segment.js  # Project Gutenberg 取书与切段
 │   ├── preview.js           # 本地预览服务器
-│   └── lib/                 # 版权规则、HTTP 客户端、电子书生成
+│   └── lib/                 # 版权规则、HTTP 客户端、电子书生成、内容版本号、PWA 文件生成
 ├── src/
-│   ├── assets/              # 样式与前端脚本
+│   ├── service-worker.js    # service worker 源码(构建时填入配置,生成 site/sw.js)
+│   ├── assets/              # 样式、前端脚本、图标
 │   ├── data/                # 来源页与排行榜页的数据
 │   └── pages/about.html     # 关于页正文
 ├── data/                    # 抓取的原始数据与目录快照(不入库)

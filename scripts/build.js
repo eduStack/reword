@@ -19,6 +19,7 @@
  *   index.html  sources/index.html  about/index.html
  *   books/<id>/index.html  read/<id>/index.html
  *   assets/books/<id>.json  assets/translations/<id>.zh.json  downloads/<id>.{epub,zh.txt}
+ *   manifest.json  offline.html  sw.js          PWA:清单、离线提示页、service worker(由 lib/pwa.js 生成)
  */
 'use strict';
 
@@ -28,11 +29,11 @@ const copyright = require('./lib/copyright');
 const { LANG_NAMES } = require('./catalog');
 const { buildEpub, buildTxt } = require('./lib/ebook');
 const { contentVersion } = require('./lib/version');
+const { writePwaFiles, SHELL_FILES } = require('./lib/pwa');
 
 const ROOT = path.join(__dirname, '..');
 const WORKS_DIR = path.join(ROOT, 'works');
 const TRANS_DIR = path.join(ROOT, 'translations');
-const SRC_ASSETS = path.join(ROOT, 'src', 'assets');
 const SRC_DATA = path.join(ROOT, 'src', 'data');
 const SRC_PAGES = path.join(ROOT, 'src', 'pages');
 const SITE_DIR = path.join(ROOT, 'site');
@@ -47,6 +48,13 @@ const BASE = (() => {
   return '/' + p.replace(/^\/+|\/+$/g, '') + '/';
 })();
 const u = (p) => BASE + p.replace(/^\//, '');
+// 纸色:页面底色,也是 PWA 的启动画面与状态栏颜色(与 style.css 的 --paper 一致)
+const PAPER = '#fdfcf8';
+
+// 样式、脚本等外壳文件的地址也带版本号(main() 里复制文件时算出来):部署之后地址一变,
+// 浏览器内存里和缓存里的旧样式、旧脚本就不会再被拿来配新页面
+const ASSET_VER = {};
+const asset = (file) => BASE + (ASSET_VER[file] ? versioned(file, ASSET_VER[file]) : file);
 const esc = (s) =>
   String(s ?? '')
     .replace(/&/g, '&amp;')
@@ -135,11 +143,18 @@ function layout({ title, content, reader = false }) {
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(CONFIG.siteTagline)}">
-<link rel="icon" href="${u('assets/favicon.svg')}" type="image/svg+xml">
-<link rel="stylesheet" href="${u('assets/style.css')}">
+<link rel="icon" href="${asset('assets/favicon.svg')}" type="image/svg+xml">
+<link rel="manifest" href="${u('manifest.json')}">
+<meta name="theme-color" content="${PAPER}">
+<link rel="apple-touch-icon" href="${u('assets/apple-touch-icon.png')}">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="${esc(CONFIG.siteTitle)}">
+<link rel="stylesheet" href="${asset('assets/style.css')}">
 </head>
 <body${reader ? ' class="reader-body"' : ''}>
 ${reader ? '' : `<header class="pg-header">
@@ -151,11 +166,25 @@ ${reader ? '' : `<header class="pg-header">
 ${nav}`}
 ${content}
 ${footer}
+<script>
+// PWA:注册 service worker(离线阅读、添加到主屏幕后秒开)。本地预览的 localhost 上同样可用
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register(${JSON.stringify(u('sw.js'))}, { scope: ${JSON.stringify(BASE)} }).catch(function () {});
+  });
+}
+</script>
 </body>
 </html>`;
 }
 
-const coverSrc = (w) => u(`assets/covers/${w.id}.${w.cover || 'svg'}`) + (w.coverVer ? `?v=${w.coverVer}` : '');
+// 原文、译文、封面的地址:相对基础路径、不带开头的斜杠。页面里写的和 service worker 拿到的必须是同一串
+const bookFile = (w) => `assets/books/${w.id}.json`;
+const zhFile = (w) => `assets/translations/${w.id}.zh.json`;
+const coverFile = (w) => `assets/covers/${w.id}.${w.cover || 'svg'}`;
+const versioned = (file, ver) => `${file}?v=${ver}`;
+
+const coverSrc = (w) => BASE + (w.coverVer ? versioned(coverFile(w), w.coverVer) : coverFile(w));
 
 /**
  * 阅读页取原文、译文的地址。地址带内容版本号(lib/version.js):内容变了地址就变,
@@ -163,8 +192,8 @@ const coverSrc = (w) => u(`assets/covers/${w.id}.${w.cover || 'svg'}`) + (w.cove
  */
 function readerData(w) {
   return {
-    en: `${u(`assets/books/${w.id}.json`)}?v=${w.dataVer.en}`,
-    zh: w.dataVer.zh ? `${u(`assets/translations/${w.id}.zh.json`)}?v=${w.dataVer.zh}` : null
+    en: BASE + versioned(bookFile(w), w.dataVer.en),
+    zh: w.dataVer.zh ? BASE + versioned(zhFile(w), w.dataVer.zh) : null
   };
 }
 
@@ -214,7 +243,7 @@ function buildIndexPage(works) {
   </aside>
 </div>
 </div>
-<script src="${u('assets/catalog.js')}"></script>`;
+<script src="${asset('assets/catalog.js')}"></script>`;
 
   return layout({ title: `${CONFIG.siteTitle} — ${CONFIG.siteTagline}`, content });
 }
@@ -334,9 +363,22 @@ function buildReaderPage(w) {
 </footer>
 </div>
 <script>window.READER_BASE = ${JSON.stringify(BASE)};window.READER_DATA = ${JSON.stringify(readerData(w))};</script>
-<script src="${u('assets/reader.js')}"></script>`;
+<script src="${asset('assets/reader.js')}"></script>`;
 
   return layout({ title: `阅读:${w.titleZh || w.title} — ${CONFIG.siteTitle}`, content, reader: true });
+}
+
+// ---------- 离线提示页 ----------
+// 断网时打开一个没存到本机的页面,service worker 就显示这一页(见 src/service-worker.js)
+function buildOfflinePage() {
+  const content = `<div class="wrap pg-main">
+<main class="pg-content">
+<h2>现在是离线状态</h2>
+<p>这一页还没有存到本机。联网后打开一次,以后不用联网也能看。</p>
+<p>打开过的书都可以离线阅读,从<a href="${u('')}">书目</a>进入。</p>
+</main>
+</div>`;
+  return layout({ title: `离线 — ${CONFIG.siteTitle}`, content });
 }
 
 // ---------- 来源页与关于页 ----------
@@ -450,19 +492,29 @@ function main() {
   for (const d of ['assets', 'assets/books', 'assets/translations', 'assets/covers', 'downloads']) {
     fs.mkdirSync(path.join(SITE_DIR, d), { recursive: true });
   }
-  for (const f of ['style.css', 'catalog.js', 'reader.js', 'favicon.svg']) {
-    fs.copyFileSync(path.join(SRC_ASSETS, f), path.join(SITE_DIR, 'assets', f));
+  // 样式、脚本、图标等外壳文件:src/ 下与 site/ 下同路径(清单里列着,lib/pwa.js 与这里共用一份)
+  const assetFiles = [];
+  for (const f of SHELL_FILES) {
+    const bytes = fs.readFileSync(path.join(ROOT, 'src', f));
+    fs.writeFileSync(path.join(SITE_DIR, f), bytes);
+    ASSET_VER[f] = contentVersion(bytes);
+    assetFiles.push(versioned(f, ASSET_VER[f]));
   }
 
+  // 带版本号的原文、译文、封面地址:交给 service worker,它据此在版本更替后清掉旧文件
+  const dataFiles = [];
+  const coverFiles = [];
   for (const w of works) {
     const { paragraphs } = w.original;
     // 版本号与写出去的文件出自同一份文本
     const enText = JSON.stringify(w.original);
     const zhText = w.hasZh ? JSON.stringify(w.zh) : null;
     w.dataVer = { en: contentVersion(enText), zh: zhText ? contentVersion(zhText) : null };
-    fs.writeFileSync(path.join(SITE_DIR, 'assets', 'books', `${w.id}.json`), enText);
+    dataFiles.push(versioned(bookFile(w), w.dataVer.en));
+    if (w.dataVer.zh) dataFiles.push(versioned(zhFile(w), w.dataVer.zh));
+    fs.writeFileSync(path.join(SITE_DIR, bookFile(w)), enText);
     if (w.hasZh) {
-      fs.writeFileSync(path.join(SITE_DIR, 'assets', 'translations', `${w.id}.zh.json`), zhText);
+      fs.writeFileSync(path.join(SITE_DIR, zhFile(w)), zhText);
       const common = { title: w.titleZh || w.title, originalTitle: w.title, author: w.author, paragraphs, zh: w.zh };
       fs.writeFileSync(path.join(SITE_DIR, 'downloads', `${w.id}.zh.txt`), buildTxt(common), 'utf8');
       const cover = w.cover ? fs.readFileSync(path.join(w.dir, 'cover.jpg')) : null;
@@ -471,12 +523,13 @@ function main() {
     if (w.cover) {
       const jpg = fs.readFileSync(path.join(w.dir, 'cover.jpg'));
       w.coverVer = contentVersion(jpg);
-      fs.writeFileSync(path.join(SITE_DIR, 'assets', 'covers', `${w.id}.jpg`), jpg);
+      fs.writeFileSync(path.join(SITE_DIR, coverFile(w)), jpg);
     } else {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="360"><rect width="240" height="360" rx="6" fill="#7a1f1f"/><text x="120" y="190" font-size="20" fill="#f5efe0" text-anchor="middle" font-family="serif">${esc(w.titleZh || w.title)}</text></svg>`;
       w.coverVer = contentVersion(svg);
-      fs.writeFileSync(path.join(SITE_DIR, 'assets', 'covers', `${w.id}.svg`), svg);
+      fs.writeFileSync(path.join(SITE_DIR, coverFile(w)), svg);
     }
+    coverFiles.push(versioned(coverFile(w), w.coverVer));
 
     fs.mkdirSync(path.join(SITE_DIR, 'books', w.id), { recursive: true });
     fs.writeFileSync(path.join(SITE_DIR, 'books', w.id, 'index.html'), buildDetailPage(w));
@@ -485,6 +538,20 @@ function main() {
   }
 
   fs.writeFileSync(path.join(SITE_DIR, 'index.html'), buildIndexPage(works));
+
+  // PWA:清单、离线提示页、service worker(要等外壳文件和首页都落盘之后)
+  const swVersion = writePwaFiles({
+    siteDir: SITE_DIR,
+    base: BASE,
+    title: CONFIG.siteTitle,
+    tagline: CONFIG.siteTagline,
+    themeColor: PAPER,
+    offlineHtml: buildOfflinePage(),
+    assetFiles,
+    dataFiles,
+    coverFiles
+  });
+  console.log(`  PWA:manifest.json、offline.html、sw.js 已生成(service worker 版本 ${swVersion})`);
   fs.mkdirSync(path.join(SITE_DIR, 'sources'), { recursive: true });
   fs.writeFileSync(path.join(SITE_DIR, 'sources', 'index.html'), buildSourcesPage());
   const rankingsPage = buildRankingsPage(works);
