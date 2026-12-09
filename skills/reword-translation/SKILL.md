@@ -3,9 +3,9 @@ name: reword-translation
 description: Prepare, translate, independently review, revise and validate public-domain literary works for Reword in Simplified Chinese, using the approved four-stage workflow, frozen paragraph IDs and risk-based regression. Use for book preparation, chapter translation, chapter review handoff, resuming translation and quality acceptance; never for automatic publication.
 ---
 
-# Reword 文学翻译 Skill v0.2
+# Reword 文学翻译 Skill v0.3
 
-状态：v0.2（2026-12-09），配套 Translation Guide v2.1、Tuning Guide v0.2；v0.1 已合并 main，本版依据负责人批准的增量改进，以正式合并版本为准。未经真实作品端到端验证。模型与框架无关。Skill 本身是执行指令及确定性辅助工具，不是自动多 Agent 调度器。
+状态：v0.3（2026-12-09），配套 Translation Guide v2.1、Tuning Guide v0.2；v0.2 已合并 main，本版仅增加负责人批准的轻量工程辅助工具，以正式合并版本为准。未经真实作品端到端验证。模型与框架无关。Skill 本身是执行指令及确定性辅助工具，不是自动多 Agent 调度器。
 
 ## 权威与启动
 
@@ -14,6 +14,16 @@ description: Prepare, translate, independently review, revise and validate publi
 输入：work_id、合法底本（通常 `works/<id>/original.json`）、章节范围、目标语、执行授权、工作区。首次运行建立版本/状态记录；恢复时核对底本、指南、KB、提示词、模型、目标 ID、当前译稿及审校引用，复用有效记录，依赖变化则重查受影响部分。未知模型参数/成本如实记未知。模板见 [references/run-record.md](references/run-record.md)。
 
 默认仅在隔离的私有工作区生成候选资产，不写 `main`、`works/`、`translations/`、网站、构建或发布配置，不自动上传工作区或私有报告；研究与规则改进只按授权在独立分支提出，正式合并及作品发布分别授权；历史资料不作为执行规则。不执行真实作品生产，除非作品/底本及运行范围获得维护者确认。
+
+### 轻量工程辅助（Node.js 18+）
+
+复用私有工作区的一份 manifest.json 和已有章级记录，不新增流程阶段或人工停点。工作区必须在 Git 检出目录之外，不指向仓库上级或包含其他项目；不得上传私有产物。首次执行登记底本、输入版本、章界与状态；会话恢复及章级状态更新后运行：
+
+```sh
+node skills/reword-translation/scripts/work-status.mjs WORKSPACE SOURCE_JSON
+```
+
+按 [运行记录接口](references/run-record.md#manifest-与恢复工具) 维护文件引用和 SHA-256。工具只读，核验底本、输入依赖、章级版本和相应证据，提示下一步；不创建或自动更新 manifest，不授予 accepted，不验证记录内容的真实性。退出码 0 仅代表所声明检查点的程序检查通过，仍可能有未开始或 blocked 章节；1 为章级检查失败；2 为参数、底本、全局依赖或读取异常。版本变化先核查实际影响，再更新记录；不自动重译。读取当前章记录和真实审批后才继续。
 
 ## 1. 作品准备与风格校准（每部作品一次）
 
@@ -56,15 +66,31 @@ node skills/reword-translation/scripts/diagnose-chapter.mjs SOURCE_JSON CANDIDAT
 
 按 [references/review.md](references/review.md) 组织一次冻结整章的独立审校。具备独立上下文能力时，可调用独立审校进程；否则交给新会话，仅提供审校所需的候选及规则。不能仅在译者原会话换角色后声称独立；平台不能隔离上下文则明确 blocked 或仅记录自检，等待独立审校，不绕过接受门禁。
 
+冻结初稿并通过结构校验后，用下列命令按 [审校接口](references/review.md#审校包工具) 生成分阶段任务包：
+
+```sh
+node skills/reword-translation/scripts/prepare-review.mjs WORKSPACE SOURCE_JSON DRAFT FIRST_ID LAST_ID SOURCE_SHA256 CHINESE_CONTEXT BILINGUAL_CONTEXT NEW_DIR
+```
+
+输入译稿和两个上下文文件均使用工作区相对路径；NEW_DIR 是工作区内未存在的新目录名。Agent 先人工或按已确认规则筛选两份上下文，尤其确保中文包无原文、其他译本、推理和历史审校。只把 01-chinese 子目录交独立审校者，固定其观察后再交 02-bilingual；诊断告警另行后置。分目录不是权限隔离，不交整个父目录；记录实际隔离情况。输出有 COMPLETE 标记才可使用。脚本不调用或调度模型。
+
 审校者先阅读中文记录观察，再看原文，实际覆盖全章，逐段查忠实度、完整性、文学性、作者及人物声音、术语文化和连贯性。独立性、阅读范围及缺口必须记录。允许整章任务内按自然场景分批核查并持久化发现和已读 ID，最后汇总成一次报告；缺口或失败批次补审，不因批次拆分增加人工审批。区分 error / possible_issue / valid_alternative / preference；严重度不等于置信度。可能的合理译法和偏好不作为强制修订依据。
 
 编辑者核对原文、当前冻结稿哈希、唯一锚点及补丁不重叠、不改变 ID，作 accept/edit/reject/defer，局部修改、保留旧稿、不得静默覆盖证据。所有修改对原文、完整段落及相邻语境进行回归；低风险局部修订可编辑自检，重大/争议/跨段影响、复验失败须独立定向复核。发现可重复的已确认错误时，检索既有相关译稿并记录命中范围、逐处裁决与需要回归的段落；普通词不机械同词同译，不自动批量替换、不越权修改已接受或已发布译文。确有价值的规律写回已确认 KB。修订涉及后续已译内容时追查实际依赖；无行动项不调用重写。没有通过的复验不得标记已解决。
+
+实际定向修改由编辑整理已裁决补丁清单，按 [补丁工具接口](references/review.md#补丁工具) 运行：
+
+```sh
+node skills/reword-translation/scripts/apply-patches.mjs WORKSPACE SOURCE_JSON DRAFT FIRST_ID LAST_ID SOURCE_SHA256 PLAN NEW_DIR
+```
+
+仅应用 accept/edit 的精确文本替换，验证旧稿哈希、段落 ID、唯一锚点、非重叠及修改后结构；旧稿不覆盖，新目录输出候选和实际补丁报告。只接受有 COMPLETE 的输出。零补丁不调用；失败不人工绕过冲突，应重新裁决。工具报告 regression_status=pending，不替代回归核校、人工决定或最终验收。
 
 ## 4. 章节验收与问题沉淀
 
 - 冻结实际修订稿，再运行整章校验（`--final`），逐段确认内容对应、章题/分隔/特殊结构及体例；检查术语、称谓、母题、人物声音和跨章连贯。长度和格式信号不能替代语义判断。
 - 要求全章独立审校覆盖、必要回归通过、无未解决 Critical/Major 或影响重大语义的疑难。Minor 残留须明确理由及有权接受者；未获授权不宣称已接受。任一硬门禁失败则 blocked，保留最后合格稿。
-- 保存最小章级记录（版本、覆盖、结构结果、修订及回归、状态及限制），确认可纳入 KB 的提案。只将有实际推广价值的确认缺陷、反复问题或重大风险转入调优记录；不要把所有普通审校建议变成规则。
+- 保存最小章级记录（版本、覆盖、结构结果、修订及回归、状态及限制），按实际状态更新 manifest 并运行 work-status；确认可纳入 KB 的提案。只将有实际推广价值的确认缺陷、反复问题或重大风险转入调优记录；不要把所有普通审校建议变成规则。
 - 记录文本诊断覆盖、参考及告警处置（含合理差异、未决项或不适用限制）；首一两章通过后可选维护者少量抽读，不增设每章人工停点。下一章复用已确认作品 KB、已接受前文和状态；全书完稿另需统稿、版权复核、出版适配和构建验证，并由维护者独立授权。章节 accepted 不等于 publication-ready，更不等于 published。
 
 ## 风险触发与调优
