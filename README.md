@@ -75,7 +75,7 @@ npm run catalog -- export-rankings  # 把榜单导出为站点"排行榜"页的�
 
 ## PWA 与缓存
 
-站点可以添加到主屏幕当应用用(安卓的 Chrome、Edge 会提示安装;iOS 在 Safari 里"添加到主屏幕"),打开过的书断网也能读。构建为此多生成三个文件:`manifest.json`(应用清单)、`offline.html`(断网时的提示页)、`sw.js`(service worker;源码是 `src/service-worker.js`,由 `scripts/lib/pwa.js` 填入配置)。图标 PNG 由 `src/assets/favicon.svg` 与 `src/assets/icon-maskable.svg` 渲染而来(192、512、可遮罩 512、iOS 180)。
+站点可以添加到主屏幕当应用用(安卓的 Chrome、Edge 会提示安装;iOS 在 Safari 里"添加到主屏幕"),打开过的书断网也能读。构建为此多生成三个文件:`manifest.json`(应用清单)、`offline.html`(断网时的提示页)、`sw.js`(service worker;源码是 `src/service-worker.js`,由 `scripts/lib/pwa.js` 填入配置)。应用图标都由 `src/assets/reword-logo.png` 缩放而来:普通图标(192、512)和 iOS 主屏幕图标(180)是原图铺满;可遮罩图标(512)供安卓启动器裁成圆形或圆角形,所以用原图铺满模糊后作底,图案缩到 77% 放在正中,免得被裁掉。换了 logo 之后这四个 PNG 要重新生成。
 
 **译文更新怎么送到读者手上**:构建时给每份原文、译文、封面、样式、脚本算一个内容版本号(`scripts/lib/version.js`),页面里写的地址是 `文件?v=版本号`。内容一改地址就变,旧缓存自然失效,读者下次打开就是新版。阅读进度记的是"读到原文第几段"而不是页码,所以换了新版也不会跳位置。贡献者不需要为此做任何事。
 

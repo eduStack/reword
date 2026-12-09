@@ -12,7 +12,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { contentVersion } = require('./version');
 
-/** 图标与源图:源图是 src/assets/favicon.svg(普通)与 src/assets/icon-maskable.svg(可遮罩、iOS) */
+/** 应用图标:四个 PNG(icon-192、icon-512、icon-maskable-512、apple-touch-icon)都由 src/assets/reword-logo.png 缩放而来;
+ *  可遮罩的那张另把图案缩小、补底,免得被启动器的圆形/圆角裁掉。改 logo 时四个一并重做 */
 const ICONS = [
   { file: 'icon-192.png', sizes: '192x192', purpose: 'any' },
   { file: 'icon-512.png', sizes: '512x512', purpose: 'any' },
