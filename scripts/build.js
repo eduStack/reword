@@ -50,6 +50,8 @@ const BASE = (() => {
 const u = (p) => BASE + p.replace(/^\//, '');
 // 纸色:页面底色,也是 PWA 的启动画面与状态栏颜色(与 style.css 的 --paper 一致)
 const PAPER = '#fdfcf8';
+// 应用名:添加到主屏幕后图标下面显示的名字,也是安装提示里显示的名字。页眉和标签页标题用的仍是站点名称(siteTitle)
+const APP_NAME = CONFIG.appName || CONFIG.siteTitle;
 
 // 样式、脚本等外壳文件的地址也带版本号(main() 里复制文件时算出来):部署之后地址一变,
 // 浏览器内存里和缓存里的旧样式、旧脚本就不会再被拿来配新页面
@@ -153,7 +155,7 @@ function layout({ title, content, reader = false }) {
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="${esc(CONFIG.siteTitle)}">
+<meta name="apple-mobile-web-app-title" content="${esc(APP_NAME)}">
 <link rel="stylesheet" href="${asset('assets/style.css')}">
 </head>
 <body${reader ? ' class="reader-body"' : ''}>
@@ -543,7 +545,7 @@ function main() {
   const swVersion = writePwaFiles({
     siteDir: SITE_DIR,
     base: BASE,
-    title: CONFIG.siteTitle,
+    title: APP_NAME,
     tagline: CONFIG.siteTagline,
     themeColor: PAPER,
     offlineHtml: buildOfflinePage(),

@@ -65,6 +65,7 @@ function buildManifest({ base, title, tagline, themeColor }) {
  * assetFiles、dataFiles、coverFiles:相对基础路径、带 ?v= 的地址(与页面里写的完全一致)。
  * offlineHtml:离线提示页的完整 HTML(由 build.js 用站点骨架生成)。
  * themeColor:页面的底色(与 style.css 的 --paper 一致),用作启动画面与状态栏颜色。
+ * title:应用名(主屏幕图标下面显示的名字),清单的 short_name 用它,name 用"应用名 — 标语"。
  * 返回 service worker 的版本号。
  */
 function writePwaFiles({ siteDir, base, title, tagline, themeColor, offlineHtml, assetFiles = [], dataFiles = [], coverFiles = [] }) {
