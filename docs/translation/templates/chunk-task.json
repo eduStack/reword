@@ -1,0 +1,47 @@
+{
+  "template": true,
+  "input": {
+    "source_hash": null,
+    "chunk_id": "<chunk-id>",
+    "paragraph_ids": [],
+    "target_paragraphs": [
+      {
+        "id": "<target-id>",
+        "text": "<source text>"
+      }
+    ],
+    "context_refs": {
+      "rules": [],
+      "style_samples": [],
+      "confirmed_knowledge": [],
+      "previous_source_ids": [],
+      "previous_accepted_ids": [],
+      "following_source_ids": []
+    },
+    "guide_version": "v2.0-rc.1",
+    "kb_version": null,
+    "prompt_version": null,
+    "model_id": null,
+    "parameters": {},
+    "input_budget": null,
+    "output_budget": null
+  },
+  "expected_output": {
+    "chunk_id": "<chunk-id>",
+    "translations": [
+      {
+        "id": "<target-id>",
+        "text": "<translation>"
+      }
+    ],
+    "glossary_proposals": [],
+    "open_issues": []
+  },
+  "validation": {
+    "id_sequence_match": null,
+    "all_nonempty": null,
+    "semantic_pairing_review": null,
+    "draft_hash": null,
+    "status": "pending"
+  }
+}
