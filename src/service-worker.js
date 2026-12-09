@@ -143,6 +143,16 @@ self.addEventListener('activate', (event) => {
       await Promise.all(stale.map((name) => caches.delete(name)));
       await pruneData();
       await self.clients.claim();
+      // 正在打开的页面是在本 worker 接管之前加载的,没经过缓存:补存一份,第一次访问之后就能离线重开
+      const pages = await caches.open(PAGE_CACHE);
+      const open = await self.clients.matchAll({ includeUncontrolled: true, type: 'window' });
+      await Promise.all(
+        open.map((client) => {
+          const p = sitePath(new URL(client.url));
+          if (p === null || p.startsWith('/downloads/')) return null;
+          return putFresh(pages, ORIGIN + new URL(client.url).pathname).catch(() => null);
+        })
+      );
     })()
   );
 });
