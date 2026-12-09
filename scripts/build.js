@@ -27,6 +27,7 @@ const path = require('node:path');
 const copyright = require('./lib/copyright');
 const { LANG_NAMES } = require('./catalog');
 const { buildEpub, buildTxt } = require('./lib/ebook');
+const { contentVersion } = require('./lib/version');
 
 const ROOT = path.join(__dirname, '..');
 const WORKS_DIR = path.join(ROOT, 'works');
@@ -154,7 +155,18 @@ ${footer}
 </html>`;
 }
 
-const coverSrc = (w) => u(`assets/covers/${w.id}.${w.cover || 'svg'}`);
+const coverSrc = (w) => u(`assets/covers/${w.id}.${w.cover || 'svg'}`) + (w.coverVer ? `?v=${w.coverVer}` : '');
+
+/**
+ * 阅读页取原文、译文的地址。地址带内容版本号(lib/version.js):内容变了地址就变,
+ * 所以译文修订后读者不会被浏览器或 service worker 里的旧缓存挡住。
+ */
+function readerData(w) {
+  return {
+    en: `${u(`assets/books/${w.id}.json`)}?v=${w.dataVer.en}`,
+    zh: w.dataVer.zh ? `${u(`assets/translations/${w.id}.zh.json`)}?v=${w.dataVer.zh}` : null
+  };
+}
 
 // ---------- 书目页 ----------
 function buildIndexPage(works) {
@@ -321,7 +333,7 @@ function buildReaderPage(w) {
   </div>
 </footer>
 </div>
-<script>window.READER_BASE = ${JSON.stringify(BASE)};</script>
+<script>window.READER_BASE = ${JSON.stringify(BASE)};window.READER_DATA = ${JSON.stringify(readerData(w))};</script>
 <script src="${u('assets/reader.js')}"></script>`;
 
   return layout({ title: `阅读:${w.titleZh || w.title} — ${CONFIG.siteTitle}`, content, reader: true });
@@ -444,21 +456,26 @@ function main() {
 
   for (const w of works) {
     const { paragraphs } = w.original;
-    fs.writeFileSync(path.join(SITE_DIR, 'assets', 'books', `${w.id}.json`), JSON.stringify(w.original));
+    // 版本号与写出去的文件出自同一份文本
+    const enText = JSON.stringify(w.original);
+    const zhText = w.hasZh ? JSON.stringify(w.zh) : null;
+    w.dataVer = { en: contentVersion(enText), zh: zhText ? contentVersion(zhText) : null };
+    fs.writeFileSync(path.join(SITE_DIR, 'assets', 'books', `${w.id}.json`), enText);
     if (w.hasZh) {
-      fs.writeFileSync(path.join(SITE_DIR, 'assets', 'translations', `${w.id}.zh.json`), JSON.stringify(w.zh));
+      fs.writeFileSync(path.join(SITE_DIR, 'assets', 'translations', `${w.id}.zh.json`), zhText);
       const common = { title: w.titleZh || w.title, originalTitle: w.title, author: w.author, paragraphs, zh: w.zh };
       fs.writeFileSync(path.join(SITE_DIR, 'downloads', `${w.id}.zh.txt`), buildTxt(common), 'utf8');
       const cover = w.cover ? fs.readFileSync(path.join(w.dir, 'cover.jpg')) : null;
       fs.writeFileSync(path.join(SITE_DIR, 'downloads', `${w.id}.epub`), buildEpub({ id: w.id, ...common, cover }));
     }
     if (w.cover) {
-      fs.copyFileSync(path.join(w.dir, 'cover.jpg'), path.join(SITE_DIR, 'assets', 'covers', `${w.id}.jpg`));
+      const jpg = fs.readFileSync(path.join(w.dir, 'cover.jpg'));
+      w.coverVer = contentVersion(jpg);
+      fs.writeFileSync(path.join(SITE_DIR, 'assets', 'covers', `${w.id}.jpg`), jpg);
     } else {
-      fs.writeFileSync(
-        path.join(SITE_DIR, 'assets', 'covers', `${w.id}.svg`),
-        `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="360"><rect width="240" height="360" rx="6" fill="#7a1f1f"/><text x="120" y="190" font-size="20" fill="#f5efe0" text-anchor="middle" font-family="serif">${esc(w.titleZh || w.title)}</text></svg>`
-      );
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="360"><rect width="240" height="360" rx="6" fill="#7a1f1f"/><text x="120" y="190" font-size="20" fill="#f5efe0" text-anchor="middle" font-family="serif">${esc(w.titleZh || w.title)}</text></svg>`;
+      w.coverVer = contentVersion(svg);
+      fs.writeFileSync(path.join(SITE_DIR, 'assets', 'covers', `${w.id}.svg`), svg);
     }
 
     fs.mkdirSync(path.join(SITE_DIR, 'books', w.id), { recursive: true });

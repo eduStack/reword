@@ -8,6 +8,13 @@
   var bookId = root.getAttribute('data-book-id');
   var lang = root.getAttribute('data-book-lang') || 'en';
   var BASE = window.READER_BASE || '/';
+  // 原文、译文的地址由构建给出,带内容版本号(译文修订后地址就变)。页面是旧缓存、没有这份地址时,退回不带版本号的旧地址
+  var DATA = window.READER_DATA || {
+    en: BASE + 'assets/books/' + bookId + '.json',
+    zh: BASE + 'assets/translations/' + bookId + '.zh.json'
+  };
+  // 读的是哪一版译文:地址里的 ?v=;随进度一起记下
+  var zhVer = (/[?&]v=([0-9a-f]+)/.exec(DATA.zh || '') || [])[1] || null;
 
   var pageEl = document.getElementById('reader-page');
   var posEl = document.getElementById('reader-pos');
@@ -29,8 +36,9 @@
   var zhParas = null; // [string] 或 null
   var chapters = [];  // {i,title,n}
   var mode = 'both';
-  var pages = [];     // 每页 = [{en,zh,h}]
+  var pages = [];     // 每页 = [{en,zh,h,pi,part}],pi 是这一条对应的原文段号
   var current = 0;
+  var readMax = -1;   // 读到过的最远原文段号
 
   function pageChars() {
     // 窄屏每页放更少的字,减少单页滚动量
@@ -49,16 +57,35 @@
   }
 
   Promise.all([
-    fetchJSON(BASE + 'assets/books/' + bookId + '.json'),
-    fetchJSON(BASE + 'assets/translations/' + bookId + '.zh.json').catch(function () { return null; })
+    fetchJSON(DATA.en),
+    DATA.zh ? fetchJSON(DATA.zh).catch(function () { return null; }) : Promise.resolve(null)
   ]).then(function (res) {
     enParas = res[0].paragraphs;
     chapters = res[0].chapters || [];
     zhParas = res[1];
+    keepOffline([{ url: DATA.en, body: res[0] }].concat(res[1] ? [{ url: DATA.zh, body: res[1] }] : []));
     init();
-  }).catch(function (err) {
-    pageEl.innerHTML = '<p>加载失败:' + esc(err.message) + '</p>';
-  });
+  }).catch(showLoadError);
+
+  function showLoadError(err) {
+    var msg = !navigator.onLine
+      ? '现在是离线状态,这本书还没有存到本机。联网后打开一次,之后不用联网也能读。'
+      : '加载失败(' + esc(err.message) + '),请检查网络后重试。';
+    pageEl.innerHTML = '<p>' + msg + '</p><p><button class="btn" id="btn-retry" type="button">重试</button></p>';
+    document.getElementById('btn-retry').addEventListener('click', function () { location.reload(); });
+  }
+
+  /**
+   * 把已经取到的数据交给 service worker 存一份。第一次打开时页面还没受它控制,取数不经过它的缓存,
+   * 不这样的话这本书要等第二次打开才能离线读。
+   */
+  function keepOffline(entries) {
+    if (!('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.ready.then(function (reg) {
+      var worker = navigator.serviceWorker.controller || reg.active;
+      if (worker) worker.postMessage({ type: 'reword-cache-data', entries: entries });
+    }).catch(function () {});
+  }
 
   // ---------- 初始化 ----------
   function init() {
@@ -76,10 +103,9 @@
 
     var saved = null;
     try { saved = JSON.parse(localStorage.getItem(PROG_KEY)); } catch (e) {}
+    if (saved && typeof saved.readMax === 'number') readMax = saved.readMax;
     paginate();
-    if (saved && saved.mode === mode && saved.page >= 0 && saved.page < pages.length) {
-      current = saved.page;
-    }
+    current = restorePosition(saved);
     render();
 
     var savedFont = parseFloat(localStorage.getItem(FONT_KEY));
@@ -97,8 +123,8 @@
       var en = p.t;
       var zh = zhParas ? zhParas[i] : '';
       var h = !!p.h;
-      var item = { en: en, zh: zh, h: h };
       var cost = en.length + (mode !== 'en' ? zh.length * 2 : 0);
+      var part = 0;    // 超长段落被切成几片时,记这是第几片
 
       if (cost > limit && page.length) {
         pages.push(page); page = []; size = 0;
@@ -109,18 +135,45 @@
         var cut = findCut(restEn, limit);
         var frac = cut / restEn.length;
         var zcut = Math.max(1, Math.round(restZh.length * frac)) || restZh.length;
-        page.push({ en: restEn.slice(0, cut), zh: restZh.slice(0, zcut), h: h && restEn === en });
+        page.push({ en: restEn.slice(0, cut), zh: restZh.slice(0, zcut), h: h && restEn === en, pi: i, part: part });
         pages.push(page); page = []; size = 0;
         restEn = restEn.slice(cut); restZh = restZh.slice(zcut);
         h = false;
+        part++;
       }
       if (restEn.length) {
-        page.push({ en: restEn, zh: restZh, h: h });
+        page.push({ en: restEn, zh: restZh, h: h, pi: i, part: part });
         size += restEn.length + (mode !== 'en' ? restZh.length * 2 : 0);
         if (size >= limit) { pages.push(page); page = []; size = 0; }
       }
     });
     if (page.length) pages.push(page);
+  }
+
+  /** 包含"原文第 pi 段的第 part 片"的页是第几页。目标本身不在页里(空段落等)时,给它在后面最近的条目所在的页 */
+  function pageOfItem(pi, part) {
+    for (var p = 0; p < pages.length; p++) {
+      var items = pages[p];
+      for (var k = 0; k < items.length; k++) {
+        if (items[k].pi === pi && items[k].part === part) return p;
+        if (items[k].pi > pi || (items[k].pi === pi && items[k].part > part)) return p;
+      }
+    }
+    return pages.length - 1;
+  }
+
+  /**
+   * 恢复上次读到的位置。进度记的是"页首是原文第几段",不记页码:分页会随译文长短、窗口宽度变,
+   * 段号却不变(译文与原文逐段对应),所以译文修订后仍落在原来的段落。
+   * 旧记录只有页码,按页数比例折算;页数没变时结果与原来一致。
+   */
+  function restorePosition(saved) {
+    if (!saved || saved.mode !== mode) return 0;
+    if (saved.para != null) return pageOfItem(saved.para, saved.part || 0);
+    if (saved.pages > 0 && saved.page >= 0) {
+      return Math.max(0, Math.min(pages.length - 1, Math.round((saved.page / saved.pages) * pages.length)));
+    }
+    return 0;
   }
 
   function findCut(s, limit) {
@@ -155,8 +208,22 @@
     btnNext.disabled = current === pages.length - 1;
     mainEl.scrollTop = 0;
     markChapter();
+    saveProgress();
+  }
+
+  function saveProgress() {
+    var items = pages[current] || [];
+    var first = items[0];
+    var last = items[items.length - 1];
+    if (last) readMax = Math.max(readMax, last.pi);
     try {
-      localStorage.setItem(PROG_KEY, JSON.stringify({ page: current, pages: pages.length, mode: mode }));
+      localStorage.setItem(PROG_KEY, JSON.stringify({
+        para: first ? first.pi : 0,   // 页首的原文段号
+        part: first ? first.part : 0,
+        mode: mode,
+        zhVer: zhVer,
+        readMax: readMax
+      }));
     } catch (e) {}
   }
 
@@ -198,21 +265,16 @@
   }
 
   function gotoPara(pi) {
-    // 找到包含该段的页
-    var count = 0;
-    for (var p = 0; p < pages.length; p++) {
-      var n = pages[p].length;
-      if (pi < count + n) { current = p; render(); return; }
-      count += n;
-    }
+    // 按原文段号找到包含这一段的页(不能按"每页几条"去数:超长段落会被切成几片)
+    current = pageOfItem(pi, 0);
+    render();
   }
 
   function markChapter() {
     if (!chapters.length) return;
-    // 当前页首段对应的全局段号
-    var count = 0, para = 0;
-    for (var p = 0; p < current; p++) count += pages[p].length;
-    para = count;
+    // 当前页首条对应的原文段号
+    var items = pages[current];
+    var para = items && items.length ? items[0].pi : 0;
     var cur = null;
     chapters.forEach(function (c) { if (c.i <= para) cur = c; });
     var links = tocEl.querySelectorAll('a[data-i]');
