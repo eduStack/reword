@@ -5,11 +5,11 @@ description: Prepare, translate, independently review, revise and validate publi
 
 # Reword 文学翻译 Skill v0.1
 
-状态：TG-08 初版。依据负责人 2026-12-09 批准的 TG-06/TG-07 v0.1；仅研究分支，未经真实作品端到端验证。模型与框架无关。Skill 本身是执行指令及确定性辅助工具，不是自动多 Agent 调度器。
+状态：TG-08 v0.1（规范收敛整理版）。依据负责人 2026-12-09 批准的 TG-06/TG-07 v0.1；仅研究分支，未经真实作品端到端验证。模型与框架无关。Skill 本身是执行指令及确定性辅助工具，不是自动多 Agent 调度器。
 
 ## 权威与启动
 
-在仓库根目录读取 `docs/translation/production-guide-candidate.md`（已接受的四阶段规范，路径沿用历史名称），`docs/translation/tuning-guide.md`、`docs/translation/publication-contract.md` 和本 Skill。以执行时固定的已批准 Git 提交和底本字节为准，不读取未批准的规则或现成译本作为翻译依据。历史 V1/V2 研究文档只用于按需解释原则，不覆盖已接受的四阶段流程。单独携带 Skill 时同时提供以上规范的固定版本；缺少权威底本或必需规则时标记 blocked，不猜测。
+在仓库根目录读取 `docs/translation-guide.md`（v2.0，唯一现行翻译规范），`docs/translation/tuning-guide.md`、`docs/translation/publication-contract.md` 和本 Skill。以执行时固定的已批准 Git 提交和底本字节为准，不读取未批准的规则或现成译本作为翻译依据。历史规范仅按固定 Git 提交追溯，不作为执行依据。单独携带 Skill 时同时提供以上规范的固定版本；缺少权威底本或必需规则时标记 blocked，不猜测。
 
 输入：work_id、合法底本（通常 `works/<id>/original.json`）、章节范围、目标语、执行授权、工作区。首次运行建立版本/状态记录；恢复时核对底本、指南、KB、提示词、模型、目标 ID、当前译稿及审校引用，复用有效记录，依赖变化则重查受影响部分。未知模型参数/成本如实记未知。模板见 [references/run-record.md](references/run-record.md)。
 
@@ -43,7 +43,7 @@ node skills/reword-translation/scripts/check-chapter.mjs SOURCE_JSON CANDIDATE_J
 
 审校者先阅读中文记录观察，再看原文，实际覆盖全章，逐段查忠实度、完整性、文学性、作者及人物声音、术语文化和连贯性。独立性、阅读范围及缺口必须记录。区分 error / possible_issue / valid_alternative / preference；严重度不等于置信度。可能的合理译法和偏好不作为强制修订依据。
 
-编辑者核对原文、当前冻结稿哈希和唯一锚点，作 accept/edit/reject/defer，局部修改、保留旧稿、不得静默覆盖证据。所有修改对原文、完整段落及相邻语境进行回归；低风险局部修订可编辑自检，重大/争议/跨段影响、复验失败须独立定向复核。修订涉及后续已译内容时追查实际依赖；无行动项不调用重写。没有通过的复验不得标记已解决。
+编辑者核对原文、当前冻结稿哈希、唯一锚点及补丁不重叠、不改变 ID，作 accept/edit/reject/defer，局部修改、保留旧稿、不得静默覆盖证据。所有修改对原文、完整段落及相邻语境进行回归；低风险局部修订可编辑自检，重大/争议/跨段影响、复验失败须独立定向复核。修订涉及后续已译内容时追查实际依赖；无行动项不调用重写。没有通过的复验不得标记已解决。
 
 ## 4. 章节验收与问题沉淀
 

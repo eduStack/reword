@@ -8,6 +8,8 @@
 - source_path、source_commit、source_sha256、段落总数、章界、特殊结构、已研究范围/缺口。
 - guide_commit/version、skill_commit/version、KB 版本和确认条目、风格样本 ID 及人工确认记录。
 - model_id、可得参数、prompt_version、执行工作区及授权范围；不记录密钥/私有端点。
+- KB 条目：entry_id、type、source_ids、evidence、scope、status（proposed/confirmed/rejected/superseded）、version。人物声音含语域和知情范围；专名/母题含允许变体及条件；外部考证注明来源。
+- 校准样本：sample_id、原文 ID、文学功能、候选中文与版本、比较及被否决表达、最终锚点、写回规则 ID/范围、待决问题、实际批准角色/日期/版本。未批准标 proposed。
 
 ## 章节记录（每章一份，可引用现有文件）
 

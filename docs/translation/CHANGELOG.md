@@ -1,5 +1,11 @@
 # 翻译规范变更记录
 
+## v2.0（2026-12-09，研究分支待合并）
+
+- 依据已批准 TG-06/TG-07，将四阶段规范迁入 [唯一指南](../translation-guide.md)，同步 [Skill](../../skills/reword-translation/SKILL.md)、出版契约及调优指南，不降低已批准门禁。
+- 8 个过渡规范、9 个旧模板、8 个阶段性实验文件移出当前工作树；有效规则及必要字段迁移，历史见 [精简前提交](https://github.com/eduStack/reword/tree/01ffc0256cf6630632e7ab329864c5f80b324756/docs/translation/)、[V1](https://github.com/eduStack/reword/blob/25b28001d778ed0572828c850e05e7c53376d520/docs/translation-guide.md)、[V2-rc.1](https://github.com/eduStack/reword/blob/e0ce9bb9b21a6aceba7440b780e4f2729cb52b7c/docs/translation/guide-v2.md)。
+- 实验限制、最终收尾、研究资料及负责人决策保留；未追加实验、未修改发布资产、未合并 main，真实作品端到端验证仍待完成。
+
 ## TG-06/TG-07 v0.1（2026-12-09，负责人接受）
 
 - 接受 TG-05-X 限定收尾和匿名隔离失败等限制，不追加实验。

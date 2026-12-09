@@ -12,12 +12,14 @@
 - [TransAgents 论文](https://aclanthology.org/2025.tacl-1.42/)：团队角色与偏好评价；其结果不能直接外推为英汉质量结论。
 - [ollama-translator](https://github.com/minyiyang/ollama-translator)：本地模型流程及恢复；未运行。
 
-| 决策 | 候选规范 |
+以下为历史 D01–D24 与 TG-04 冻结规范的对应关系，仅供研究追溯，不作为现行执行规则。
+
+| 决策 | 历史候选规范（固定提交） |
 |---|---|
-| D01–D05 | principles.md |
-| D06–D08、D10 | book-knowledge.md |
-| D09、D11 | context-management.md |
-| D12–D18 | editorial-review.md |
-| D19–D21、D23 | quality-evaluation.md |
-| D22 | workflow.md、context-management.md、publication-contract.md |
-| D24 | publication-contract.md |
+| D01–D05 | [principles.md](https://github.com/eduStack/reword/blob/e0ce9bb9b21a6aceba7440b780e4f2729cb52b7c/docs/translation/principles.md) |
+| D06–D08、D10 | [book-knowledge.md](https://github.com/eduStack/reword/blob/e0ce9bb9b21a6aceba7440b780e4f2729cb52b7c/docs/translation/book-knowledge.md) |
+| D09、D11 | [context-management.md](https://github.com/eduStack/reword/blob/e0ce9bb9b21a6aceba7440b780e4f2729cb52b7c/docs/translation/context-management.md) |
+| D12–D18 | [editorial-review.md](https://github.com/eduStack/reword/blob/e0ce9bb9b21a6aceba7440b780e4f2729cb52b7c/docs/translation/editorial-review.md) |
+| D19–D21、D23 | [quality-evaluation.md](https://github.com/eduStack/reword/blob/e0ce9bb9b21a6aceba7440b780e4f2729cb52b7c/docs/translation/quality-evaluation.md) |
+| D22 | [workflow.md](https://github.com/eduStack/reword/blob/e0ce9bb9b21a6aceba7440b780e4f2729cb52b7c/docs/translation/workflow.md)、[context-management.md](https://github.com/eduStack/reword/blob/e0ce9bb9b21a6aceba7440b780e4f2729cb52b7c/docs/translation/context-management.md)、[publication-contract.md](https://github.com/eduStack/reword/blob/e0ce9bb9b21a6aceba7440b780e4f2729cb52b7c/docs/translation/publication-contract.md) |
+| D24 | [publication-contract.md](https://github.com/eduStack/reword/blob/e0ce9bb9b21a6aceba7440b780e4f2729cb52b7c/docs/translation/publication-contract.md) |
