@@ -23,3 +23,7 @@ TG-08 初版实现完成后，选择一部真实公有领域作品并确认合�
 ## 集中精简（2026-12-09）
 
 负责人要求合并前集中精简。基线 01ffc0256cf6630632e7ab329864c5f80b324756。将已接受的四阶段规范整理为 [Translation Guide v2.0](../translation-guide.md)，作为研究分支唯一规范入口；迁移原 V1 出版细节、V2 专项有效规则及必要模板字段，统一有序 id/text 数组格式，保留独立审校、风险回归、调优和授权门禁。删除当前工作树 25 个过渡文件（8 个专项/候选规范、9 个旧模板、8 个历史实验准备/交接文件），完整历史可从 [精简前树](https://github.com/eduStack/reword/tree/01ffc0256cf6630632e7ab329864c5f80b324756/docs/translation/) 读取；保留 [实验最终结论](experiments/tg05/final-closeout.md)、研究报告、调优与出版契约及 Skill 五文件。旧 V1/V2 通过固定提交追溯，不重复存放；不删除 Git 历史或冻结实验分支。此整理不改变已验证脚本、真实生产授权或发布权限；尚未合并 main，合并时须保留 main 的独立新增成果，并执行构建及一致性复核。
+
+## v2.0 正式合并与后续版本
+
+2026-12-09，PR #1 以 merge commit 1bce4d87411b462768070fbab614257498270d67 合并 main，构建部署成功，旧研究历史完整保留。上述研究分支状态均为历史记录；后续以 main 的现行 [指南](../translation-guide.md)、[Skill](../../skills/reword-translation/SKILL.md) 及 [变更记录](CHANGELOG.md) 为准。后续真实作品授权、端到端质量验证及发布门禁保持不变。

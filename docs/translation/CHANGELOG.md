@@ -1,14 +1,21 @@
 # 翻译规范变更记录
 
+## v2.1 / Skill v0.2 / Tuning v0.2（2026-12-09）
+
+- 负责人批准：从 [V1 未发布修订固定版本](https://github.com/eduStack/reword/blob/9480304e7a8e5eb6b1e11db39cbdeae676e618eb/docs/translation/guide-v1-unreleased-revision.md) 吸收校准硬停点的交接内容、可复现语言指纹、长篇漂移及段内遗漏诊断、同类缺陷检索、整章审校的分批持久化、恢复规则、简注和标点体例。维持既有四阶段、独立审校、证据裁决、风险回归及发布授权，不恢复重型旧流程。
+- 新增只读 `diagnose-chapter.mjs` 与测试，英汉启发式统计及可选同底本参考/字面观察表；不替代 `check-chapter.mjs` 的结构硬校验，不修改译文，不判定文学质量。阈值、词典和真实文本效果须后续调优。其他语种不直接套用。
+- 本地 Node.js 22.16.0 合成测试：原结构测试 17 项 + 新诊断测试 16 项，33/33 通过；CLI 告警仍返回 0、结构失败 1、错误参数 2，验证通过。代码及测试 Git Blob 分别为 f6f19bc7e743160874e42de544dcfee9a235709d、564ce2ef34f023d68da9c15b7be595d31b98c20b。未验证真实作品译文质量、最优阈值、Node 18 实际运行或整站独立构建。
+- v2.0 已于 [PR #1](https://github.com/eduStack/reword/pull/1) 合并 main（1bce4d87411b462768070fbab614257498270d67），该版本构建部署成功；本次增量沿用正式入口并同步状态描述。不修改原著、正式译文、网站代码或部署配置，不追加 TG-05 实验，不启动具体作品生产或出版。
+
 ## 存档（2026-12-09）
 
 - 新增 [旧版指南存档（含未发布修订）](guide-v1-unreleased-revision.md)：被 v2.0 取代前的 V1 指南，加上 2026-12-09 当天未提交的修订（校准硬停点、指纹证据、审校派单、每章门禁等）。仅作历史参考，不是现行规范；其中“译文草稿”状态与 `--only` 构建所依赖的脚本改动未进入 main。不改变任何现行规范与门禁。
 
-## v2.0（2026-12-09，研究分支待合并）
+## v2.0（2026-12-09，已合并 main；历史版本）
 
 - 依据已批准 TG-06/TG-07，将四阶段规范迁入 [唯一指南](../translation-guide.md)，同步 [Skill](../../skills/reword-translation/SKILL.md)、出版契约及调优指南，不降低已批准门禁。
 - 8 个过渡规范、9 个旧模板、8 个阶段性实验文件移出当前工作树；有效规则及必要字段迁移，历史见 [精简前提交](https://github.com/eduStack/reword/tree/01ffc0256cf6630632e7ab329864c5f80b324756/docs/translation/)、[V1](https://github.com/eduStack/reword/blob/25b28001d778ed0572828c850e05e7c53376d520/docs/translation-guide.md)、[V2-rc.1](https://github.com/eduStack/reword/blob/e0ce9bb9b21a6aceba7440b780e4f2729cb52b7c/docs/translation/guide-v2.md)。
-- 实验限制、最终收尾、研究资料及负责人决策保留；未追加实验、未修改发布资产、未合并 main，真实作品端到端验证仍待完成。
+- 实验限制、最终收尾、研究资料及负责人决策保留；未追加实验、未修改发布资产；合并 main 见 PR #1，真实作品端到端验证仍待完成。
 
 ## TG-06/TG-07 v0.1（2026-12-09，负责人接受）
 
