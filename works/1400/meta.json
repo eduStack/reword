@@ -1,0 +1,40 @@
+{
+ "id": "1400",
+ "workKey": "great-expectations",
+ "title": "Great Expectations",
+ "titleZh": "远大前程",
+ "author": "Dickens, Charles",
+ "authorDeathYear": 1870,
+ "lang": "en",
+ "pubYear": 1861,
+ "subjects": [],
+ "source": {
+  "id": "gutenberg",
+  "ref": "1400",
+  "url": "https://www.gutenberg.org/ebooks/1400"
+ },
+ "originalDownloads": [
+  [
+   "EPUB",
+   "https://www.gutenberg.org/ebooks/1400.epub.noimages",
+   "无插图,适合大多数阅读器"
+  ],
+  [
+   "Kindle",
+   "https://www.gutenberg.org/ebooks/1400.kf8.images",
+   "MOBI / AZW3"
+  ],
+  [
+   "纯文本",
+   "https://www.gutenberg.org/cache/epub/1400/pg1400.txt",
+   "UTF-8"
+  ]
+ ],
+ "attribution": "英文原文取自 Project Gutenberg 第 1400 号电子书(据 1867 年版,插图略),属公有领域。",
+ "copyright": {
+  "policy": "美国 ∩ 中国",
+  "checkedAt": "2026-12-08",
+  "evidence": "出版年 1861(初版;1860–61 年连载);作者卒年 1870(Gutenberg 目录)"
+ },
+ "published": true
+}
