@@ -1,0 +1,139 @@
+{
+  "source_sha_declared_and_reread": "26cdce36abb9c80537e7fdc58e9787fd1c24834a",
+  "draft_sha256": "0f9b28d539a14e482faaeeb7f2faec44c56f7971e12c61e288d3f2ce777ac7aa",
+  "review_sha256": "1565da6b4e04185f78c7635205df7e78cef53f21daa1cfccbb2a8b46373feaf5",
+  "review_reported_coverage": {
+    "monolingual": 173,
+    "bilingual": 173
+  },
+  "review_issue_counts": {
+    "Minor": 32,
+    "Major": 7
+  },
+  "reviser_dispositions": 39,
+  "changed_paragraphs": 36,
+  "unchanged_paragraphs": 137,
+  "original_paragraphs": 173,
+  "revised_paragraphs": 173,
+  "ids_contiguous_unique": true,
+  "title_and_separator": true,
+  "clean_nonempty_strings": true,
+  "draft_characters": 10751,
+  "revised_characters": 10790,
+  "review_report_character_count_as_reported_unverified_method": 10924,
+  "length_ratio_flags": [
+    {
+      "id": "0343",
+      "ratio": 0.22,
+      "disposition": "已核实原文为向书架挥手的简短动作，译文完整，无需改动"
+    },
+    {
+      "id": "0368",
+      "ratio": 0.226,
+      "disposition": "修订后恢复正要问姓名、乔丹回头微笑两项信息；短句压缩所致，非漏译"
+    }
+  ],
+  "key_terms_counts": {
+    "老兄": {
+      "draft": 5,
+      "revised": 5
+    },
+    "猫头鹰眼": {
+      "draft": 1,
+      "revised": 1
+    },
+    "咕哝先生": {
+      "draft": 2,
+      "revised": 2
+    },
+    "《爵士乐演绎的世界史》": {
+      "draft": 1,
+      "revised": 1
+    },
+    "洗指碗": {
+      "draft": 2,
+      "revised": 2
+    },
+    "水上飞机": {
+      "draft": 2,
+      "revised": 2
+    },
+    "飞蛾": {
+      "draft": 1,
+      "revised": 1
+    },
+    "诚实": {
+      "draft": 3,
+      "revised": 3
+    },
+    "不诚实": {
+      "draft": 2,
+      "revised": 2
+    },
+    "谨慎": {
+      "draft": 5,
+      "revised": 5
+    },
+    "不谨慎": {
+      "draft": 2,
+      "revised": 2
+    },
+    "东卵": {
+      "draft": 2,
+      "revised": 2
+    },
+    "西卵": {
+      "draft": 1,
+      "revised": 1
+    },
+    "诚信信托公司": {
+      "draft": 1,
+      "revised": 1
+    }
+  },
+  "changed_ids": [
+    "0301",
+    "0302",
+    "0304",
+    "0307",
+    "0309",
+    "0313",
+    "0322",
+    "0324",
+    "0329",
+    "0336",
+    "0337",
+    "0358",
+    "0359",
+    "0363",
+    "0368",
+    "0370",
+    "0375",
+    "0389",
+    "0390",
+    "0392",
+    "0399",
+    "0400",
+    "0402",
+    "0414",
+    "0416",
+    "0422",
+    "0431",
+    "0435",
+    "0442",
+    "0444",
+    "0452",
+    "0454",
+    "0455",
+    "0458",
+    "0459",
+    "0470"
+  ],
+  "pure_json_sha256": "20922c50907451951e566d87985276cccdf7bcdd8c5e40927120b0a74670e6ba",
+  "with_id_sha256": "65a8f18884985e38037873fa60581fc341394ff9f712196b150b3234973d715b",
+  "independent_post_revision_regression": "not_performed",
+  "external_cultural_research": "not_performed",
+  "whole_book_translation_validation": "not_applicable",
+  "site_build": "not_run",
+  "git_writes": 0
+}

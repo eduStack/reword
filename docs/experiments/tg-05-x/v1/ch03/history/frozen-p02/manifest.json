@@ -1,0 +1,105 @@
+{
+  "experiment": "TG-05-X-V1",
+  "phase": "P02",
+  "version": "v1.0-RC1",
+  "status": "freeze_candidate_pending_owner_confirmation",
+  "owner_feedback": {
+    "A": "接受",
+    "B": "接受",
+    "C": "接受",
+    "D": "接受",
+    "E": "接受"
+  },
+  "repository": "eduStack/reword",
+  "commit": "25b28001d778ed0572828c850e05e7c53376d520",
+  "source_blob": "26cdce36abb9c80537e7fdc58e9787fd1c24834a",
+  "guide_blob": "8817da6a69b4e7546335b6fcbd306a4ca351fc19",
+  "source_coverage_prior_stage": 1650,
+  "sample_ids": [
+    9,
+    33,
+    125,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    1648,
+    1649
+  ],
+  "target_range": [
+    299,
+    471
+  ],
+  "target_count": 173,
+  "chunks": [
+    {
+      "id": "C01",
+      "start": 299,
+      "end": 305,
+      "count": 7
+    },
+    {
+      "id": "C02",
+      "start": 306,
+      "end": 335,
+      "count": 30
+    },
+    {
+      "id": "C03",
+      "start": 336,
+      "end": 357,
+      "count": 22
+    },
+    {
+      "id": "C04",
+      "start": 358,
+      "end": 388,
+      "count": 31
+    },
+    {
+      "id": "C05",
+      "start": 389,
+      "end": 421,
+      "count": 33
+    },
+    {
+      "id": "C06",
+      "start": 422,
+      "end": 453,
+      "count": 32
+    },
+    {
+      "id": "C07",
+      "start": 454,
+      "end": 471,
+      "count": 18
+    }
+  ],
+  "translated_target_paragraphs": 0,
+  "independent_reviews": 0,
+  "github_writes": 0,
+  "token_usage": null,
+  "cost": null,
+  "precise_duration": null,
+  "cache_hit_rate": null,
+  "verification": {
+    "sample_id_pairs": "pass",
+    "sample_exclusion": "pass",
+    "chunk_coverage": "pass",
+    "external_cultural_research": "not_done",
+    "whole_book_translation_build": "not_applicable"
+  },
+  "file_sha256": {
+    "baseline/source-reference.md": "0be8c7a76c8401b878b90bb953811a746a854ffc56bc387a08de164016aa7ec4",
+    "kb/01_style_guide.md": "ddd3ee615a83e878f12c79f12ac3fb586c4809ef93f8960b6f0997d6041d8f30",
+    "kb/02_character_voices.md": "529edc35fd10ddb2fb74ede54301f2451578bc1c1cdf925668055d4c2bb5e083",
+    "kb/03_glossary.md": "78a49c82780d48719124500e22f90d7084d21ebf92f1f4c6ab63f89a29e792b7",
+    "kb/samples/anchors.md": "b1c0cb7cab702ba9ca13ada4c553f95f25811fbe68cb007324bd825f65ae0863",
+    "kb/samples/calibration-log.md": "e31cc908a238715cd6eb584c7dd27d77f649056434fbf6ab7c1876ee66f13ffb",
+    "plan/chunk-plan.md": "14d3de9bfafee885b50ed076ed5e95b036478b5b532242ae87d948ed7a283af0",
+    "review/bilingual-task.md": "c9eb80739fb3910b19993cae3b4e511272d03479f939a58da511eeb2d664a3c6",
+    "review/monolingual-task.md": "5f1c9609daaf380000756c3b72e9b915a5a0174e3e47a85e5d318aa8cd592a6c"
+  }
+}

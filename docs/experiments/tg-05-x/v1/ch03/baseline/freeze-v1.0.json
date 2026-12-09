@@ -1,0 +1,26 @@
+{
+  "experiment": "TG-05-X-V1",
+  "version": "v1.0",
+  "status": "frozen",
+  "approval": {
+    "F01": "接受",
+    "F02": "接受",
+    "F03": "接受",
+    "补充意见": "无"
+  },
+  "scope": "仅 C01 初译及独立审校材料准备；不得提前进入修订、定稿、C02",
+  "predecessor": "v1.0-RC1",
+  "approved_manifest_sha256": "78d8be268f7640fb5a7988c629d6856af47d64ae22e2ce9bdace78c30b7a599e",
+  "approved_file_sha256": {
+    "baseline/source-reference.md": "0be8c7a76c8401b878b90bb953811a746a854ffc56bc387a08de164016aa7ec4",
+    "kb/01_style_guide.md": "ddd3ee615a83e878f12c79f12ac3fb586c4809ef93f8960b6f0997d6041d8f30",
+    "kb/02_character_voices.md": "529edc35fd10ddb2fb74ede54301f2451578bc1c1cdf925668055d4c2bb5e083",
+    "kb/03_glossary.md": "78a49c82780d48719124500e22f90d7084d21ebf92f1f4c6ab63f89a29e792b7",
+    "kb/samples/anchors.md": "b1c0cb7cab702ba9ca13ada4c553f95f25811fbe68cb007324bd825f65ae0863",
+    "kb/samples/calibration-log.md": "e31cc908a238715cd6eb584c7dd27d77f649056434fbf6ab7c1876ee66f13ffb",
+    "plan/chunk-plan.md": "14d3de9bfafee885b50ed076ed5e95b036478b5b532242ae87d948ed7a283af0",
+    "review/bilingual-task.md": "c9eb80739fb3910b19993cae3b4e511272d03479f939a58da511eeb2d664a3c6",
+    "review/monolingual-task.md": "5f1c9609daaf380000756c3b72e9b915a5a0174e3e47a85e5d318aa8cd592a6c"
+  },
+  "version_note": "保留候选文件原字节及其历史 RC1 状态措辞；本批准记录赋予其 v1.0 正式执行地位。未改写锚点或知识规则。"
+}

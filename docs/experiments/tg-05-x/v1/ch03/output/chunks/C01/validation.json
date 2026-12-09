@@ -1,0 +1,24 @@
+{
+  "ids": [
+    "0299",
+    "0300",
+    "0301",
+    "0302",
+    "0303",
+    "0304",
+    "0305"
+  ],
+  "count": 7,
+  "changed_ids": [
+    "0301",
+    "0302",
+    "0304"
+  ],
+  "issues": [
+    "Q001",
+    "Q002",
+    "Q003"
+  ],
+  "structural_check": "pass",
+  "reviser_regression": "internal_only"
+}
