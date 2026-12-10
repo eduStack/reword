@@ -2,7 +2,7 @@
   "experiment_id": "BU-01",
   "issue": 4,
   "branch": "experiment/bu-01",
-  "contract_version": "0.3",
+  "contract_version": "0.3.1",
   "protocol_version": "1.0",
   "production_baseline": "69a59d2a929ee40808d31ea66996c3d9952dcd74",
   "guide": "2.1",
@@ -17,8 +17,10 @@
     "screening": false,
     "full_book": false,
     "publication": false,
-    "model_call_scope": "R00-C only, activated by maintainer passing private adjudication and execution instruction: targeted calibration revisions and necessary independent targeted regression; no full recalibration or production translation",
-    "final_comparison": false
+    "model_call_scope": "R00-C targeted calibration correction and necessary regression only until actual calibration acceptance; after explicit recorded gate activation, R02 full-book P2+ production under R00-08. No R03 or publication.",
+    "final_comparison": false,
+    "full_book_conditional": true,
+    "full_book_activation_condition": "Explicit maintainer acceptance of actual final calibration sample/rule version, recorded in GitHub state; verify role routing/highest effort/isolation. Scope already approved by maintainer in R00-08; no duplicate scope approval."
   },
   "work_id": "67138",
   "source_sha256": "4bbfdcdbf629df332caaaa820e1ff5f3e5419427c00a31b68003d7ffefecdc05",
@@ -36,8 +38,8 @@
   "private_evidence_channel": null,
   "latest_delivery_commit": "29e8267fe196d42acb8d7ccf0feb5c0e71da9f34",
   "latest_delivery_path": "deliveries/R00-B.md",
-  "latest_decision_commit": "70095f0e5f24cf7964e3d8ca2a8888a9857783a8",
-  "next": "R00-C: maintainer passes private adjudication to T3; apply targeted calibration corrections only, verify affected source/KB/rules and regression, freeze version, deliver private delta to management and sanitized deliveries/R00-C.md + state + Issue. Full-book/R03/publication not authorized; calibration_accepted remains false pending explicit acceptance of actual final version.",
+  "latest_decision_commit": "309912a850f716211cb3a355845616e40eaa63c1",
+  "next": "Same T3 execution batch: reuse R00-C progress, finish only R00-07 required fixes and targeted regression, deliver minimal private calibration delta and sanitized gate summary; obtain explicit acceptance of actual version in GitHub state, then activate already conditionally approved R02 and continue full-book P2+ autonomously, no duplicate scope approval or per-chapter human stops. One R02 final delivery. R03 and publication separately unauthorized.",
   "limitations": [
     "R00 structural, live-site and Skill verifications stand as previously delivered (deliveries/R00.md).",
     "R00-B interface verification passed for all three roles on T3 built-in routes (qwen-claude/Qwen3.8-27B-FP8, kimi-for-coding, glm-5.4) with explicit highest effort; config inheritance trap confirmed and mitigated; Kimi literal '3.1 Pro' backing remains partial unknown.",
@@ -49,17 +51,18 @@
     "No R02 production, no R03 evaluation, no publication; historical translations/KB/reviews remained isolated from all new production.",
     "R00-07 actual calibration package read, 65 requests adjudicated, 19 rules reviewed, 160 original paragraphs cross-checked; literary direction accepted, actual version awaits targeted corrections and regression. KB body not read directly.",
     "Public review-pack incident: current tree ZIP removed in R00-07, historical commit remains accessible; no history rewrite. No R03 held-out sample or mapping observed in reviewed package; final evaluator isolation still required.",
-    "R00-06 effect-first decision stands; no cost or precise model version gate. Exact local hosting/cost remains unverified."
+    "R00-06 effect-first decision stands; no cost or precise model version gate. Exact local hosting/cost remains unverified.",
+    "R00-08 maintainer approved Minimal continuous execution with R02 conditional scope; calibration_accepted and active full_book remain false until explicit actual version acceptance. No new preparation research or repetitive approvals. Prior engineering/privacy limitations preserved."
   ],
   "recommended_work_id": "67138",
   "recommended_source_git_blob": "0a2441b5048ec3154708bcda5b7b9fbedbfcee9e",
   "recommended_historical_ref": "69a59d2a929ee40808d31ea66996c3d9952dcd74",
-  "latest_decision_path": "decisions/R00-07.md",
+  "latest_decision_path": "decisions/R00-08.md",
   "selected_pipeline": "P2+",
   "pipeline_selection_authorized": true,
   "screening_disposition": "skipped_by_maintainer",
   "historical_translation_set_sha256": "279d9d78178f6fdbf33fdc7c772a0a4331c334e2404316ab75f82681a7b5a942",
-  "batch": "R00-C",
+  "batch": "R00-C_to_R02",
   "production_budget": {
     "estimated_model_requests": 139,
     "cloud_input_tokens_est": 651032,
@@ -93,5 +96,6 @@
     "requests_adjudicated": 65,
     "rule_count": 19,
     "private_transfer": "maintainer uploads privately; no public review pack"
-  }
+  },
+  "execution_mode": "BU-01 Minimal"
 }
