@@ -8,8 +8,8 @@
   "guide": "2.1",
   "skill": "0.3",
   "tuning": "0.2",
-  "phase": "R03",
-  "status": "r03_ch12_authorized_pending_private_candidates",
+  "phase": "COMPLETE",
+  "status": "completed_limited_archived",
   "handoff_owner": "management",
   "model_calls": false,
   "r02_ch12": {
@@ -36,8 +36,8 @@
     "screening": false,
     "full_book": false,
     "publication": false,
-    "model_call_scope": "No execution-side translation or review calls; R03-CH12 only in a new isolated evaluation session after private original candidates verified and blinded by management.",
-    "final_comparison": true,
+    "model_call_scope": "Closed. BU-01 single-chapter experiment completed; no further translation, review, evaluation, or publication authorized.",
+    "final_comparison": false,
     "full_book_conditional": false,
     "chapter_production": false,
     "chapter_production_conditional": false,
@@ -57,10 +57,10 @@
   "calibration_accepted": true,
   "samples_frozen": true,
   "private_evidence_channel": null,
-  "latest_delivery_commit": "069ca8271a6bc84dab96f84f29457a2b09808021",
-  "latest_delivery_path": "deliveries/R02-CH12.md",
-  "latest_decision_commit": "82829b5b63f81e37676060151a0bdfc1c8f621f4",
-  "next": "Execution provides existing two frozen JSON originals privately, unchanged. Management verifies exact hashes and 208-segment alignment against frozen source and historic translation, builds anonymized package and separate private mapping; one isolated R03-CH12 evaluation, freeze report before unblinding. No production or publication.",
+  "latest_delivery_commit": "d489b39e5e29d85fbb962a8d6a5933301e28128f",
+  "latest_delivery_path": "deliveries/R03-CH12.md",
+  "latest_decision_commit": "d489b39e5e29d85fbb962a8d6a5933301e28128f",
+  "next": "Experiment complete. Retain historical translation; no publication or additional experiments authorized. Private originals, review and identity mapping retained separately. Any future production/guide change needs separate decision.",
   "limitations": [
     "R00 structural, live-site and Skill verifications stand as previously delivered (deliveries/R00.md).",
     "R00-B interface verification passed for all three roles on T3 built-in routes (qwen-claude/Qwen3.8-27B-FP8, kimi-for-coding, glm-5.4) with explicit highest effort; config inheritance trap confirmed and mitigated; Kimi literal '3.1 Pro' backing remains partial unknown.",
@@ -76,17 +76,18 @@
     "R00-08 maintainer approved Minimal continuous execution with R02 conditional scope; calibration_accepted and active full_book remain false until explicit actual version acceptance. No new preparation research or repetitive approvals. Prior engineering/privacy limitations preserved.",
     "R00-09 supersedes full-book conditional scope and 20-group R03 design; only chapter 12 conditionally approved. No other chapters or publication. Single-chapter comparisons cannot establish model upper bound, full-book quality or isolated causal effects.",
     "R00-10: v2.0 reported complete; limited acceptance for Chapter 12 based on execution completion declaration, not independent management verification of revised text/hash/regression. R00-C GitHub delivery missing at decision time. Local existing evidence/hash registration required before first production call; no new approval.",
-    "R02-01: production report limited accepted; actual private texts, hashes, independence and literary quality not independently verified by management. Historical limitations above describe prior phases, not current authorization. R03 authorized subject to private original candidate verification. Editorial attribution, word-count and timing differences retained; annotations deferred."
+    "R02-01: production report limited accepted; actual private texts, hashes, independence and literary quality not independently verified by management. Historical limitations above describe prior phases, not current authorization. R03 authorized subject to private original candidate verification. Editorial attribution, word-count and timing differences retained; annotations deferred.",
+    "R03-CH12 complete; actual private candidate hashes verified. Evaluation limitations disclosed in deliveries/R03-CH12.md. Final independent report identifies 4 Major and 21 Minor in P2+ final, notwithstanding prior targeted regression passing. No publication acceptance."
   ],
   "recommended_work_id": "67138",
   "recommended_source_git_blob": "0a2441b5048ec3154708bcda5b7b9fbedbfcee9e",
   "recommended_historical_ref": "69a59d2a929ee40808d31ea66996c3d9952dcd74",
-  "latest_decision_path": "decisions/R02-01.md",
+  "latest_decision_path": "deliveries/R03-CH12.md",
   "selected_pipeline": "P2+",
   "pipeline_selection_authorized": true,
   "screening_disposition": "skipped_by_maintainer",
   "historical_translation_set_sha256": "279d9d78178f6fdbf33fdc7c772a0a4331c334e2404316ab75f82681a7b5a942",
-  "batch": "R03-CH12",
+  "batch": "BU-01",
   "production_budget": {
     "mode": "effect_first",
     "hard_caps": null,
@@ -126,7 +127,7 @@
   },
   "evaluation_scope": {
     "phase": "R03-CH12",
-    "status": "authorized_pending_private_candidates_and_hash_verification",
+    "status": "completed_with_disclosed_limitations",
     "coverage": "complete chapter 12",
     "candidates": [
       "historical_baseline",
@@ -149,8 +150,63 @@
   "production_acceptance": {
     "status": "limited_accepted_report_based",
     "delivery_commit": "069ca8271a6bc84dab96f84f29457a2b09808021",
-    "management_verified_private_candidates": false,
-    "management_verified_candidate_hashes": false,
-    "scope": "Chapter 12 engineering delivery only; independent literary judgment pending R03"
+    "management_verified_private_candidates": true,
+    "management_verified_candidate_hashes": true,
+    "scope": "Chapter 12 engineering delivery accepted; frozen candidate hashes verified; R03 finds residual literary errors, not publication acceptance."
+  },
+  "evaluation_result": {
+    "review_sha256": "8f3223c80bd5483b9e3e76543c999a657a36d79748f5f74177a9e72e04a74dd3",
+    "anonymous_package_sha256": "f756d1e949f1f3bd3b5050954d40d2ae178c952e9af67ec0a5e95fcd752830b7",
+    "coverage": {
+      "segments": 208,
+      "candidate_segments": 624,
+      "findings": 145,
+      "confirmed_errors": 86,
+      "all_report_anchors_verified": true
+    },
+    "ranking": [
+      "historical_baseline",
+      "p2plus_final",
+      "qwen_frozen_initial"
+    ],
+    "pairwise": {
+      "historical_vs_final": "historical slightly better",
+      "final_vs_initial": "final clearly better",
+      "historical_vs_initial": "historical clearly better"
+    },
+    "confirmed_errors": {
+      "historical": {
+        "critical": 0,
+        "major": 3,
+        "minor": 9,
+        "total": 12
+      },
+      "qwen_initial": {
+        "critical": 0,
+        "major": 12,
+        "minor": 37,
+        "total": 49
+      },
+      "p2plus_final": {
+        "critical": 0,
+        "major": 4,
+        "minor": 21,
+        "total": 25
+      }
+    },
+    "unchanged_segment_final_errors": {
+      "total": 19,
+      "major": 3,
+      "minor": 16
+    },
+    "decision": "retain historical translation; no further experimental calls or publication",
+    "limitations": [
+      "one evaluator, one chapter",
+      "source opening inadvertently previewed before Chinese reading",
+      "second bilingual interval order deviation",
+      "identity isolation reported; evaluator environment not independently verifiable",
+      "counts not true total errors or causal evidence",
+      "actual token unknown"
+    ]
   }
 }
