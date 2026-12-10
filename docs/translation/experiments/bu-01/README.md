@@ -6,6 +6,9 @@
 
 负责人批准 [R00-09 单章最小化](decisions/R00-09.md)，契约v0.3.2。仅作品67138第十二章，208段含章题。[R00-10](decisions/R00-10.md) 对报告完成的校准v2.0作限定接受并放行R02-CH12；执行侧核对既有实际冻结版本、哈希及回归证据并登记R00-C交付后直接初译，无需再次审批，不新增准备。管理侧尚未独立核验v2.0实际修订文本及哈希。Qwen初稿冻结、Kimi整章一次独立审校、Qwen/GLM定向修订、必要回归、一次交付。全书条件授权撤销。R03-CH12一次三版本完整章节匿名评价待交付后独立放行。出版关闭。
 
+
+R00-C 校准收尾已登记：[deliveries/R00-C.md](deliveries/R00-C.md)（calibration-v2.0-final，Kimi 定向回归通过、五组 check-chapter 全 PASS）；R00-10 已放行唯一一次 R02-CH12 生产，执行侧持有交接权。
+
 ## 恢复顺序
 
 1. 读取Issue #4、[最新契约](experiment.md)、[协作协议](protocol.md)、[状态](state.json)及[R00-09](decisions/R00-09.md)。
