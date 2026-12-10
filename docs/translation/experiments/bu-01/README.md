@@ -10,13 +10,13 @@
 R00-C 校准收尾已登记：[deliveries/R00-C.md](deliveries/R00-C.md)（calibration-v2.0-final，Kimi 定向回归通过、五组 check-chapter 全 PASS）；R00-10 已放行唯一一次 R02-CH12 生产，执行侧持有交接权。
 
 
-R02-CH12 已交付：[deliveries/R02-CH12.md](deliveries/R02-CH12.md)（初稿与终稿均冻结并私有保存，Kimi 审校与两轮独立回归全过，Critical/Major 零未决）；交接权回管理侧，R03-CH12 三版本匿名评价待单独放行。
+R02-CH12 已交付：[deliveries/R02-CH12.md](deliveries/R02-CH12.md)（初稿与终稿均冻结并私有保存，Kimi 审校与两轮独立回归全过，Critical/Major 零未决）；交接权回管理侧。[R02-01](decisions/R02-01.md) 已限定接受工程交付并批准 R03-CH12 一次完整三版本匿名评价；待负责人私下提供两份原始冻结JSON，核验哈希及结构后由管理侧匿名化。不得再翻译、修订或发布。
 
 ## 恢复顺序
 
 1. 读取Issue #4、[最新契约](experiment.md)、[协作协议](protocol.md)、[状态](state.json)及[R00-09](decisions/R00-09.md)。
 2. 核验固定基线、最新分支、状态、私有证据；复用已有进度，不新增准备。
-3. 按R00-10完成已有证据的本地核对及登记后连续完成唯一章节，集中交付deliveries/R02-CH12.md、state和Issue；候选私有提供。管理侧独立组织后续匿名评价。
+3. R02-CH12 已集中交付；仅私下传递两份冻结原件，管理侧验哈希并组织一次隔离匿名评价；不再启动生产。
 4. 无费用/请求/token总量硬上限，不追查精确型号；记录可信token、未知及估算。
 
 ## 边界

@@ -8,8 +8,8 @@
   "guide": "2.1",
   "skill": "0.3",
   "tuning": "0.2",
-  "phase": "R02",
-  "status": "r02_ch12_delivered_pending_r03_decision",
+  "phase": "R03",
+  "status": "r03_ch12_authorized_pending_private_candidates",
   "handoff_owner": "management",
   "model_calls": false,
   "r02_ch12": {
@@ -36,12 +36,12 @@
     "screening": false,
     "full_book": false,
     "publication": false,
-    "model_call_scope": "R02-CH12 only (p001461–p001668, 208 segments), after R00-10 local preflight of existing evidence. No additional calibration research, other chapters, full book, R03 or publication.",
-    "final_comparison": false,
+    "model_call_scope": "No execution-side translation or review calls; R03-CH12 only in a new isolated evaluation session after private original candidates verified and blinded by management.",
+    "final_comparison": true,
     "full_book_conditional": false,
-    "chapter_production": true,
+    "chapter_production": false,
     "chapter_production_conditional": false,
-    "chapter_production_activation_condition": "R00-10 acceptance recorded; before first production call execution verifies existing actual v2.0 hash and regression evidence, model routing/highest effort/isolation, and registers sanitized R00-C delivery; no further management approval; stop on actual discrepancy."
+    "chapter_production_activation_condition": "Closed: R02-CH12 delivered and limited accepted; no additional production authorized."
   },
   "work_id": "67138",
   "source_sha256": "4bbfdcdbf629df332caaaa820e1ff5f3e5419427c00a31b68003d7ffefecdc05",
@@ -57,10 +57,10 @@
   "calibration_accepted": true,
   "samples_frozen": true,
   "private_evidence_channel": null,
-  "latest_delivery_commit": "29e8267fe196d42acb8d7ccf0feb5c0e71da9f34",
+  "latest_delivery_commit": "069ca8271a6bc84dab96f84f29457a2b09808021",
   "latest_delivery_path": "deliveries/R02-CH12.md",
-  "latest_decision_commit": "82829b5",
-  "next": "Management to review deliveries/R02-CH12.md and decide whether to activate R03-CH12 (single-chapter three-version blind evaluation: historical baseline translation, Qwen frozen draft, P2+ final) in an isolated session. Execution remains idle; no other chapters, no publication.",
+  "latest_decision_commit": "82829b5b63f81e37676060151a0bdfc1c8f621f4",
+  "next": "Execution provides existing two frozen JSON originals privately, unchanged. Management verifies exact hashes and 208-segment alignment against frozen source and historic translation, builds anonymized package and separate private mapping; one isolated R03-CH12 evaluation, freeze report before unblinding. No production or publication.",
   "limitations": [
     "R00 structural, live-site and Skill verifications stand as previously delivered (deliveries/R00.md).",
     "R00-B interface verification passed for all three roles on T3 built-in routes (qwen-claude/Qwen3.8-27B-FP8, kimi-for-coding, glm-5.4) with explicit highest effort; config inheritance trap confirmed and mitigated; Kimi literal '3.1 Pro' backing remains partial unknown.",
@@ -75,17 +75,18 @@
     "R00-06 effect-first decision stands; no cost or precise model version gate. Exact local hosting/cost remains unverified.",
     "R00-08 maintainer approved Minimal continuous execution with R02 conditional scope; calibration_accepted and active full_book remain false until explicit actual version acceptance. No new preparation research or repetitive approvals. Prior engineering/privacy limitations preserved.",
     "R00-09 supersedes full-book conditional scope and 20-group R03 design; only chapter 12 conditionally approved. No other chapters or publication. Single-chapter comparisons cannot establish model upper bound, full-book quality or isolated causal effects.",
-    "R00-10: v2.0 reported complete; limited acceptance for Chapter 12 based on execution completion declaration, not independent management verification of revised text/hash/regression. R00-C GitHub delivery missing at decision time. Local existing evidence/hash registration required before first production call; no new approval."
+    "R00-10: v2.0 reported complete; limited acceptance for Chapter 12 based on execution completion declaration, not independent management verification of revised text/hash/regression. R00-C GitHub delivery missing at decision time. Local existing evidence/hash registration required before first production call; no new approval.",
+    "R02-01: production report limited accepted; actual private texts, hashes, independence and literary quality not independently verified by management. Historical limitations above describe prior phases, not current authorization. R03 authorized subject to private original candidate verification. Editorial attribution, word-count and timing differences retained; annotations deferred."
   ],
   "recommended_work_id": "67138",
   "recommended_source_git_blob": "0a2441b5048ec3154708bcda5b7b9fbedbfcee9e",
   "recommended_historical_ref": "69a59d2a929ee40808d31ea66996c3d9952dcd74",
-  "latest_decision_path": "decisions/R00-10.md",
+  "latest_decision_path": "decisions/R02-01.md",
   "selected_pipeline": "P2+",
   "pipeline_selection_authorized": true,
   "screening_disposition": "skipped_by_maintainer",
   "historical_translation_set_sha256": "279d9d78178f6fdbf33fdc7c772a0a4331c334e2404316ab75f82681a7b5a942",
-  "batch": "R02-CH12",
+  "batch": "R03-CH12",
   "production_budget": {
     "mode": "effect_first",
     "hard_caps": null,
@@ -95,9 +96,8 @@
   "sample_registry_sha256": "de86dc207fbe69d3893ac28b9c61d1a219e97e51cb8c16ca80bd8886070f4501",
   "sample_registry_status": "verified locally (hash, ranges, zero overlap, word counts) before use",
   "private_evidence_channel_note": "Local private workspace holds KB v1.1-fixes, calibration package (statement/rules/adjudication/drafts/gate reports), interface records, budget model, event log; maintainer reviews in this private management session; no external transfer authorized.",
-  "kb_version": "v1.1-fixes",
   "kb_gate": "pass-with-fixes (52-sample check, 21 fixed, 1 falsified, 1 downgraded)",
-  "calibration_gate": "v2.0 targeted correction and independent regression reported complete; management limited acceptance, local evidence registration pending",
+  "calibration_gate": "R00-C delivered; local structural and independent targeted regression reported pass; management limited acceptance remains",
   "model_identity_requirement": "model family and explicit role routing, highest available effort; exact backing version not required",
   "calibration_review": {
     "status": "v2.0_limited_accepted_on_execution_report",
@@ -126,7 +126,7 @@
   },
   "evaluation_scope": {
     "phase": "R03-CH12",
-    "status": "pending_production_and_separate_activation",
+    "status": "authorized_pending_private_candidates_and_hash_verification",
     "coverage": "complete chapter 12",
     "candidates": [
       "historical_baseline",
@@ -136,7 +136,6 @@
     "anonymous": true,
     "previous_twenty_group_design": "archived_not_executed"
   },
-  "calibration_version": "v2.0",
   "calibration_acceptance": {
     "status": "limited_accepted_on_report_for_chapter12",
     "reported_version": "v2.0",
@@ -144,7 +143,14 @@
     "basis": "maintainer relayed execution completion declaration; prior R00-07 actual calibration review; original adjudication SHA-256 reverified",
     "management_independently_verified_revised_version": false,
     "final_version_hash": null,
-    "final_hash_status": "execution to record existing actual hash before first production call",
+    "final_hash_status": "Execution reports local MANIFEST verified; public statement/rules hash prefixes and full KB combined hash registered in R00-C; no independent management rehash.",
     "required_local_preflight": "Verify existing actual frozen v2.0, adjudication disposition, structural/independent regression evidence, no unresolved critical/major or isolation blocker; register sanitized R00-C delivery and version/hash. No new model testing or approval; stop on genuine discrepancy."
+  },
+  "production_acceptance": {
+    "status": "limited_accepted_report_based",
+    "delivery_commit": "069ca8271a6bc84dab96f84f29457a2b09808021",
+    "management_verified_private_candidates": false,
+    "management_verified_candidate_hashes": false,
+    "scope": "Chapter 12 engineering delivery only; independent literary judgment pending R03"
   }
 }
