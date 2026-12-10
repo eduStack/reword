@@ -9,8 +9,8 @@
   "skill": "0.3",
   "tuning": "0.2",
   "phase": "R00",
-  "status": "preflight_pending",
-  "handoff_owner": "execution",
+  "status": "preparation_review_pending",
+  "handoff_owner": "management",
   "authorization": {
     "management_setup": true,
     "model_calls": false,
@@ -19,7 +19,7 @@
     "publication": false
   },
   "work_id": null,
-  "source_sha256": null,
+  "source_sha256": "4bbfdcdbf629df332caaaa820e1ff5f3e5419427c00a31b68003d7ffefecdc05",
   "historical_translation_ref": null,
   "model_config_verified": false,
   "budget": null,
@@ -27,20 +27,23 @@
   "samples_frozen": false,
   "private_evidence_channel": null,
   "latest_delivery_commit": null,
-  "latest_decision_commit": "fbee868f10e4f77d2aff2d9f8121633a7d8d1a48",
-  "next": "Claude Code R00 read-only preflight for fixed P2 only; no screening samples or model requests. Deliver deliveries/R00.md and return handoff to management for work, calibration/model-call budget and isolation approval; after calibration acceptance and production authorization proceed directly to R02.",
+  "latest_delivery_path": "deliveries/R00.md",
+  "latest_decision_commit": "5323f4ea598be16be6e6dcd20e86715380be2832",
+  "next": "Management to confirm work 67138, confirm P2+ (Local-First) division of labor and update the formal experiment contract, approve interface-test + shared-KB/calibration budget (<=20 requests / <=150k billable tokens / <=CNY30 equivalent cloud), approve or replace P2 model identity route candidates, define private evidence channel and style-calibration acceptance flow. Claude Code resumes only within approved scope; identity verification uses non-literary synthetic inputs first; no full-book production before explicit authorization.",
   "limitations": [
-    "Repository structural comparability confirmed for recommended 67138: 3316/3316 paragraphs, 20/20 chapter files, zero empty/non-string translation entries. Not independent semantic verification.",
-    "Actual source SHA-256, local routes, sample IDs, private channel and budget remain unconfirmed.",
-    "Deployment workflow reported success; live website text not directly verified.",
-    "P2 selected by maintainer; R01 skipped. No other model-combination quality comparisons or optimality claim.",
-    "Work and production budget not approved, no model execution performed, no publication or production changes."
+    "Repository structural comparability re-verified locally for recommended 67138: 3316/3316 paragraphs, 20/20 chapter files, chapter boundaries and zero empty/non-string entries match R00 decision record; not independent semantic verification.",
+    "Source SHA-256 computed locally: 4bbfdcdbf629df332caaaa820e1ff5f3e5419427c00a31b68003d7ffefecdc05; translation set normalized SHA-256 recorded in deliveries/R00.md; historical blobs unchanged between first commit and baseline.",
+    "Live website verified: Pages deploy at baseline succeeded; live 67138 bundle 3316/3316 element-wise identical to baseline translations.",
+    "Skill environment verified on Node v22.22.0: five scripts present, runnable, blob-identical to baseline; synthetic tests 24+17+16 all pass in isolated dir; Node 18 compatibility unverified.",
+    "P2 model identity routes are candidates only: GLM-5.4 (T3 glm-5.4), Kimi 3.1 Pro (T3 kimi-for-coding or kimi-k2.7-code), Qwen3.8-27B (existing custom endpoint id qwen3.8-27b-un). Actual backing IDs, thinking settings, context limits, metering and pricing remain unknown; zero model requests sent in this batch.",
+    "Work, calibration, budget, private channel and production authorization pending with management; P2+ (Local-First) revision proposed in deliveries/R00.md but not yet written into the frozen contract; historical review records not independently re-verified."
   ],
   "recommended_work_id": "67138",
   "recommended_source_git_blob": "0a2441b5048ec3154708bcda5b7b9fbedbfcee9e",
   "recommended_historical_ref": "69a59d2a929ee40808d31ea66996c3d9952dcd74",
-  "latest_decision_path": "decisions/R00-02.md",
+  "latest_decision_path": "decisions/R00-03.md",
   "selected_pipeline": "P2",
+  "pipeline_revision_proposed": "P2+ (Local-First): Qwen3.8-27B local primary production (KB, first draft, self-check, routine adjudication/patch, low-risk regression, consistency checks); Kimi 3.1 Pro independent quality supervision (research/calibration gate, full-chapter independent review, major/controversial/cross-segment/failed-revision regression); GLM-5.4 senior literary editor (calibration, hard semantic/rhetoric/voice adjudication, Qwen-unsolvable and disputed revisions, whole-book polish). Proposal in deliveries/R00.md section 3; pending management confirmation and formal contract update; frozen experiment.md v0.2 remains authoritative until then.",
   "pipeline_selection_authorized": true,
   "screening_disposition": "skipped_by_maintainer"
 }
