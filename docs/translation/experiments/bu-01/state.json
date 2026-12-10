@@ -34,24 +34,25 @@
   "calibration_accepted": false,
   "samples_frozen": true,
   "private_evidence_channel": null,
-  "latest_delivery_commit": "514a51f6274f2e807cedeea5e203fa8b810376f3",
-  "latest_delivery_path": "deliveries/R00.md",
+  "latest_delivery_commit": "29e8267fe196d42acb8d7ccf0feb5c0e71da9f34",
+  "latest_delivery_path": "deliveries/R00-B.md",
   "latest_decision_commit": "40b54b980732f84dcc5b9a305557941a46802c07",
-  "next": "Management to review deliveries/R00-B.md, adjudicate the 65 calibration requests (P0 naming strategy, P1 slang/particle fixed renderings, format linting rules first), explicitly accept style statement and rules (vague continuation is not acceptance), then decide R02 full-book authorization and cloud cost basis. Execution resumes only within newly approved scope. R03 and publication remain unauthorized.",
+  "next": "Receive private calibration package via maintainer upload to management chat; adjudicate 65 requests against source and explicitly accept versioned samples/rules before separate R02 authorization. No model calls or public upload; cost/precise backing model no longer a gate; token usage recorded when obtainable, estimates separate.",
   "limitations": [
     "R00 structural, live-site and Skill verifications stand as previously delivered (deliveries/R00.md).",
     "R00-B interface verification passed for all three roles on T3 built-in routes (qwen-claude/Qwen3.8-27B-FP8, kimi-for-coding, glm-5.4) with explicit highest effort; config inheritance trap confirmed and mitigated; Kimi literal '3.1 Pro' backing remains partial unknown.",
     "New KB v1.1-fixes built from frozen source only (20/20 chapters), Kimi gate pass-with-fixes, 21 fixes applied plus 1 falsified-kept and 1 downgraded; unresolved conflicts/pending items are explicitly flagged inside KB and excluded from translation use.",
     "Five registered calibration groups translated (160 segments) plus style statement (430 chars), 19 executable rules, 65 adjudication requests; Kimi calibration gate pass-with-fixes with one true mistranslation fixed by GLM; calibration NOT yet accepted by maintainer.",
     "Actual R00-B usage: ~53 model requests (~49 successful; Qwen ~36, GLM ~9, Kimi ~3 incl. failures/cancellations), wall clock ~4.5h; token and cost metering unavailable from execution side (unknown, not zero).",
-    "R02 budget estimate: ~139 model requests, cloud ~651k input + 87k output tokens estimated (plus 20% contingency), Qwen-side ~699k + 191k; cloud unit pricing unknown - management must supply pricing or confirm non-metered subscription basis before production cost caps can be set.",
+    "R02 budget estimate: ~139 model requests, cloud ~651k input + 87k output tokens estimated (plus 20% contingency), Qwen-side ~699k + 191k; cloud unit pricing unknown; per maintainer not a gate; proposed call caps not adopted.",
     "Maintainer constraints effective: per-model concurrency <= 3 agents; masq/LiteLLM endpoint route abandoned per maintainer 2026-12-10 correction; all model traffic via current T3 built-in routes.",
-    "No R02 production, no R03 evaluation, no publication; historical translations/KB/reviews remained isolated from all new production."
+    "No R02 production, no R03 evaluation, no publication; historical translations/KB/reviews remained isolated from all new production.",
+    "R00-B engineering delivery limited acceptance based on reported evidence. Private calibration materials unavailable to management; exact model version not required by maintainer; local Qwen hosting/cost unverified and no savings claim."
   ],
   "recommended_work_id": "67138",
   "recommended_source_git_blob": "0a2441b5048ec3154708bcda5b7b9fbedbfcee9e",
   "recommended_historical_ref": "69a59d2a929ee40808d31ea66996c3d9952dcd74",
-  "latest_decision_path": "decisions/R00-05.md",
+  "latest_decision_path": "decisions/R00-06.md",
   "selected_pipeline": "P2+",
   "pipeline_selection_authorized": true,
   "screening_disposition": "skipped_by_maintainer",
@@ -63,13 +64,21 @@
     "cloud_output_tokens_est": 87000,
     "qwen_input_tokens_est": 698634,
     "qwen_output_tokens_est": 191380,
-    "unit_pricing": "unknown",
-    "suggested_call_caps": { "kimi": 35, "glm": 20, "qwen_per_chapter": 6 }
+    "unit_pricing": "not required for this effect-first test",
+    "suggested_call_caps": {
+      "kimi": 35,
+      "glm": 20,
+      "qwen_per_chapter": 6
+    },
+    "suggested_call_caps_disposition": "not adopted as hard caps",
+    "hard_caps": null,
+    "token_recording": "trusted measured usage where available; unknown separately from reproducible estimates"
   },
   "sample_registry_sha256": "de86dc207fbe69d3893ac28b9c61d1a219e97e51cb8c16ca80bd8886070f4501",
   "sample_registry_status": "verified locally (hash, ranges, zero overlap, word counts) before use",
   "private_evidence_channel_note": "Local private workspace holds KB v1.1-fixes, calibration package (statement/rules/adjudication/drafts/gate reports), interface records, budget model, event log; maintainer reviews in this private management session; no external transfer authorized.",
   "kb_version": "v1.1-fixes",
   "kb_gate": "pass-with-fixes (52-sample check, 21 fixed, 1 falsified, 1 downgraded)",
-  "calibration_gate": "pass-with-fixes (28-sample + full-pass read + punctuation lint; fixes applied)"
+  "calibration_gate": "pass-with-fixes (28-sample + full-pass read + punctuation lint; fixes applied)",
+  "model_identity_requirement": "model family and explicit role routing, highest available effort; exact backing version not required"
 }
