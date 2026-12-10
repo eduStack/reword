@@ -9,15 +9,15 @@
   "skill": "0.3",
   "tuning": "0.2",
   "phase": "R00",
-  "status": "calibration_review_pending",
-  "handoff_owner": "management",
+  "status": "calibration_revision_pending",
+  "handoff_owner": "execution",
   "authorization": {
     "management_setup": true,
-    "model_calls": false,
+    "model_calls": true,
     "screening": false,
     "full_book": false,
     "publication": false,
-    "model_call_scope": "R00-B completed; new model calls require new authorization",
+    "model_call_scope": "R00-C only, activated by maintainer passing private adjudication and execution instruction: targeted calibration revisions and necessary independent targeted regression; no full recalibration or production translation",
     "final_comparison": false
   },
   "work_id": "67138",
@@ -36,8 +36,8 @@
   "private_evidence_channel": null,
   "latest_delivery_commit": "29e8267fe196d42acb8d7ccf0feb5c0e71da9f34",
   "latest_delivery_path": "deliveries/R00-B.md",
-  "latest_decision_commit": "40b54b980732f84dcc5b9a305557941a46802c07",
-  "next": "Receive private calibration package via maintainer upload to management chat; adjudicate 65 requests against source and explicitly accept versioned samples/rules before separate R02 authorization. No model calls or public upload; cost/precise backing model no longer a gate; token usage recorded when obtainable, estimates separate.",
+  "latest_decision_commit": "70095f0e5f24cf7964e3d8ca2a8888a9857783a8",
+  "next": "R00-C: maintainer passes private adjudication to T3; apply targeted calibration corrections only, verify affected source/KB/rules and regression, freeze version, deliver private delta to management and sanitized deliveries/R00-C.md + state + Issue. Full-book/R03/publication not authorized; calibration_accepted remains false pending explicit acceptance of actual final version.",
   "limitations": [
     "R00 structural, live-site and Skill verifications stand as previously delivered (deliveries/R00.md).",
     "R00-B interface verification passed for all three roles on T3 built-in routes (qwen-claude/Qwen3.8-27B-FP8, kimi-for-coding, glm-5.4) with explicit highest effort; config inheritance trap confirmed and mitigated; Kimi literal '3.1 Pro' backing remains partial unknown.",
@@ -47,17 +47,19 @@
     "R02 budget estimate: ~139 model requests, cloud ~651k input + 87k output tokens estimated (plus 20% contingency), Qwen-side ~699k + 191k; cloud unit pricing unknown; per maintainer not a gate; proposed call caps not adopted.",
     "Maintainer constraints effective: per-model concurrency <= 3 agents; masq/LiteLLM endpoint route abandoned per maintainer 2026-12-10 correction; all model traffic via current T3 built-in routes.",
     "No R02 production, no R03 evaluation, no publication; historical translations/KB/reviews remained isolated from all new production.",
-    "R00-B engineering delivery limited acceptance based on reported evidence. Private calibration materials unavailable to management; exact model version not required by maintainer; local Qwen hosting/cost unverified and no savings claim."
+    "R00-07 actual calibration package read, 65 requests adjudicated, 19 rules reviewed, 160 original paragraphs cross-checked; literary direction accepted, actual version awaits targeted corrections and regression. KB body not read directly.",
+    "Public review-pack incident: current tree ZIP removed in R00-07, historical commit remains accessible; no history rewrite. No R03 held-out sample or mapping observed in reviewed package; final evaluator isolation still required.",
+    "R00-06 effect-first decision stands; no cost or precise model version gate. Exact local hosting/cost remains unverified."
   ],
   "recommended_work_id": "67138",
   "recommended_source_git_blob": "0a2441b5048ec3154708bcda5b7b9fbedbfcee9e",
   "recommended_historical_ref": "69a59d2a929ee40808d31ea66996c3d9952dcd74",
-  "latest_decision_path": "decisions/R00-06.md",
+  "latest_decision_path": "decisions/R00-07.md",
   "selected_pipeline": "P2+",
   "pipeline_selection_authorized": true,
   "screening_disposition": "skipped_by_maintainer",
   "historical_translation_set_sha256": "279d9d78178f6fdbf33fdc7c772a0a4331c334e2404316ab75f82681a7b5a942",
-  "batch": "R00-B-delivered",
+  "batch": "R00-C",
   "production_budget": {
     "estimated_model_requests": 139,
     "cloud_input_tokens_est": 651032,
@@ -80,5 +82,16 @@
   "kb_version": "v1.1-fixes",
   "kb_gate": "pass-with-fixes (52-sample check, 21 fixed, 1 falsified, 1 downgraded)",
   "calibration_gate": "pass-with-fixes (28-sample + full-pass read + punctuation lint; fixes applied)",
-  "model_identity_requirement": "model family and explicit role routing, highest available effort; exact backing version not required"
+  "model_identity_requirement": "model family and explicit role routing, highest available effort; exact backing version not required",
+  "calibration_review": {
+    "status": "direction_accepted_version_revision_required",
+    "reviewed_commit": "9c65b0130a2e80b48da64f57820adba2dbbcbc4c",
+    "package_sha256": "e605e34ed0673a1947ed4bf5af0db2b99c8736d07e970193236f3d826d8994b9",
+    "private_adjudication_sha256": "5f5bb95f128e3ef725711ef04d42432c8ad2412d5d92acb3d0aaf3a69d219896",
+    "groups": 5,
+    "paragraphs": 160,
+    "requests_adjudicated": 65,
+    "rule_count": 19,
+    "private_transfer": "maintainer uploads privately; no public review pack"
+  }
 }
