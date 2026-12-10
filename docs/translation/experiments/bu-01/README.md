@@ -6,6 +6,8 @@
 
 R00只读预检限定接受，负责人已确认作品67138及P2+（Local-First）正式组合，实验契约v0.3。R01跳过；当前放行R00-B（接口验证、共同KB、5组风格校准、全书预算估算），按[R00-05 最新决定](decisions/R00-05.md)取消预设请求次数、token及云费用总量上限，完整测试优先、实际消耗如实记录。详见 [R00-04 批准及任务契约](decisions/R00-04.md) 和 [R00交付](deliveries/R00.md)。校准接受、正式全书生产、R03及出版仍待独立批准。执行侧持有当前批次交接权。
 
+R00-B 已交付：[deliveries/R00-B.md](deliveries/R00-B.md)，state 为 `calibration_review_pending`，交接权回管理侧；三模型路由身份与最高档已实测通过（T3 内置路由），新 KB v1.1-fixes 与 5 组风格校准均经 Kimi 独立把关（pass-with-fixes 并已修复），65 项校准裁决请求与 R02 预算估算待管理侧处理。
+
 ## 恢复顺序
 
 1. 读取 Issue #4 的最新有效交付与决策，再读本目录 [实验契约](experiment.md)、[协作执行协议](protocol.md) 和 [状态](state.json)。
