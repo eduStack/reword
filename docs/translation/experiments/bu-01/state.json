@@ -8,8 +8,8 @@
   "guide": "2.1",
   "skill": "0.3",
   "tuning": "0.2",
-  "phase": "R00",
-  "status": "calibration_revision_pending",
+  "phase": "R02",
+  "status": "chapter_production_authorized_preflight",
   "handoff_owner": "execution",
   "authorization": {
     "management_setup": true,
@@ -17,12 +17,12 @@
     "screening": false,
     "full_book": false,
     "publication": false,
-    "model_call_scope": "Until explicit calibration acceptance, R00-C targeted fixes and necessary regression only; then activate R02-CH12 only. No other chapter, full book, R03, publication.",
+    "model_call_scope": "R02-CH12 only (p001461–p001668, 208 segments), after R00-10 local preflight of existing evidence. No additional calibration research, other chapters, full book, R03 or publication.",
     "final_comparison": false,
     "full_book_conditional": false,
-    "chapter_production": false,
-    "chapter_production_conditional": true,
-    "chapter_production_activation_condition": "Explicit maintainer acceptance of actual final calibration sample/rule version recorded in GitHub state; verified model-family routing/highest effort/isolation; only Chapter 12, p001461-p001668."
+    "chapter_production": true,
+    "chapter_production_conditional": false,
+    "chapter_production_activation_condition": "R00-10 acceptance recorded; before first production call execution verifies existing actual v2.0 hash and regression evidence, model routing/highest effort/isolation, and registers sanitized R00-C delivery; no further management approval; stop on actual discrepancy."
   },
   "work_id": "67138",
   "source_sha256": "4bbfdcdbf629df332caaaa820e1ff5f3e5419427c00a31b68003d7ffefecdc05",
@@ -35,13 +35,13 @@
     "token_metering": "unknown (T3 delegate metadata exposes no usage fields)",
     "cloud_cost": "unknown (route pricing not visible to execution side)"
   },
-  "calibration_accepted": false,
+  "calibration_accepted": true,
   "samples_frozen": true,
   "private_evidence_channel": null,
   "latest_delivery_commit": "29e8267fe196d42acb8d7ccf0feb5c0e71da9f34",
   "latest_delivery_path": "deliveries/R00-B.md",
-  "latest_decision_commit": "10c966ca80a6c4129c95f4c719e949c9a5e3985d",
-  "next": "Reuse R00-C progress, finish existing required corrections and regression, provide minimal private final calibration version for explicit acceptance. Then activate conditional R02-CH12 only and autonomously translate 208 segments, freeze Qwen initial, independently review and edit, verify and deliver once. R03-CH12 three-version anonymous full-chapter evaluation separately activated after delivery. Full book and publication prohibited.",
+  "latest_decision_commit": "2a6b99864a427db80bc7b73992338d6afc430101",
+  "next": "T3: pull R00-10, check existing v2.0 frozen version/hash and reported regression, register actual sanitized R00-C delivery/status/Issue without new tests or approval. If consistent immediately execute R02-CH12 Qwen draft+selfcheck and freeze, Kimi independent chapter review, Qwen/GLM patches and necessary regression, deliver once. No R03 or publication.",
   "limitations": [
     "R00 structural, live-site and Skill verifications stand as previously delivered (deliveries/R00.md).",
     "R00-B interface verification passed for all three roles on T3 built-in routes (qwen-claude/Qwen3.8-27B-FP8, kimi-for-coding, glm-5.4) with explicit highest effort; config inheritance trap confirmed and mitigated; Kimi literal '3.1 Pro' backing remains partial unknown.",
@@ -55,17 +55,18 @@
     "Public review-pack incident: current tree ZIP removed in R00-07, historical commit remains accessible; no history rewrite. No R03 held-out sample or mapping observed in reviewed package; final evaluator isolation still required.",
     "R00-06 effect-first decision stands; no cost or precise model version gate. Exact local hosting/cost remains unverified.",
     "R00-08 maintainer approved Minimal continuous execution with R02 conditional scope; calibration_accepted and active full_book remain false until explicit actual version acceptance. No new preparation research or repetitive approvals. Prior engineering/privacy limitations preserved.",
-    "R00-09 supersedes full-book conditional scope and 20-group R03 design; only chapter 12 conditionally approved. No other chapters or publication. Single-chapter comparisons cannot establish model upper bound, full-book quality or isolated causal effects."
+    "R00-09 supersedes full-book conditional scope and 20-group R03 design; only chapter 12 conditionally approved. No other chapters or publication. Single-chapter comparisons cannot establish model upper bound, full-book quality or isolated causal effects.",
+    "R00-10: v2.0 reported complete; limited acceptance for Chapter 12 based on execution completion declaration, not independent management verification of revised text/hash/regression. R00-C GitHub delivery missing at decision time. Local existing evidence/hash registration required before first production call; no new approval."
   ],
   "recommended_work_id": "67138",
   "recommended_source_git_blob": "0a2441b5048ec3154708bcda5b7b9fbedbfcee9e",
   "recommended_historical_ref": "69a59d2a929ee40808d31ea66996c3d9952dcd74",
-  "latest_decision_path": "decisions/R00-09.md",
+  "latest_decision_path": "decisions/R00-10.md",
   "selected_pipeline": "P2+",
   "pipeline_selection_authorized": true,
   "screening_disposition": "skipped_by_maintainer",
   "historical_translation_set_sha256": "279d9d78178f6fdbf33fdc7c772a0a4331c334e2404316ab75f82681a7b5a942",
-  "batch": "R00-C_to_R02-CH12",
+  "batch": "R02-CH12",
   "production_budget": {
     "mode": "effect_first",
     "hard_caps": null,
@@ -77,10 +78,10 @@
   "private_evidence_channel_note": "Local private workspace holds KB v1.1-fixes, calibration package (statement/rules/adjudication/drafts/gate reports), interface records, budget model, event log; maintainer reviews in this private management session; no external transfer authorized.",
   "kb_version": "v1.1-fixes",
   "kb_gate": "pass-with-fixes (52-sample check, 21 fixed, 1 falsified, 1 downgraded)",
-  "calibration_gate": "pass-with-fixes (28-sample + full-pass read + punctuation lint; fixes applied)",
+  "calibration_gate": "v2.0 targeted correction and independent regression reported complete; management limited acceptance, local evidence registration pending",
   "model_identity_requirement": "model family and explicit role routing, highest available effort; exact backing version not required",
   "calibration_review": {
-    "status": "direction_accepted_version_revision_required",
+    "status": "v2.0_limited_accepted_on_execution_report",
     "reviewed_commit": "9c65b0130a2e80b48da64f57820adba2dbbcbc4c",
     "package_sha256": "e605e34ed0673a1947ed4bf5af0db2b99c8736d07e970193236f3d826d8994b9",
     "private_adjudication_sha256": "5f5bb95f128e3ef725711ef04d42432c8ad2412d5d92acb3d0aaf3a69d219896",
@@ -88,7 +89,8 @@
     "paragraphs": 160,
     "requests_adjudicated": 65,
     "rule_count": 19,
-    "private_transfer": "maintainer uploads privately; no public review pack"
+    "private_transfer": "maintainer uploads privately; no public review pack",
+    "revised_version": "v2.0"
   },
   "execution_mode": "BU-01 Minimal Chapter 12",
   "production_scope": {
@@ -114,5 +116,16 @@
     ],
     "anonymous": true,
     "previous_twenty_group_design": "archived_not_executed"
+  },
+  "calibration_version": "v2.0",
+  "calibration_acceptance": {
+    "status": "limited_accepted_on_report_for_chapter12",
+    "reported_version": "v2.0",
+    "date": "2026-12-10",
+    "basis": "maintainer relayed execution completion declaration; prior R00-07 actual calibration review; original adjudication SHA-256 reverified",
+    "management_independently_verified_revised_version": false,
+    "final_version_hash": null,
+    "final_hash_status": "execution to record existing actual hash before first production call",
+    "required_local_preflight": "Verify existing actual frozen v2.0, adjudication disposition, structural/independent regression evidence, no unresolved critical/major or isolation blocker; register sanitized R00-C delivery and version/hash. No new model testing or approval; stop on genuine discrepancy."
   }
 }
