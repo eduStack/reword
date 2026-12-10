@@ -9,8 +9,8 @@
   "skill": "0.3",
   "tuning": "0.2",
   "phase": "R00",
-  "status": "preparation_pending",
-  "handoff_owner": "management",
+  "status": "preflight_pending",
+  "handoff_owner": "execution",
   "authorization": {
     "management_setup": true,
     "model_calls": false,
@@ -27,11 +27,16 @@
   "samples_frozen": false,
   "private_evidence_channel": null,
   "latest_delivery_commit": null,
-  "latest_decision_commit": null,
-  "next": "Read-only preparation: recommend a work, verify historical alignment and propose interface/budget/isolation/sample plan for maintainer approval.",
+  "latest_decision_commit": "ecdf43f9b9cc5ff87fede21343d3bde49ddfc112",
+  "next": "Claude Code R00 read-only preflight, deliver deliveries/R00.md and return handoff to management. No model requests or expenditure; work, budget, calibration and execution authorization pending.",
   "limitations": [
-    "No work selected or model execution performed.",
-    "Public repository contains management records only.",
-    "No automatic publication or changes to production rules."
-  ]
+    "Repository structural comparability confirmed for recommended 67138: 3316/3316 paragraphs, 20/20 chapter files, zero empty/non-string translation entries. Not independent semantic verification.",
+    "Actual source SHA-256, local routes, sample IDs, private channel and budget remain unconfirmed.",
+    "Deployment workflow reported success; live website text not directly verified.",
+    "No work approved, no model execution performed, no publication or production changes."
+  ],
+  "recommended_work_id": "67138",
+  "recommended_source_git_blob": "0a2441b5048ec3154708bcda5b7b9fbedbfcee9e",
+  "recommended_historical_ref": "69a59d2a929ee40808d31ea66996c3d9952dcd74",
+  "latest_decision_path": "decisions/R00.md"
 }
