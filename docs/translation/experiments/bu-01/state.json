@@ -2,7 +2,7 @@
   "experiment_id": "BU-01",
   "issue": 4,
   "branch": "experiment/bu-01",
-  "contract_version": "0.3.1",
+  "contract_version": "0.3.2",
   "protocol_version": "1.0",
   "production_baseline": "69a59d2a929ee40808d31ea66996c3d9952dcd74",
   "guide": "2.1",
@@ -17,10 +17,12 @@
     "screening": false,
     "full_book": false,
     "publication": false,
-    "model_call_scope": "R00-C targeted calibration correction and necessary regression only until actual calibration acceptance; after explicit recorded gate activation, R02 full-book P2+ production under R00-08. No R03 or publication.",
+    "model_call_scope": "Until explicit calibration acceptance, R00-C targeted fixes and necessary regression only; then activate R02-CH12 only. No other chapter, full book, R03, publication.",
     "final_comparison": false,
-    "full_book_conditional": true,
-    "full_book_activation_condition": "Explicit maintainer acceptance of actual final calibration sample/rule version, recorded in GitHub state; verify role routing/highest effort/isolation. Scope already approved by maintainer in R00-08; no duplicate scope approval."
+    "full_book_conditional": false,
+    "chapter_production": false,
+    "chapter_production_conditional": true,
+    "chapter_production_activation_condition": "Explicit maintainer acceptance of actual final calibration sample/rule version recorded in GitHub state; verified model-family routing/highest effort/isolation; only Chapter 12, p001461-p001668."
   },
   "work_id": "67138",
   "source_sha256": "4bbfdcdbf629df332caaaa820e1ff5f3e5419427c00a31b68003d7ffefecdc05",
@@ -38,8 +40,8 @@
   "private_evidence_channel": null,
   "latest_delivery_commit": "29e8267fe196d42acb8d7ccf0feb5c0e71da9f34",
   "latest_delivery_path": "deliveries/R00-B.md",
-  "latest_decision_commit": "309912a850f716211cb3a355845616e40eaa63c1",
-  "next": "Same T3 execution batch: reuse R00-C progress, finish only R00-07 required fixes and targeted regression, deliver minimal private calibration delta and sanitized gate summary; obtain explicit acceptance of actual version in GitHub state, then activate already conditionally approved R02 and continue full-book P2+ autonomously, no duplicate scope approval or per-chapter human stops. One R02 final delivery. R03 and publication separately unauthorized.",
+  "latest_decision_commit": "10c966ca80a6c4129c95f4c719e949c9a5e3985d",
+  "next": "Reuse R00-C progress, finish existing required corrections and regression, provide minimal private final calibration version for explicit acceptance. Then activate conditional R02-CH12 only and autonomously translate 208 segments, freeze Qwen initial, independently review and edit, verify and deliver once. R03-CH12 three-version anonymous full-chapter evaluation separately activated after delivery. Full book and publication prohibited.",
   "limitations": [
     "R00 structural, live-site and Skill verifications stand as previously delivered (deliveries/R00.md).",
     "R00-B interface verification passed for all three roles on T3 built-in routes (qwen-claude/Qwen3.8-27B-FP8, kimi-for-coding, glm-5.4) with explicit highest effort; config inheritance trap confirmed and mitigated; Kimi literal '3.1 Pro' backing remains partial unknown.",
@@ -52,32 +54,23 @@
     "R00-07 actual calibration package read, 65 requests adjudicated, 19 rules reviewed, 160 original paragraphs cross-checked; literary direction accepted, actual version awaits targeted corrections and regression. KB body not read directly.",
     "Public review-pack incident: current tree ZIP removed in R00-07, historical commit remains accessible; no history rewrite. No R03 held-out sample or mapping observed in reviewed package; final evaluator isolation still required.",
     "R00-06 effect-first decision stands; no cost or precise model version gate. Exact local hosting/cost remains unverified.",
-    "R00-08 maintainer approved Minimal continuous execution with R02 conditional scope; calibration_accepted and active full_book remain false until explicit actual version acceptance. No new preparation research or repetitive approvals. Prior engineering/privacy limitations preserved."
+    "R00-08 maintainer approved Minimal continuous execution with R02 conditional scope; calibration_accepted and active full_book remain false until explicit actual version acceptance. No new preparation research or repetitive approvals. Prior engineering/privacy limitations preserved.",
+    "R00-09 supersedes full-book conditional scope and 20-group R03 design; only chapter 12 conditionally approved. No other chapters or publication. Single-chapter comparisons cannot establish model upper bound, full-book quality or isolated causal effects."
   ],
   "recommended_work_id": "67138",
   "recommended_source_git_blob": "0a2441b5048ec3154708bcda5b7b9fbedbfcee9e",
   "recommended_historical_ref": "69a59d2a929ee40808d31ea66996c3d9952dcd74",
-  "latest_decision_path": "decisions/R00-08.md",
+  "latest_decision_path": "decisions/R00-09.md",
   "selected_pipeline": "P2+",
   "pipeline_selection_authorized": true,
   "screening_disposition": "skipped_by_maintainer",
   "historical_translation_set_sha256": "279d9d78178f6fdbf33fdc7c772a0a4331c334e2404316ab75f82681a7b5a942",
-  "batch": "R00-C_to_R02",
+  "batch": "R00-C_to_R02-CH12",
   "production_budget": {
-    "estimated_model_requests": 139,
-    "cloud_input_tokens_est": 651032,
-    "cloud_output_tokens_est": 87000,
-    "qwen_input_tokens_est": 698634,
-    "qwen_output_tokens_est": 191380,
-    "unit_pricing": "not required for this effect-first test",
-    "suggested_call_caps": {
-      "kimi": 35,
-      "glm": 20,
-      "qwen_per_chapter": 6
-    },
-    "suggested_call_caps_disposition": "not adopted as hard caps",
+    "mode": "effect_first",
     "hard_caps": null,
-    "token_recording": "trusted measured usage where available; unknown separately from reproducible estimates"
+    "token_recording": "trusted measured usage where available; unknown separately from reproducible estimates",
+    "prior_full_book_estimate": "historical only; superseded by Chapter 12 scope"
   },
   "sample_registry_sha256": "de86dc207fbe69d3893ac28b9c61d1a219e97e51cb8c16ca80bd8886070f4501",
   "sample_registry_status": "verified locally (hash, ranges, zero overlap, word counts) before use",
@@ -97,5 +90,29 @@
     "rule_count": 19,
     "private_transfer": "maintainer uploads privately; no public review pack"
   },
-  "execution_mode": "BU-01 Minimal"
+  "execution_mode": "BU-01 Minimal Chapter 12",
+  "production_scope": {
+    "work_id": "67138",
+    "chapter": 12,
+    "start_id": "p001461",
+    "end_id": "p001668",
+    "segments": 208,
+    "english_words": 3949,
+    "baseline": "69a59d2a929ee40808d31ea66996c3d9952dcd74",
+    "historical_translation_path": "translations/67138/ch12.json",
+    "historical_alignment": "208 nonempty strings; management-side check",
+    "other_chapters_authorized": false
+  },
+  "evaluation_scope": {
+    "phase": "R03-CH12",
+    "status": "pending_production_and_separate_activation",
+    "coverage": "complete chapter 12",
+    "candidates": [
+      "historical_baseline",
+      "frozen_qwen_initial",
+      "p2plus_final"
+    ],
+    "anonymous": true,
+    "previous_twenty_group_design": "archived_not_executed"
+  }
 }
