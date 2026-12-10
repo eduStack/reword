@@ -9,6 +9,9 @@
 
 R00-C 校准收尾已登记：[deliveries/R00-C.md](deliveries/R00-C.md)（calibration-v2.0-final，Kimi 定向回归通过、五组 check-chapter 全 PASS）；R00-10 已放行唯一一次 R02-CH12 生产，执行侧持有交接权。
 
+
+R02-CH12 已交付：[deliveries/R02-CH12.md](deliveries/R02-CH12.md)（初稿与终稿均冻结并私有保存，Kimi 审校与两轮独立回归全过，Critical/Major 零未决）；交接权回管理侧，R03-CH12 三版本匿名评价待单独放行。
+
 ## 恢复顺序
 
 1. 读取Issue #4、[最新契约](experiment.md)、[协作协议](protocol.md)、[状态](state.json)及[R00-09](decisions/R00-09.md)。
