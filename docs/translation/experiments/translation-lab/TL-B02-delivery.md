@@ -3,7 +3,7 @@
 状态：**finalized**（真实模型评价、程序校验与解盲完成；等待负责人集中验收）
 
 - 研究分支：`research/translation-lab-v0.1`；PR [#7](https://github.com/eduStack/reword/pull/7) 保持草稿，未合并。
-- 正式启动批准：2026-12-11；评价模型：`deepseek-flash-claude`（与当前编排会话同一模型，Claude Code `--model deepseek-flash-claude`，端点 `https://agent.bistu.edu.cn:18001`，推理强度 `high`）。
+- 正式启动批准：2026-12-11；评价模型：`deepseek-flash-claude`（与当前编排会话同一模型，Claude Code `--model deepseek-flash-claude`，端点（私有，已脱敏），推理强度 `high`）。
 - 模型变更说明：此前 GLM-5.4 预跑按负责人同日指令被取代；其第一阶段与 429 证据保留为 B5，不纳入本次 DeepSeek 结果，也未与本次报告混合。
 - 评价者：单一模型、单一评价者；与当前编排会话为同一模型，存在同模型偏好与编排风险；无人工专业审定。
 
@@ -105,6 +105,6 @@
 ## 6. 产物
 
 - 私有运行目录（仓库外，含身份映射、种子、完整报告与审计）：路径在负责人交接中提供。
-- 负责人私有副本：`TL-B02-private-20261211/final-deepseek`（仓库外）。
+- 负责人私有副本：仓库外私有副本（路径已脱敏）。
 - 公开安全摘要：`TL-B02-SUMMARY.md`；本报告；`verification.json` 的公开部分。
 - 未修改正式指南、生产 Skill、main、已发布译文或网站；未合并 PR；未出版；未启动 TL-B03。
