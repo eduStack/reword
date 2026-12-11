@@ -11,6 +11,9 @@
   --panel: #f6f3ea;
   --muted: #5a544a;
   --reader-font-size: 18px;
+  /* 阅读栏宽度:固定值,不跟着字号变。改字号只改字的大小,行宽(能放多少字)不动。
+     756px = 默认 18px 时的 42 个字宽(原来写的是 42em,em 跟着字号涨,栏就随字号变宽变窄) */
+  --reader-col: 756px;
   --serif: Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', serif;
   --sans: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
@@ -187,7 +190,7 @@ table.biblio, table.dl-table { border-collapse: collapse; width: 100%; font-fami
 /* 两侧常驻滚动条槽:正文栏与底栏在任何桌面平台都严格同宽同轴(覆盖式滚动条平台自动忽略) */
 .reader-main { flex: 1; overflow-y: auto; padding: 20px 18px 32px; overscroll-behavior: contain; scrollbar-gutter: stable both-edges;
   padding: 20px calc(18px + env(safe-area-inset-right)) 32px calc(18px + env(safe-area-inset-left)); }
-.reader-page { max-width: 42em; margin: 0 auto; font-size: var(--reader-font-size); line-height: 1.95; text-align: justify; }
+.reader-page { max-width: var(--reader-col); margin: 0 auto; font-size: var(--reader-font-size); line-height: 1.95; text-align: justify; }
 .reader-page p { margin: 0 0 1em; }
 .reader-page p.heading { font-weight: 700; text-align: center; font-size: 1.12em; margin: 1.5em 0 1.2em; letter-spacing: 0.06em; }
 /* 双语对照 */
@@ -214,7 +217,7 @@ table.biblio, table.dl-table { border-collapse: collapse; width: 100%; font-fami
 .progress {
   position: absolute; top: -4px; left: 18px; right: 18px;
   left: calc(18px + env(safe-area-inset-left)); right: calc(18px + env(safe-area-inset-right));
-  max-width: calc(42 * var(--reader-font-size, 18px)); margin-inline: auto;
+  max-width: var(--reader-col); margin-inline: auto;
   height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; cursor: pointer;
 }
 .progress-bar { height: 100%; width: 0; background: var(--maroon); transition: width 0.15s; }
@@ -265,7 +268,7 @@ table.biblio, table.dl-table { border-collapse: collapse; width: 100%; font-fami
   /* 阅读器:顶栏固定一行,把高度让给正文。
      返回、目录、字号去掉按钮边框,只留图标(点击区仍 ≥40px),省下的宽度给"原文 / 中文 / 对照":
      ‹  ☰  │  原文 中文 对照  │  A−  A+ */
-  :root { --reader-font-size: 17px; }
+  :root { --reader-font-size: 17px; --reader-col: 714px; }   /* 714 = 42 × 17 */
   .reader-bar { gap: 4px; padding: 3px 6px; flex-wrap: nowrap; overflow-x: auto; /* 再窄也只横向滑动,不折行 */
     padding: calc(3px + env(safe-area-inset-top)) calc(6px + env(safe-area-inset-right)) 3px calc(6px + env(safe-area-inset-left)); }
   .reader-tools { display: contents; }               /* 工具按钮升为顶栏的直接子项 */
@@ -318,7 +321,7 @@ table.biblio, table.dl-table { border-collapse: collapse; width: 100%; font-fami
   .reader-bar { padding-top: 4px; padding-bottom: 4px; padding-top: calc(4px + env(safe-area-inset-top)); }
   .reader-main { padding-top: 12px; }
   .reader-nav { padding-top: 6px; padding-bottom: 5px; padding-bottom: calc(5px + env(safe-area-inset-bottom)); }
-  :root { --reader-font-size: 15px; }
+  :root { --reader-font-size: 15px; --reader-col: 630px; }   /* 630 = 42 × 15 */
 }
 
 /* iOS 上添加到主屏幕后,页面一直铺到屏幕底边,底栏靠系统报的底部安全区(iPhone 横条,竖屏 34pt)往上让。
@@ -376,7 +379,7 @@ table.biblio, table.dl-table { border-collapse: collapse; width: 100%; font-fami
 /* ---------- 阅读器:翻页栏与正文栏同宽 ---------- */
 .reader-nav-inner {
   display: flex; align-items: center; gap: 12px; width: 100%;
-  max-width: calc(42 * var(--reader-font-size, 18px)); margin: 0 auto;
+  max-width: var(--reader-col); margin: 0 auto;
 }
 .reader-nav-inner .tool-static { margin: 0 auto; }  /* 页码居中,两侧按钮靠两边 */
 .reader-nav .btn { padding: 8px 16px; }
