@@ -49,15 +49,30 @@ export const encoded = value => JSON.stringify(value, null, 2) + '\n';
 const versionKeys = ['guide_commit', 'skill_commit', 'kb_version', 'prompt_version', 'model_id'];
 const states = ['pending', 'translated', 'reviewed', 'revised', 'unchanged', 'accepted', 'blocked'];
 const actions = { pending: 'inspect_checkpoint_or_translate', translated: 'independent_review', reviewed: 'editorial_decision', revised: 'regression_and_acceptance', unchanged: 'chapter_acceptance', accepted: 'none', blocked: 'resolve_blocker' };
-function reviewCoverage(report, sourceHash, draftHash, first, last) {
+function reviewCoverage(root, report, sourceHash, draftHash, first, last, chapter) {
   need(report.source_sha256 === sourceHash && report.draft_sha256 === draftHash, 'review_version_mismatch');
   need(report.independence?.separate_from_translator === true, 'independence_not_declared');
   const expected = new Set(Array.from({ length: last - first + 1 }, (_, i) => paragraphId(first + i)));
-  for (const key of ['chinese_ids', 'bilingual_ids']) {
-    const ids = report.coverage?.[key];
-    need(Array.isArray(ids) && ids.length === expected.size && new Set(ids).size === expected.size && ids.every(id => expected.has(id)), 'review_coverage_incomplete');
+  const complete = ids => Array.isArray(ids) && ids.length === expected.size && new Set(ids).size === expected.size && ids.every(id => expected.has(id));
+  const noGaps = coverage => Array.isArray(coverage?.unreviewed_ids) && !coverage.unreviewed_ids.length;
+  for (const key of ['chinese_ids', 'bilingual_ids']) need(complete(report.coverage?.[key]), 'review_coverage_incomplete');
+  need(noGaps(report.coverage), 'review_has_gaps');
+  const mode = chapter.review_mode ?? 'dual';
+  need(['dual', 'combined'].includes(mode), 'invalid_review_mode');
+  if (mode === 'combined') {
+    need(nonempty(chapter.review_authorization), 'combined_review_not_authorized');
+    need(report.review_mode === undefined || report.review_mode === 'combined', 'review_mode_mismatch');
+    return;
   }
-  need(Array.isArray(report.coverage?.unreviewed_ids) && !report.coverage.unreviewed_ids.length, 'review_has_gaps');
+  need(report.review_mode === 'dual', 'review_mode_mismatch');
+  need(report.independence.separate_review_contexts === true && report.independence.other_review_hidden_until_frozen === true && report.independence.source_hidden_in_chinese_pass === true, 'dual_independence_not_declared');
+  for (const role of ['chinese', 'bilingual']) {
+    const evidence = json(verifiedFile(root, report.reports?.[role]));
+    need(evidence.review_role === role, 'review_role_mismatch');
+    need(evidence.source_sha256 === sourceHash && evidence.draft_sha256 === draftHash, 'review_role_version_mismatch');
+    need(evidence.independence?.separate_from_translator === true && evidence.independence.other_review_hidden_until_frozen === true && (role !== 'chinese' || evidence.independence.source_hidden_in_chinese_pass === true), 'review_role_independence_not_declared');
+    need(complete(evidence.coverage?.reviewed_ids) && noGaps(evidence.coverage), 'review_role_coverage_incomplete');
+  }
 }
 export function inspectWork(root, source, manifest) {
   const sourceHash = sha(source), parsed = json(source);
@@ -84,7 +99,7 @@ export function inspectWork(root, source, manifest) {
       if (!['pending', 'blocked'].includes(state)) {
         const draft = verifiedFile(root, ch.draft);
         need(checkChapter(source, draft, ch.first_id, ch.last_id, sourceHash).ok, 'draft_structure_failed');
-        if (state !== 'translated') reviewCoverage(json(verifiedFile(root, ch.review)), sourceHash, sha(draft), first, last);
+        if (state !== 'translated') reviewCoverage(root, json(verifiedFile(root, ch.review)), sourceHash, sha(draft), first, last, ch);
         if (['revised', 'unchanged', 'accepted'].includes(state)) {
           const current = verifiedFile(root, ch.current);
           need(checkChapter(source, current, ch.first_id, ch.last_id, sourceHash, state === 'accepted').ok, 'current_structure_failed');

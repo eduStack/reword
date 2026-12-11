@@ -1,54 +1,22 @@
-# 章节独立综合审校接口
+# 章节双视角独立审校接口
 
-只组织一次整章独立审校；有缺口补审，重大修订需要定向独立回归，不默认启动三套审校或多轮全文审查。允许内部按自然场景分批、增量保存实际覆盖和发现，再汇总为整章报告；不设置每批人工批准。
-
-## 最小交接
-
-提供冻结的整章候选稿（有序 id/text、draft SHA-256）、固定原文对应段落（source SHA-256、ID、章界、相邻必要语境）、确认的相关 KB 和样本。先给中文及中文锚点，让审校者固定中文阅读观察；再给原文及必要双语规则。若运行环境不能分阶段隔离，只能如实记为综合审校，不宣称脱原盲读。不得提供初译者推理、历史审校、其他译本、私有管理映射或不相关项目记忆。检查实际可见上下文；自动附带信息可能破坏隔离。独立审校需与翻译者分离会话或独立进程，记录实际角色及模型；同一模型不同隔离会话不等于不同模型。
-
-分批执行时保留固定底本及稿件哈希、批次 ID 范围和前后文，只记录实际完成范围，失败/截断后从最近已持久化检查点恢复并补审缺口；去重时保留原证据。按模型输入输出预算安排批量与并发，不硬编码包大小、固定并发数或强制换模型。私有工作区可保存逐批 JSON 及最终合并报告，不以截断输出或自述完成代替覆盖记录。诊断结果在独立中文与双语观察固定后交审校者或编辑作为候选线索，避免预先锚定；同类告警可合并裁决，实际语义问题仍按原门禁处理。
+默认两方独立审校，统一章级交付，不固定模型或并发，不默认多轮全文复审。各自覆盖全部目标 ID；分批保存实际覆盖及发现，缺口补审。中文只读中文及必要中文前文；双语直接对照底本和译文。各自与译者隔离、彼此隔离，不见对方发现、初译推理或其他译本。各自冻结报告后最终编辑合并发现并保留来源，原文裁决中文发现；诊断候选后置。记录实际限制，目录分离或同会话换角色不等于独立。
 
 ## 审校包工具
 
-prepare-review.mjs 接收 WORKSPACE、固定 SOURCE_JSON、DRAFT、FIRST_ID、LAST_ID、SOURCE_SHA256、CHINESE_CONTEXT、BILINGUAL_CONTEXT、NEW_DIR。DRAFT 与两份上下文是私有工作区相对文件路径；NEW_DIR 必须是单一安全目录名且尚不存在，不能位于 Git 检出中。底本只读，初稿原字节不变。
+prepare-review.mjs 接收 WORKSPACE、固定 SOURCE_JSON、DRAFT、FIRST_ID、LAST_ID、SOURCE_SHA256、CHINESE_CONTEXT、BILINGUAL_CONTEXT、NEW_DIR。DRAFT 与上下文为私有工作区相对路径；NEW_DIR 安全且未存在。底本与初稿只读。上下文 JSON 仅 rules、samples、adjacent 字符串数组；Agent 检查中文材料无原文或其他意见，工具不能验证语义或权限。中文只给 01-chinese，双语只给 02-bilingual，不交父目录；可并行，冻结前不互传。仅使用 COMPLETE 输出。模板空值非完成证据。
 
-上下文文件分别采用 JSON 对象，允许 rules、samples、adjacent 三个字段，每项为字符串数组；允许空对象但不能据此假设应有上下文已覆盖。Agent 按实际章范围筛选确认的规则、样本和必要前后文，中文包只放中文材料，双语包补充原文和双语规则。工具拒绝额外字段，但无法判断字符串中是否混入历史审校、其他译本或原文；生成前后检查材料及实际权限。
+## 独立任务与章级汇总
 
-输出 01-chinese（任务说明、中文稿、中文上下文、哈希/范围、观察模板）与 02-bilingual（任务说明、同一中文稿、对应原文及双语上下文、哈希/范围、报告模板）。先只传 01-chinese，保存真实观察并冻结后才传 02-bilingual。不得把整个父目录交审校者，目录分离不保证会话或访问权限隔离。诊断结果仍在独立观察后另行交付。报告模板中的空数组和 null 是待填写状态，不代表已审。输出完整标记 COMPLETE 存在才可使用；重复目录或输入失败返回非零且不覆盖旧包。
+中文：完整阅读冻结中文稿，关注自然度、节奏、对白、人物差异、叙述声音及阅读体验；有锚点的疑似项亦可提出，不声称已核查原文。双语：逐段对照原著、译文，查语义、细节、遗漏增译、意象、反讽、文化、文学功能及声音、跨段连贯。均不得改稿、访问对方发现或发布；缺材料标 blocked。
 
-## 可复制任务
+两方报告包含 source_sha256、draft_sha256、review_role（chinese 或 bilingual）、reviewer_model（未知可 null）、independence（separate_from_translator、other_review_hidden_until_frozen；中文还须 source_hidden_in_chinese_pass）、coverage（reviewed_ids、unreviewed_ids）、reading_observations、findings、limitations。findings 保留 id、paragraph_ids、classification、category、severity、confidence、source_evidence（中文为 null，由编辑复核）、target_anchor、reason、minimal_suggestion。分类 error / possible_issue / valid_alternative / preference，Critical/Major/Minor 与置信度分开；合理替代及偏好通常 severity=null。高召回不制造问题。
 
-你是独立中文文学审校者，不是初译者。先通读冻结中文稿并记录自然度、阅读节奏、人物对白及叙述声音；再对照原语底本，覆盖全部目标段落，查语义、细节、遗漏增译、意象与反讽、文化语境、人物和作者声音及跨段连贯。勿因偏好强制重写；保留有证据的最小建议。实际覆盖、未覆盖和隔离限制必须如实记录。关注段内完整性、数字及程度词、作者有意重复、人物口头禅、异常节奏、文化器物和时代身份，区分合理合句/拆句及自然汉语表达。不得改稿、读其他译本、访问发布目录或执行发布；缺少材料标 blocked。不得把先看中文后看英文误称为两个独立审校者。
+汇总报告沿用 source_sha256、draft_sha256、coverage.chinese_ids/bilingual_ids/unreviewed_ids、reading_observations、findings、limitations，新增 review_mode: "dual"、independence.separate_review_contexts: true、independence.other_review_hidden_until_frozen: true、independence.source_hidden_in_chinese_pass: true、independence.separate_from_translator: true，并通过 reports.chinese / reports.bilingual（各为工作区相对 path、sha256）引用两份冻结角色报告。合并发现使用不冲突 ID，保留 origin（chinese/bilingual，可多项）和原发现 ID；同根因去重保留来源。实际覆盖一致、无缺口；Agent 汇总，不新增服务。程序检查哈希、角色、覆盖和声明，不证明真实隔离或阅读质量。
 
-## 最小报告（JSON 字段示例，非结果）
+无法默认隔离则暂停；经维护者明确授权可采用 V2.1 式独立综合审校（先固定中文观察再看原文，或如实记录阶段隔离限制），沿用旧汇总结构，review_mode: "combined"（旧报告可无此字段）。章 manifest 条目另载 review_mode: "combined" 与 review_authorization（具体授权引用）；不得冒称双视角、自检不得冒称独立。
 
-```json
-{
-  "source_sha256": null,
-  "draft_sha256": null,
-  "reviewer_model": null,
-  "independence": {"separate_from_translator": null, "source_hidden_in_chinese_pass": null, "limitations": []},
-  "coverage": {"chinese_ids": [], "bilingual_ids": [], "unreviewed_ids": []},
-  "reading_observations": [],
-  "findings": [
-    {
-      "id": "F001",
-      "paragraph_ids": [],
-      "classification": null,
-      "category": null,
-      "severity": null,
-      "confidence": null,
-      "source_evidence": null,
-      "target_anchor": null,
-      "reason": null,
-      "minimal_suggestion": null
-    }
-  ],
-  "limitations": []
-}
-```
-
-使用 error、possible_issue、valid_alternative、preference；Critical 为破坏重要语义或结构，Major 为显著质量损失须修，Minor 为轻微错误。合理替代、偏好通常 severity=null；可能问题按证据标待核实。报告仅列实际发现，不保留虚构占位条目。段落范围清单是覆盖声明而非无缺陷证明。
+最终编辑阅读完整章及必要相邻语境，严格裁决全部有效发现及诊断候选；局部、段落或场景最小充分修订。场景修订仍保留原 ID，以各段完整冻结文本或唯一锚点生成精确补丁；全部受影响段落和接缝回归，重大、争议、场景及失败独立定向复核。无行动项不重写。
 
 ## 补丁工具
 
