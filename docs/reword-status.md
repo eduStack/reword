@@ -7,8 +7,8 @@
 - 定位：研究驱动的公有领域英译中文学翻译实践；研究与生产并行，不为实验停掉全部生产。
 - 正式基线：Translation Guide V3.0、Translation Skill v0.4、Tuning Guide v0.3（以 main/获准固定生产契约为准）；V3.1/V4.0 未批准发布。
 - 管理：负责人指定当前会话接管 M 类项目总控（逻辑编号 M01，active）；后续可用“启动项目总控会话”恢复并接管同一职责，不依赖旧聊天。四类会话 M/R/E/P、持续检查点；执行使用 T3 Claude Code/Codex + 既有 Skill，不新建 Agent/平台。R/E/P 的实际活动会话状态未在本轮核验，不代为创建或启动。
-- 资产：R01–R05 已批准；RAM-01 已 delivered / awaiting centralized review，执行侧报告五项 implemented，登记 13 项资产（9 registered、2 partial、2 observed）、737 个文件条目，完成 TL-B02/B03/B04 三项只读查询和独立入口验证，无新增模型调用。详见 [RAM-01-SUMMARY](translation/experiments/translation-lab/RAM-01-SUMMARY.md) @ 9fbcf0fac14f67bf4da08e4b01b410638a704c48。本轮仅核验公开交付，不独立读取服务器，不等于负责人验收；R06 仍排除，备份/灾备未验证。
-- 当前待决策：RAM-01 集中评审及限定验收；TL-B04 研究验收；PV-01 revised 候选验收（如仍需）；研究主线准备 P00/P04/P05 并按批次另行批准；选择下一部生产作品及范围。建议研究/生产并行，不因评价研究暂停获准的生产。不要因本入口自动运行任何任务。
+- 资产：R01–R05 已批准；RAM-01 已获负责人限定验收，专项工程建设结束，R01–R05 转入日常使用；执行侧报告五项 implemented，登记 13 项资产（9 registered、2 partial、2 observed）、737 个文件条目，完成 TL-B02/B03/B04 三项只读查询和独立入口验证，无新增模型调用。详见 [RAM-01-SUMMARY](translation/experiments/translation-lab/RAM-01-SUMMARY.md) @ 9fbcf0fac14f67bf4da08e4b01b410638a704c48。管理侧仅核验公开交付，未独立读取服务器；验收仅覆盖交付范围，不等于历史实验或生产验收；R06 仍排除，备份/灾备未验证。
+- 当前待决策：TL-B04 研究验收；PV-01 revised 候选验收（如仍需）；研究主线 P00/P04/P05 综合方案已准备，待具体批次授权；选择下一部生产作品及范围。建议研究/生产并行，不因评价研究暂停获准的生产。不要因本入口自动运行任何任务。
 - 依据：[研究规范](translation/experiments/translation-lab/research-protocol-v1.0.md)、[资产协议/RAM-01](translation/experiments/translation-lab/collaboration-asset-protocol-v1.0.md)、[研究决策](translation/experiments/translation-lab/decisions.md)。
 
 ## R · 研究主线
@@ -17,8 +17,8 @@
 - 现行 [论文驱动实验计划 v0.2](translation/experiments/translation-lab/paper-driven-experiments-v0.2.md)（P00–P09；旧 v0.1 保留历史）与 [Research Protocol V1.0](translation/experiments/translation-lab/research-protocol-v1.0.md) 为路线入口。研究问题 RQ1 机制、RQ2 上下文/记忆、RQ3 评价、RQ4 交互、RQ5 生产泛化。
 - 下一阶段：P00/P04/P05 评价校准优先（外部人工标签可用性须核验），随后 P01-A/B、P02-A/B 与 P03，条件性 P07/P08，最终 P09；P06 真人读者研究延期。E05 跨作品复验可纳入后续经批准机制/留出设计，不额外自动插队。具体论文证据及样本按批次预注册核验。
 - 当前探索性证据：E03 双视角审校、E07 主动全文编辑在 TL-B03 得到支持；E02 增强动态上下文未见净胜；常设 Voice 不支持。TL-B04 E05 文学功能分析呈正向信号（B 胜 A/C，B 仍有语义反转），E04 外部高难多候选未显示整章净收益。不是普适因果结论，TL-B04 仍待负责人研究验收。单模型/单评价者、尺度漂移、原证据未独立复核等限制保留。
-- 研究资产：已读取 [RAM-01 集中交付](translation/experiments/translation-lab/RAM-01-SUMMARY.md) @ `9fbcf0fac14f67bf4da08e4b01b410638a704c48`；执行侧报告 13 项登记、TL-B02/B03/B04 三次只读重算及独立入口验证成功，待负责人集中评审，R06 仍排除。后续经批准的 Analysis 可按 `exp:TL-B02-PV01-REPLAY`、`exp:TL-B03-GE-CH08`、`exp:TL-B04-GE-CH09` 定向查询原证据。RAM-Q01 重算支持 TL-B03 A 改 16 段（20 为文字笔误），公开 changes=null 为副本置空；RAM-Q02 保留 TL-B04 B 漏记 p000557 改动、p000569 Minor 语义反转及一次失败评价 token 缺口。上述是执行侧报告，不冒充独立服务器核验或研究验收；不重跑既有批次。
-- 当前研究待办：TL-B04 集中研究评审；P00 外部人工标签与文献可用性核验、P04/P05 最小评价协议准备，先复用合法历史资产，具体任务交 E 会话并按批次授权。不以 RAM-01 技术交付替代评价有效性验证；不自动启动实验、修改生产指南或提出正式论文结论。
+- 研究资产：已读取 [RAM-01 集中交付](translation/experiments/translation-lab/RAM-01-SUMMARY.md) @ `9fbcf0fac14f67bf4da08e4b01b410638a704c48`；执行侧报告 13 项登记、TL-B02/B03/B04 三次只读重算及独立入口验证成功，负责人已接受限定验收，专项工程收尾，R06 仍排除。后续经批准的 Analysis 可按 `exp:TL-B02-PV01-REPLAY`、`exp:TL-B03-GE-CH08`、`exp:TL-B04-GE-CH09` 定向查询原证据。RAM-Q01 重算支持 TL-B03 A 改 16 段（20 为文字笔误），公开 changes=null 为副本置空；RAM-Q02 保留 TL-B04 B 漏记 p000557 改动、p000569 Minor 语义反转及一次失败评价 token 缺口。上述是执行侧报告，不冒充独立服务器核验或研究验收；不重跑既有批次。
+- 当前研究待办：TL-B04 集中研究评审；P00/P04/P05 [评价可信度综合研究方案 v1.0](translation/experiments/translation-lab/evaluation-reliability-plan-v1.0.md) 已准备，初步核验文献及访问条件；外部标签尚未取得，具体契约、合法样本及运行权限交 E 会话准备并按批次另行批准。不以 RAM-01 技术交付替代评价有效性验证；不自动启动实验、修改生产指南或提出正式论文结论。
 - 研究证据查找：[实验指南](translation/experiment-guide.md)、[决策](translation/experiments/translation-lab/decisions.md)、[历史研究参考](translation/research-references.md)。论文计划与研究协议为现行研究规划；具体运行以获准任务契约为准。
 
 ## E · 当前具体研究与管理任务索引
@@ -29,8 +29,8 @@
 | TL-B02 | 限定验收收尾 | [交付](translation/experiments/translation-lab/TL-B02-delivery.md)，不重跑历史回放 |
 | TL-B03 | finalized / 已集中研究评审 | [交付](translation/experiments/translation-lab/TL-B03-delivery.md)，RAM-01 执行侧重算 A 实际改16段（20为笔误）、公开 changes=null 为脱敏副本置空，私有数据完整；保留原报告及证据限制，不声称全部研究判断已正式接受 |
 | TL-B04 | finalized / 待负责人研究评审 | [交付](translation/experiments/translation-lab/TL-B04-delivery.md)，[摘要](translation/experiments/translation-lab/TL-B04-SUMMARY.md)，不自行重跑 |
-| RAM-01 | delivered / 待负责人集中评审 | [实际交付](translation/experiments/translation-lab/RAM-01-SUMMARY.md)，R01–R05 执行侧报告 implemented；不自动扩大权限或开展 R06 |
-| P00/P04/P05 | research backlog | [v0.2 计划](translation/experiments/translation-lab/paper-driven-experiments-v0.2.md)，未见新的正式批次运行授权，不自动启动 |
+| RAM-01 | 限定验收完成 / 专项收尾 | [实际交付](translation/experiments/translation-lab/RAM-01-SUMMARY.md)，R01–R05 转入日常使用；不追加专项工程，不自动扩大权限或开展 R06 |
+| P00/P04/P05 | prepared / 待具体批次授权 | [综合研究方案 v1.0](translation/experiments/translation-lab/evaluation-reliability-plan-v1.0.md)，外部许可与实际样本待核验，尚未启动 |
 
 新 E 会话按任务 ID 定向读取固定契约、适用规范和证据；新增任务按实际授权/交付更新本表，不把每个子步骤写成总状态。
 
