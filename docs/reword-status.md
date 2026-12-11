@@ -13,9 +13,12 @@
 
 ## R · 研究主线
 
+- 会话接管：负责人指定当前会话为 R 类研究总控（逻辑会话 R01，active；区别于资产管理优化 R01–R05）。本次 R 检查点依据已核验管理 head `ff8adfd501fce92d14d696b36cdfe11a9c2673d6`，继承 M01 已同步的全局状态；只维护研究路线、证据和建议，不接管具体 E/P 执行或 M 决策。
 - 现行 [论文驱动实验计划 v0.2](translation/experiments/translation-lab/paper-driven-experiments-v0.2.md)（P00–P09；旧 v0.1 保留历史）与 [Research Protocol V1.0](translation/experiments/translation-lab/research-protocol-v1.0.md) 为路线入口。研究问题 RQ1 机制、RQ2 上下文/记忆、RQ3 评价、RQ4 交互、RQ5 生产泛化。
 - 下一阶段：P00/P04/P05 评价校准优先（外部人工标签可用性须核验），随后 P01-A/B、P02-A/B 与 P03，条件性 P07/P08，最终 P09；P06 真人读者研究延期。E05 跨作品复验可纳入后续经批准机制/留出设计，不额外自动插队。具体论文证据及样本按批次预注册核验。
 - 当前探索性证据：E03 双视角审校、E07 主动全文编辑在 TL-B03 得到支持；E02 增强动态上下文未见净胜；常设 Voice 不支持。TL-B04 E05 文学功能分析呈正向信号（B 胜 A/C，B 仍有语义反转），E04 外部高难多候选未显示整章净收益。不是普适因果结论，TL-B04 仍待负责人研究验收。单模型/单评价者、尺度漂移、原证据未独立复核等限制保留。
+- 研究资产：已读取 [RAM-01 集中交付](translation/experiments/translation-lab/RAM-01-SUMMARY.md) @ `9fbcf0fac14f67bf4da08e4b01b410638a704c48`；执行侧报告 13 项登记、TL-B02/B03/B04 三次只读重算及独立入口验证成功，待负责人集中评审，R06 仍排除。后续经批准的 Analysis 可按 `exp:TL-B02-PV01-REPLAY`、`exp:TL-B03-GE-CH08`、`exp:TL-B04-GE-CH09` 定向查询原证据。RAM-Q01 重算支持 TL-B03 A 改 16 段（20 为文字笔误），公开 changes=null 为副本置空；RAM-Q02 保留 TL-B04 B 漏记 p000557 改动、p000569 Minor 语义反转及一次失败评价 token 缺口。上述是执行侧报告，不冒充独立服务器核验或研究验收；不重跑既有批次。
+- 当前研究待办：TL-B04 集中研究评审；P00 外部人工标签与文献可用性核验、P04/P05 最小评价协议准备，先复用合法历史资产，具体任务交 E 会话并按批次授权。不以 RAM-01 技术交付替代评价有效性验证；不自动启动实验、修改生产指南或提出正式论文结论。
 - 研究证据查找：[实验指南](translation/experiment-guide.md)、[决策](translation/experiments/translation-lab/decisions.md)、[历史研究参考](translation/research-references.md)。论文计划与研究协议为现行研究规划；具体运行以获准任务契约为准。
 
 ## E · 当前具体研究与管理任务索引
