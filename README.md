@@ -32,7 +32,7 @@ npm run build -- --base=/reword/   # 按子路径构建
 
 中文译文放在 `translations/<id>/`,按章存为 `ch00.json`、`ch01.json`…(字符串数组),须与原文段落一一对应;段数不一致时构建失败。没有译书的书只提供原文阅读。
 
-**想为某本书贡献译文?** 见 [文学翻译指南](docs/translation-guide.md)、[翻译 Skill](skills/reword-translation/SKILL.md) 和 [出版契约](docs/translation/publication-contract.md)。四阶段流程包括作品准备与风格校准、章节初译与结构校验、独立综合审校与定向修订、章节验收与问题沉淀；全书统稿及发布另需维护者确认。
+**想为某本书贡献译文?** 见 [文学翻译指南](docs/translation-guide.md)、[翻译 Skill](skills/reword-translation/SKILL.md) 和 [出版契约](docs/translation/publication-contract.md)。四阶段流程包括轻量全书理解与风格校准、高质量连续主译与结构校验、双视角独立审校、高能力最终编辑与章节接受；全书统稿及发布另需维护者确认。
 
 取自 Project Gutenberg 的书可先用 `node scripts/fetch.js` 与 `node scripts/segment.js` 取到 `data/books/<id>/`(元数据、正文、切分好的段落),再整理进 `works/`。
 

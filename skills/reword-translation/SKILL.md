@@ -50,7 +50,7 @@ node skills/reword-translation/scripts/check-chapter.mjs SOURCE_JSON CANDIDATE_J
 
 ### 英汉文本诊断（提示而非门禁）
 
-初稿整章冻结且结构通过后运行只读诊断。其他语言对不直接套用；无法执行时记录缺口并交既有综合审校核查风险。
+初稿整章冻结且结构通过后运行只读诊断。其他语言对不直接套用；无法执行时记录缺口并交独立双语审校及最终编辑核查相关风险。
 
 ```sh
 node skills/reword-translation/scripts/diagnose-chapter.mjs SOURCE_JSON CANDIDATE_JSON FIRST_ID LAST_ID SOURCE_SHA256
