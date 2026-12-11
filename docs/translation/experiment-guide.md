@@ -1,6 +1,6 @@
 # Reword · Translation Lab v0.3 · 实验方案
 
-状态：v0.3（2026-12-11），依据负责人要求暂停模型比较、优先研究同一模型下的翻译机制；D09 增量调整 D03 及 E07 范围，D01–D08 其他约束保留。TL-B01 与 TL-B02 均已限定验收，基础设施建设与历史回放收尾；TL-B03 已完成并集中评审，TL-B04 下一轮研究契约已准备，具体运行以负责人批次授权为准。非生产规范，不改变 Guide V3.0 / Skill v0.4 / Tuning Guide v0.3，不授权真实生产、出版或合并。
+状态：v0.3（2026-12-11），依据负责人要求暂停模型比较、优先研究同一模型下的翻译机制；D09 增量调整 D03 及 E07 范围，D01–D08 其他约束保留。TL-B01 与 TL-B02 均已限定验收，基础设施建设与历史回放收尾；TL-B03 已完成并集中评审；TL-B04 已 finalized，等待负责人研究评审。非生产规范，不改变 Guide V3.0 / Skill v0.4 / Tuning Guide v0.3，不授权真实生产、出版或合并。
 
 ## 1. 目标与依据
 
@@ -91,8 +91,8 @@ Skill 不等于调度器。TL-B01 已交付两个 Skill、三个核心脚本及�
 | TL-05 | 首批新机制实验 | E02、E03、E07 同模型机制对照；E01 暂停；E04、E05 后续，E06 延期；固定章节、单一当前高级模型及明确运行范围 |
 | TL-06 | 集中研究决策 | 依据质量、文学偏好、成本、可信度及留出验证决定是否提案 V3.1 |
 
-将 TL-01–03 合为 TL-B01（最小工程实施），TL-04 为 TL-B02（PV-01 评价回放），TL-05–06 首轮为 TL-B03（核心机制实验与集中决策）。各批次分别授权、集中交付；批次内不设常规人工停点。TL-B01 限定验收通过，见 [交付记录](experiments/translation-lab/TL-B01-delivery.md) 及 [决策记录](experiments/translation-lab/decisions.md)。[TL-B02](experiments/translation-lab/TL-B02.md) 已完成并获限定验收，保留实际会话/API 边界、历史比较和评价可靠性限制；不追加回放。[TL-B03](experiments/translation-lab/TL-B03.md) 已 finalized，交付评审结论见决策记录；[TL-B04](experiments/translation-lab/TL-B04.md) 契约已准备，采用 V3.0 基线和两个单因素变体、同一个运行时当前高级模型，无须另行指定模型名称、费用或时间上限。生产继续沿 V3.0 独立运行；实验通过不自动修改 Guide、Skill、已接受译文或出版状态。
+将 TL-01–03 合为 TL-B01（最小工程实施），TL-04 为 TL-B02（PV-01 评价回放），TL-05–06 首轮为 TL-B03（核心机制实验与集中决策）。各批次分别授权、集中交付；批次内不设常规人工停点。TL-B01 限定验收通过，见 [交付记录](experiments/translation-lab/TL-B01-delivery.md) 及 [决策记录](experiments/translation-lab/decisions.md)。[TL-B02](experiments/translation-lab/TL-B02.md) 已完成并获限定验收，保留实际会话/API 边界、历史比较和评价可靠性限制；不追加回放。[TL-B03](experiments/translation-lab/TL-B03.md) 已 finalized，交付评审结论见决策记录；[TL-B04](experiments/translation-lab/TL-B04.md) 已 finalized，采用 V3.0 基线和两个单因素变体、同一个运行时当前高级模型，交付与结论见决策记录。生产继续沿 V3.0 独立运行；实验通过不自动修改 Guide、Skill、已接受译文或出版状态。
 
 ## 9. 当前边界
 
-D01–D09 与后续负责人决策保留，详见 [决策记录](experiments/translation-lab/decisions.md)。TL-B01/02 限定验收并结束；TL-B03 已完成，研究评审建议保留双视角独立审校和主动全文编辑，不默认增加动态上下文或常设声音审校；TL-B04 已准备，未实际启动。本次仅管理同步，启动时核验实际模型、底本、知识资产、隔离及并发，不增加常规人工审批。PR #7 保持草稿、未合并；正式生产变更、合并及出版未授权。
+D01–D09 与后续负责人决策保留，详见 [决策记录](experiments/translation-lab/decisions.md)。TL-B01/02 限定验收并结束；TL-B03 已完成，研究评审建议保留双视角独立审校和主动全文编辑，不默认增加动态上下文或常设声音审校；TL-B04 已 finalized，等待负责人研究评审，E05 建议条件性试点、E04 不建议纳入默认流程。本次仅管理同步与公开安全交付同步，不增加常规人工审批。PR #7 保持草稿、未合并；正式生产变更、合并及出版未授权。
