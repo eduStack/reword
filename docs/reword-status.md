@@ -1,14 +1,14 @@
 # Reword · 当前项目状态（滚动恢复入口）
 
-更新：2026-12-12。适用研究分支 research/translation-lab-v0.1；[协作与检查点规范](reword-collaboration.md)。本文件为当前摘要，按实际状态变化更新，不追加全量历史；每次更新以 Git 提交留痕。首次入口依据核验的管理 head 0163f988a62cc5e8bb7abcfcab9280cb071bac09 和 main 08052d8178441f6c06a4c1c1c6e0676ce82504fc；本文件所在最新提交需实际读取。PR [#7](https://github.com/eduStack/reword/pull/7) 草稿未合并。仅状态/建议索引，不是运行、验收、公开或出版授权。
+更新：2026-12-12。适用研究分支 research/translation-lab-v0.1；[协作与检查点规范](reword-collaboration.md)。本文件为当前摘要，按实际状态变化更新，不追加全量历史；每次更新以 Git 提交留痕。本次总控检查点依据核验的管理 head 9fbcf0fac14f67bf4da08e4b01b410638a704c48 和 main 08052d8178441f6c06a4c1c1c6e0676ce82504fc；本文件所在最新提交需实际读取。PR [#7](https://github.com/eduStack/reword/pull/7) 草稿未合并。仅状态/建议索引，不是运行、验收、公开或出版授权。
 
 ## M · 项目总控
 
 - 定位：研究驱动的公有领域英译中文学翻译实践；研究与生产并行，不为实验停掉全部生产。
 - 正式基线：Translation Guide V3.0、Translation Skill v0.4、Tuning Guide v0.3（以 main/获准固定生产契约为准）；V3.1/V4.0 未批准发布。
-- 管理：四类会话 M/R/E/P；持续检查点；执行使用 T3 Claude Code/Codex + 既有 Skill，不新建 Agent/平台。
-- 资产：R01–R05 研究协作与资产管理规范已批准，RAM-01 prepared / awaiting T3 execution；当前未见实施 SUMMARY，不将服务器登记/恢复能力当成已实现；R06 不在范围内。
-- 当前待办：按已批准 RAM-01 由负责人启动 T3 并集中评审；同时研究主线可准备下一批评价研究。是否实际启动生产作品、选择哪个作品及范围待核验/另行决定。不要因本入口自动运行任何任务。
+- 管理：负责人指定当前会话接管 M 类项目总控（逻辑编号 M01，active）；后续可用“启动项目总控会话”恢复并接管同一职责，不依赖旧聊天。四类会话 M/R/E/P、持续检查点；执行使用 T3 Claude Code/Codex + 既有 Skill，不新建 Agent/平台。R/E/P 的实际活动会话状态未在本轮核验，不代为创建或启动。
+- 资产：R01–R05 已批准；RAM-01 已 delivered / awaiting centralized review，执行侧报告五项 implemented，登记 13 项资产（9 registered、2 partial、2 observed）、737 个文件条目，完成 TL-B02/B03/B04 三项只读查询和独立入口验证，无新增模型调用。详见 [RAM-01-SUMMARY](translation/experiments/translation-lab/RAM-01-SUMMARY.md) @ 9fbcf0fac14f67bf4da08e4b01b410638a704c48。本轮仅核验公开交付，不独立读取服务器，不等于负责人验收；R06 仍排除，备份/灾备未验证。
+- 当前待决策：RAM-01 集中评审及限定验收；TL-B04 研究验收；PV-01 revised 候选验收（如仍需）；研究主线准备 P00/P04/P05 并按批次另行批准；选择下一部生产作品及范围。建议研究/生产并行，不因评价研究暂停获准的生产。不要因本入口自动运行任何任务。
 - 依据：[研究规范](translation/experiments/translation-lab/research-protocol-v1.0.md)、[资产协议/RAM-01](translation/experiments/translation-lab/collaboration-asset-protocol-v1.0.md)、[研究决策](translation/experiments/translation-lab/decisions.md)。
 
 ## R · 研究主线
@@ -24,9 +24,9 @@
 |---|---|---|
 | TL-B01 | 限定验收收尾 | [交付](translation/experiments/translation-lab/TL-B01-delivery.md)，不追加平台建设 |
 | TL-B02 | 限定验收收尾 | [交付](translation/experiments/translation-lab/TL-B02-delivery.md)，不重跑历史回放 |
-| TL-B03 | finalized / 已集中研究评审 | [交付](translation/experiments/translation-lab/TL-B03-delivery.md)，保留记录差异及证据限制；不声称全部研究判断已正式接受 |
+| TL-B03 | finalized / 已集中研究评审 | [交付](translation/experiments/translation-lab/TL-B03-delivery.md)，RAM-01 执行侧重算 A 实际改16段（20为笔误）、公开 changes=null 为脱敏副本置空，私有数据完整；保留原报告及证据限制，不声称全部研究判断已正式接受 |
 | TL-B04 | finalized / 待负责人研究评审 | [交付](translation/experiments/translation-lab/TL-B04-delivery.md)，[摘要](translation/experiments/translation-lab/TL-B04-SUMMARY.md)，不自行重跑 |
-| RAM-01 | prepared / awaiting T3 execution | [已批准 R01–R05 落地契约](translation/experiments/translation-lab/collaboration-asset-protocol-v1.0.md#7-r01r05-首次落地任务-ram-01)，未见实际交付，待集中评审 |
+| RAM-01 | delivered / 待负责人集中评审 | [实际交付](translation/experiments/translation-lab/RAM-01-SUMMARY.md)，R01–R05 执行侧报告 implemented；不自动扩大权限或开展 R06 |
 | P00/P04/P05 | research backlog | [v0.2 计划](translation/experiments/translation-lab/paper-driven-experiments-v0.2.md)，未见新的正式批次运行授权，不自动启动 |
 
 新 E 会话按任务 ID 定向读取固定契约、适用规范和证据；新增任务按实际授权/交付更新本表，不把每个子步骤写成总状态。
@@ -34,8 +34,8 @@
 ## P · 作品翻译
 
 - 正式生产入口：[Guide](translation-guide.md)、[Skill](../skills/reword-translation/SKILL.md)、[Tuning Guide](translation/tuning-guide.md)、[出版契约](translation/publication-contract.md)；实际读取 main 或获准固定提交。
-- 仓库已存在 Work 1400（《远大前程》）、67138（《太阳照常升起》）、64317 的底本及译文资产。仅有文件不证明生产已接受、质量状态或实际服务器进度；本轮未核验各作品最新生产状态。
-- 当前活动生产任务、各作品已接受章界/版本和下一批授权：unknown / 待对应 P 会话从正式仓库记录与合法服务器资产核验。不能把 TL-B03/B04 的实验稿视为正式译文。
+- RAM-01 执行侧报告已登记三部上线作品资产：Work 1400《远大前程》（3899 段，prod:1400）、67138《太阳照常升起》（3316 段，prod:67138）、64317《了不起的盖茨比》（prod:64317）。保留历史质量限制：1400 无独立会话审校，64317 记录15段漏切用旧译补齐；TL-B03/B04 实验稿未并入生产。此为执行侧资产报告，不等于本轮独立核验网站或专业质量。
+- 当前新增活动生产任务、各作品已接受章界/版本和下一批授权：unknown / 待对应 P 会话从正式仓库记录与合法服务器资产核验。PV-01 仍 revised；不能把实验候选视为正式译文。
 - 每部作品或生产阶段采用独立 P 会话与 T3 任务，复用现有作品记录；在取得真实状态后添加作品级状态链接及未完成事项，不复制整本 KB。
 
 ## 恢复入口
