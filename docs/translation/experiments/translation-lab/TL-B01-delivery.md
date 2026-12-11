@@ -26,6 +26,7 @@
 | `skills/reword-experiment/scripts/experiment.test.mjs` | 2/4 候选端到端、失败保留、计量、隔离阻断、覆盖/中断/CLI 测试 |
 | `skills/reword-experiment/scripts/isolation-probe.test.mjs` | 真实身份分离、真实目录权限、负向控制测试 |
 | `docs/translation/experiments/translation-lab/TL-B01-isolation-evidence.json` | 脱敏隔离探针证据 |
+| `docs/translation/experiments/translation-lab/TL-B01-synthetic-example/` | experiment/review/result/SUMMARY 四文件合成示例（非实验结论） |
 
 未修改 `skills/reword-translation/`、`docs/translation-guide.md`、`docs/translation/tuning-guide.md`、`main`、作品、已发布译文、网站或构建资产。新增脚本复用 Node.js 18+ 内置模块及现有 `check-chapter.mjs` / `work-status.mjs` 的确定性校验与哈希工具，未引入数据库、Web 平台、第三方依赖或模型调用。
 
