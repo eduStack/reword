@@ -1,6 +1,6 @@
 # Reword · 匿名评价契约 v0.1
 
-状态：TL-B01 工程契约，研究用途。不是生产规范、评价结论或模型能力证明。配套 Guide V3.0、Translation Skill v0.4、Tuning Guide v0.3 与 Translation Lab v0.3。评价者只执行本契约，不修改候选稿、不重译、不发布。
+状态：TL-B01 工程契约，研究用途。不是生产规范、评价结论或模型能力证明。配套现行 Guide V3.1、Translation Skill v0.5、Tuning Guide v0.4 与 Translation Lab v0.4（候选）。评价者只执行本契约，不修改候选稿、不重译、不发布。
 
 ## 1. 文件与目录
 
@@ -10,7 +10,7 @@
 - `02-bilingual/`：双语阶段。仅在 `01-chinese` 报告冻结并通过校验后开放；包含原文、候选及同一组匿名编号。
 - 身份映射、随机种子、冻结的 stage-one 报告和 stage-two 解锁记录在管理侧目录，评价者不可见。
 
-评价者只获准读取当前阶段目录及自己的报告目录。目录分开不是权限隔离；必须使用独立进程/会话和真实文件权限，细节见 §7。
+评价者只获准读取当前阶段目录及自己的报告目录；不得被要求读取 `decisions.md`、`experiment.json`、完整管理契约、父目录或历史报告。默认采用流程级独立会话（session/procedural），不声称 OS/网络技术强制；旧 os_user 严格路径保留按专项使用。细节见 §6–7。
 
 ## 2. review.json 顶层
 
@@ -134,24 +134,26 @@
   "other_reviewers_hidden": true,
   "generation_logs_hidden": true,
   "historical_scores_hidden": true,
-  "network_access": false,
-  "probe_verdict": "passed | not_run",
-  "limitations": []
+  "network_access": null,
+  "probe_verdict": "not_run",
+  "limitations": ["流程级独立会话；未执行技术隔离探针，不声称 OS/网络隔离。"]
 }
 ```
 
-- 中文阶段可以声明 `probe_verdict=not_run`；进入双语阶段前必须由管理侧探针证明真实拒绝访问，最终 `review.json` 必须为 `passed`。
-- 任何“目录分开”“主会话换角色”“提示词禁止”都不能替代真实权限隔离。
-- 无法隔离时停止并标记 blocked，记录具体差距；不得冒称盲评。
+- `session` 模式：`network_access=null`、`probe_verdict=not_run`，两个阶段一致；必须如实声明流程级隔离，不得伪造 `passed` 或声称技术隔离。
+- `os_user` 模式（旧严格路径）：中文阶段可 `not_run`，双语阶段最终报告必须 `passed`，并由管理侧探针证明真实拒绝访问。
+- 任何“目录分开”“主会话换角色”“提示词禁止”都不能替代真正独立会话；实际污染须隔离受影响结果。
+- 无法保持独立会话时停止并标记 blocked，记录具体差距；不得冒称盲评。
 
 ## 7. 实际权限要求
 
-管理侧至少应证明：
+默认 `session` 模式（流程级）：
 
-- 评价者以独立 OS 身份/进程运行；不能读取管理侧身份映射、随机种子、stage-one 冻结件、其他评价者报告、生成日志或历史评分。
+- 评价者使用独立会话；只收当前阶段包、`task.md` 与模板；不得读取身份映射、随机种子、stage-one 冻结件、其他评价者报告、生成日志、历史评分或管理侧契约。
 - `01-chinese` 不含原文；`02-bilingual` 在 stage-one 冻结并通过校验后才开放。
-- 阶段材料对评价者只读；报告目录可写；共享仓库、Git 历史、连接器、其他会话和网络不能绕过限制。
-- 探针必须实际尝试读取秘密文件和写入只读文件并得到拒绝；失败即 blocked。`isolation-probe.mjs` 提供合成 fixture 与真实包两种模式。
+- 阶段材料对评价者只读；报告目录可写。如实声明未做 OS/UID/网络技术隔离（`not_claimed`）。
+
+旧 `os_user` 严格模式（按专项使用）：评价者以独立 OS 身份/进程运行；管理侧用 `isolation-probe.mjs` 证明拒绝访问与网络隔离；探针失败即 blocked。两种模式不得混称。
 
 ## 8. CLI
 

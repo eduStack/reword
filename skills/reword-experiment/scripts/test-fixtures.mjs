@@ -40,6 +40,8 @@ export function makeSyntheticWorkspace(options = {}) {
   const reviewers = options.reviewers ?? { drafts: ['r1'], finals: ['r1', 'r2'] };
   const failures = options.failures ?? [];
   const modelCallsAuthorized = options.modelCallsAuthorized ?? false;
+  const isolationMode = options.isolationMode ?? 'os_user';
+  const sessionIsolation = isolationMode === 'session';
   const root = mkdtempSync(join(tmpdir(), 'reword-tl-test-'));
   const source = sourceDocument();
   const sourceBytes = Buffer.from(encoded(source));
@@ -116,15 +118,17 @@ export function makeSyntheticWorkspace(options = {}) {
       })),
       comparison_policy: { allow_tie: true, allow_insufficient_evidence: true },
       isolation: {
-        required: true, mode: 'os_user', source_hidden_in_chinese_pass: true,
-        management_mapping_hidden: true, reviewers_isolated: true, network_isolated: true, git_history_hidden: true
+        required: true, mode: isolationMode, source_hidden_in_chinese_pass: true,
+        management_mapping_hidden: true, reviewers_isolated: true,
+        network_isolated: sessionIsolation ? null : true,
+        git_history_hidden: sessionIsolation ? null : true
       }
     },
     execution: {
       models: [{ id: 'm1', max_in_flight: 2 }], global_max_in_flight: 4,
       local_low_capability_models: false, in_flight: [], model_calls_authorized: modelCallsAuthorized
     },
-    budget: { model_calls: 0, tokens: null, cost: null, currency: null, notes: 'synthetic; no calls' },
+    budget: { model_calls: options.budgetModelCalls ?? 0, tokens: null, cost: null, currency: null, notes: 'synthetic; no calls' },
     stop_conditions: ['synthetic stop condition'],
     failures,
     created_at: FIXED_TIME,
@@ -218,9 +222,9 @@ export function buildStage1Review(ws, experiment, taskId, reviewerId, overrides 
       other_reviewers_hidden: true,
       generation_logs_hidden: true,
       historical_scores_hidden: true,
-      network_access: false,
-      probe_verdict: 'passed',
-      limitations: []
+      network_access: experiment.evaluation.isolation.mode === 'session' ? null : false,
+      probe_verdict: experiment.evaluation.isolation.mode === 'session' ? 'not_run' : 'passed',
+      limitations: experiment.evaluation.isolation.mode === 'session' ? ['synthetic session-level declaration'] : []
     },
     phase1,
     phase2: null,
@@ -368,12 +372,12 @@ export function makeFinalizeInputs(ws, experiment, reviewFiles, probe, options =
     path: file.relative,
     sha256: file.sha256
   }));
-  const isolationEvidence = reviewFiles.map(file => ({
+  const isolationEvidence = options.isolationEvidence ?? (probe ? reviewFiles.map(file => ({
     task_id: file.task_id,
     reviewer_id: file.reviewer_id,
     path: probe.path,
     sha256: probe.sha256
-  }));
+  })) : []);
   const inputs = {
     schema_version: 'reword-finalize-inputs/1.0',
     experiment_id: experiment.experiment_id,

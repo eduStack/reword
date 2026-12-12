@@ -1,6 +1,6 @@
 # Reword · 实验执行契约 v0.1
 
-状态：TL-B01 工程契约，研究用途。不是生产规范、运行授权或模型能力证明。配套 Guide V3.0、Translation Skill v0.4、Tuning Guide v0.3 与 Translation Lab v0.3。所有真实模型调用、作品运行和后续批次须另行批准。
+状态：TL-B01 工程契约，研究用途。不是生产规范、运行授权或模型能力证明。配套现行 Guide V3.1、Translation Skill v0.5、Tuning Guide v0.4 与 Translation Lab v0.4（候选）。所有真实模型调用、作品运行和后续批次须另行批准。
 
 ## 1. 生命周期
 
@@ -43,7 +43,7 @@
 
 ### fixed_conditions
 
-`guide_version`、`skill_version`、`kb_version`、`prompt_version`、`language_pair`、`slicing`、`notes` 非空。`model` 为 `{id, route, reasoning, unknown_fields}`；未知字段写 null 并列入 `unknown_fields`。若 `authorization.model_calls_authorized=true`，模型 id、路由、推理配置必须非空且 `unknown_fields` 为空。
+`guide_version`、`skill_version`、`kb_version`、`prompt_version`、`language_pair`、`slicing`、`notes` 非空。`model` 为 `{id, route, reasoning, unknown_fields}`；未知字段写 null 并列入 `unknown_fields`。`os_user` 模式下，若 `authorization.model_calls_authorized=true`，模型 id、路由、推理配置必须非空且 `unknown_fields` 为空。`session` 模式下只要求可见的 id 与 reasoning 非空；`route` 可 null 并列入 `unknown_fields`（允许 route/backend/provider_route），不要求不可观察的供应商细节。
 
 ### variants 与 candidates
 
@@ -61,7 +61,7 @@
 - `classifications` 必须包含 `error|possible_issue|valid_alternative|preference`；`severities` 包含 `Critical|Major|Minor`；`confidences` 包含 `high|medium|low`。
 - `reviewers`：`id`、`kind=independent_evaluator`、`model`、`separate_model_from_generator`、`same_model_disclosure`、`limitations`。同模型或未知模型必须披露，不能声称独立模型评价。
 - `comparison_policy.allow_tie=true`、`allow_insufficient_evidence=true`。
-- `isolation.required=true`、`mode=os_user`，并要求 `source_hidden_in_chinese_pass`、`management_mapping_hidden`、`reviewers_isolated`、`network_isolated`、`git_history_hidden` 全为 true。
+- `isolation.required=true`。`mode=os_user`（旧严格路径）要求 `source_hidden_in_chinese_pass`、`management_mapping_hidden`、`reviewers_isolated`、`network_isolated`、`git_history_hidden` 全为 true。`mode=session`（默认）要求前三项为 true；`network_isolated` 必须为 null（不得声称技术网络隔离），`git_history_hidden` 可为 true 或 null（流程声明）。
 
 ### execution（D08）
 
@@ -75,11 +75,11 @@
 }
 ```
 
-硬约束：最多两个高级文学模型；每模型最多两个在途任务；全局最多四个；禁止本地低能力模型；未授权时 `in_flight` 必须为空；在途任务 ID 不得重复；模型调用授权必须与 `authorization.model_calls_authorized` 一致。契约支持配置，但不能替代运行端的真实并发控制；运行端无法可靠执行时不得启用真实运行。
+`os_user` 模式保留旧硬约束：最多两个高级文学模型；每模型最多两个在途任务；全局最多四个。`session` 模式只要求至少一个模型、每模型/全局在途为正整数（服从实际账户/执行器限制），不为新任务设置 D08 人工上限。两种模式都禁止本地低能力模型；未授权时 `in_flight` 必须为空；在途任务 ID 不得重复；模型调用授权必须与 `authorization.model_calls_authorized` 一致。契约支持配置，但不能替代运行端的真实并发控制。
 
 ### budget 与 failures
 
-`budget.model_calls` 为非负整数；未授权模型调用时必须为 0；token/费用未知写 null，不估造。`failures` 每项 `id`、`stage`、`reason`、`evidence`（null 或非空字符串），保留生成失败、未完成或不可用原因。
+`budget.model_calls` 在 `os_user` 模式为非负整数；`session` 模式可为 null（未知）。未授权模型调用时必须为 0（session 模式允许 null）。token/费用未知写 null，不估造、不补采。`failures` 每项 `id`、`stage`、`reason`、`evidence`（null 或非空字符串），保留生成失败、未完成或不可用原因。
 
 ## 3. 私有运行目录
 
@@ -129,8 +129,8 @@ RUN_DIR/
 ```
 
 - `reviews` 必须精确覆盖每个任务的每个预注册评价者，不得缺、不得多、不得重复；报告哈希必须匹配。
-- `isolation_evidence` 必须覆盖同一组合；探针报告必须 `verdict=passed`、`identity_separation=true`、`network_isolated=true`，包含 `stage_read`、`stage_read_only`、`report_write`、`secret_source_denied`、`management_mapping_denied`、`git_history_denied`、`network_no_external_interface`；身份分离时还必须有 `parent_env_denied`。
-- 若实验授权真实模型调用（`model_calls_authorized=true`），探针必须 `synthetic=false`；合成探针只能验证工程链路。
+- `os_user` 模式：`isolation_evidence` 必须覆盖同一组合；探针报告必须 `verdict=passed`、`identity_separation=true`、`network_isolated=true`，包含 `stage_read`、`stage_read_only`、`report_write`、`secret_source_denied`、`management_mapping_denied`、`git_history_denied`、`network_no_external_interface`；身份分离时还必须有 `parent_env_denied`。若实验授权真实模型调用，探针必须 `synthetic=false`。
+- `session` 模式：`isolation_evidence` 可为空数组；`finalize` 输出 `verification.isolation.verdict=not_run`、`claim=not_claimed`，明确区分程序核验通过与技术隔离未验证。若提供探针，仍按上述严格规则校验，不得伪造 `passed`。
 - `run_metrics` 可选：schema `reword-run-metrics/1.0`，每条调用记录 role/token/费用/耗时/状态；未知值写 null，脚本只汇总已知值并报告未知条数，不估算。
 - `changes` 可选：schema `reword-change-metrics/1.0`，按任务/候选记录 `changed_paragraph_ids`、`unchanged_paragraph_ids`、`revision_benefits`、`residual_issues`、`new_defects`；未提供时结果中的改动、修订收益、未改段残留和新缺陷为 null/unknown，不作推断。
 

@@ -3,21 +3,20 @@ name: reword-evaluation
 description: Conduct independent anonymous literary evaluation for Reword Translation Lab experiments in Simplified Chinese, with a frozen Chinese-only read, a later bilingual paragraph check, seven literary dimensions, complete pairwise comparisons, evidence anchors and a deterministic review contract. Use only for approved research batches; never for production acceptance, publication or model capability comparison.
 ---
 
-# Reword 匿名评价 Skill v0.1
+# Reword 匿名评价 Skill v0.2（WCS-01 候选）
 
-状态：v0.1（TL-B01 工程交付），研究用途；配套 Guide V3.0、Translation Skill v0.4、Tuning Guide v0.3 与 Translation Lab v0.3。Skill 是评价执行指令及确定性校验工具，不是自动调度器、模型或评分平台。
+状态：v0.2 候选（WCS-01 S01–S07 最小兼容，待正式启用评审）；v0.1 由 Git 历史保留。研究用途。Skill 是评价执行指令及确定性校验工具，不是自动调度器、模型或评分平台。
 
 ## 权威与边界
 
-- 先读取 `docs/translation/experiment-guide.md`、`docs/translation/experiments/translation-lab/decisions.md`、对应批次的实验契约及本 Skill。实验契约优先于本 Skill 的默认值；冲突时停止并记录。
+- 评价者只接收当前阶段的匿名包、`task.md` 与 `review-template.json`；不得被要求先读 `decisions.md`、完整实验管理契约、`experiment.json`、父目录、历史报告或其他管理材料。管理侧负责契约与权限；评价者只按当前包执行。冲突或材料越界时停止并记录。
 - 本 Skill 不调用模型、不发起外部网络请求、不修改候选稿、不重译、不发布、不合并 PR。评价者由运行负责人另行指定；Skill 不假定任何具体模型或 CLI 能力。
 - 只评价任务指定的匿名材料。不得读取身份映射、随机种子、生成日志、历史评分、其他评价者报告、未指定译本或仓库研究材料。中文阶段不得见原文。
 - 程序校验只验证声明、哈希、覆盖、锚点与比较组合，不能证明认知阅读发生、语义判断正确或达到专业审定。
 
 ## 输入
 
-1. 已冻结的 `experiment.json` 与私有运行目录 `RUN_DIR`。
-2. 当前阶段匿名包：`10-evaluation/<task>/01-chinese/`，或通过校验后开放的 `02-bilingual/`。
+1. 管理侧提供的当前阶段匿名包：`10-evaluation/<task>/01-chinese/`，或通过校验后开放的 `02-bilingual/`；评价者不读取 `experiment.json`、身份映射、父目录或历史报告。
 3. 自己的报告目录（可写）与 `review-template.json`。
 4. 当前阶段的 `metadata.json`：匿名编号、展示顺序、候选哈希与包哈希。
 
@@ -42,7 +41,7 @@ description: Conduct independent anonymous literary evaluation for Reword Transl
 5. 完成七维评价及全部预定两两比较；允许平局或证据不足，不强行排序。
 6. 冻结并写入 `review.json`；不得按结果改稿、重译或选择性排除候选。
 
-## 校验命令
+## 校验命令（管理侧运行）
 
 ```sh
 node skills/reword-evaluation/scripts/validate-review.mjs WORKSPACE EXPERIMENT_JSON RUN_DIR REVIEW_JSON [--stage1]
@@ -55,9 +54,9 @@ node skills/reword-evaluation/scripts/validate-review.mjs WORKSPACE EXPERIMENT_J
 
 ## 隔离与证据
 
-- 实际权限隔离是硬条件：独立 OS 身份/进程、阶段材料只读、报告目录可写、原文与身份管理目录不可见、共享仓库/Git 历史/连接器/其他会话/网络不能绕过。
-- 只分目录、主会话换角色或提示词禁止访问不算隔离。无法建立隔离时 blocked，记录具体差距，不宣称有效盲评。
-- 管理侧用 `skills/reword-experiment/scripts/isolation-probe.mjs` 对合成 fixture 或真实运行目录做非模型探针；拒绝访问失败即不得解盲。
+- 默认流程级隔离：真正独立会话、只收当前阶段指定材料、任务说明明确白名单与禁读项、中文阶段不见原文、其他报告/译者推理/身份映射不可见；如实声明 session/procedural，不声称 OS/网络技术强制。
+- 主会话换角色、同会话互换身份或读取他方报告仍禁止；只分目录或提示词禁止不能证明技术隔离。无法保持独立会话时 blocked，记录具体差距。
+- 旧 os_user/网络隔离/探针严格路径保留按专项需要使用；session 模式下 `network_access=null`、`probe_verdict=not_run`，不得伪造 `passed`。
 - 同一模型的独立会话不等于独立模型评价；若未使用独立评价模型，必须披露同模型偏好风险。
 
 ## 评价维度与分类

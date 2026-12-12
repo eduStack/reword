@@ -406,7 +406,7 @@ function summaryMarkdown(experimentRef, tasks, costs, failures, verification, ch
     '## 范围与核验',
     '',
     `- 底本：作品 ${experiment.source.work_id}，段落 ${experiment.source.first_id}–${experiment.source.last_id}（${experiment.source.paragraph_count} 段）。`,
-    `- 任务数：${experiment.tasks.length}；评价者数：${experiment.evaluation.reviewers.length}；隔离结论：${verification.isolation.verdict}（${verification.isolation.scope}）。`,
+    `- 任务数：${experiment.tasks.length}；评价者数：${experiment.evaluation.reviewers.length}；隔离结论：${verification.isolation.verdict}${verification.isolation.claim === 'not_claimed' ? '（流程级声明，未做技术隔离/探针，不声称 OS 或网络隔离）' : ''}（${verification.isolation.scope}）。`,
     `- 模型调用授权：${experiment.authorization.model_calls_authorized ? '是' : '否'}；实验计量记录：${costs.source === 'unknown' ? '未知，不估造' : '由运行计量文件提供'}。`,
     `- 程序校验：${verification.reviews.validated}/${verification.reviews.expected} 份评价报告通过；匿名映射复算：${verification.unblinding.mapping_verified ? '通过' : '失败'}。`,
     '',
@@ -460,7 +460,8 @@ function validateInputs(root, experimentRef, inputs) {
   need(isIsoDate(inputs.created_at), 'invalid_finalize_inputs_created_at');
   need(nonempty(inputs.notes), 'missing_finalize_inputs_notes');
   need(Array.isArray(inputs.reviews) && inputs.reviews.length, 'missing_reviews');
-  need(Array.isArray(inputs.isolation_evidence) && inputs.isolation_evidence.length, 'missing_isolation_evidence');
+  const sessionIsolation = experimentRef.experiment.evaluation.isolation.mode === 'session';
+  need(Array.isArray(inputs.isolation_evidence) && (sessionIsolation || inputs.isolation_evidence.length), 'missing_isolation_evidence');
   const refKeys = ['task_id', 'reviewer_id', 'path', 'sha256'];
   for (const ref of [...inputs.reviews, ...inputs.isolation_evidence]) {
     assertKeys(ref, refKeys, 'invalid_finalize_ref');
@@ -472,6 +473,7 @@ function validateInputs(root, experimentRef, inputs) {
 
 export function finalizeExperiment(root, experimentRef, runDir, inputsRef, outDir) {
   const experiment = experimentRef.experiment;
+  const sessionIsolation = experiment.evaluation.isolation.mode === 'session';
   const inputsBytes = readInside(root, inputsRef);
   const inputs = validateInputs(root, experimentRef, json(inputsBytes));
   const finalOut = resolveInside(root, outDir, 'output_path_escape');
@@ -485,7 +487,9 @@ export function finalizeExperiment(root, experimentRef, runDir, inputsRef, outDi
   const reviewRefs = inputs.reviews.map(ref => `${ref.task_id}|${ref.reviewer_id}`);
   need(JSON.stringify([...reviewRefs].sort()) === JSON.stringify([...expectedPairs].sort()), 'review_coverage_mismatch');
   const evidenceRefs = inputs.isolation_evidence.map(ref => `${ref.task_id}|${ref.reviewer_id}`);
-  need(JSON.stringify([...evidenceRefs].sort()) === JSON.stringify([...expectedPairs].sort()), 'isolation_evidence_coverage_mismatch');
+  if (!sessionIsolation || inputs.isolation_evidence.length) {
+    need(JSON.stringify([...evidenceRefs].sort()) === JSON.stringify([...expectedPairs].sort()), 'isolation_evidence_coverage_mismatch');
+  }
   need(new Set(reviewRefs).size === reviewRefs.length, 'duplicate_review_ref');
   need(new Set(evidenceRefs).size === evidenceRefs.length, 'duplicate_isolation_ref');
 
@@ -534,9 +538,11 @@ export function finalizeExperiment(root, experimentRef, runDir, inputsRef, outDi
         unlock
       });
       const probeRef = inputs.isolation_evidence.find(r => r.task_id === task.id && r.reviewer_id === reviewerId);
-      const probe = json(readInside(root, probeRef.path));
-      const probeSummary = validateProbe(probe, { requireActual: experiment.authorization.model_calls_authorized });
-      probes.push({ ...probeSummary, task_id: task.id, reviewer_id: reviewerId, path: probeRef.path, sha256: probeRef.sha256 });
+      if (probeRef) {
+        const probe = json(readInside(root, probeRef.path));
+        const probeSummary = validateProbe(probe, { requireActual: experiment.authorization.model_calls_authorized });
+        probes.push({ ...probeSummary, task_id: task.id, reviewer_id: reviewerId, path: probeRef.path, sha256: probeRef.sha256 });
+      }
     }
   }
 
@@ -549,8 +555,18 @@ export function finalizeExperiment(root, experimentRef, runDir, inputsRef, outDi
     schema_version: VERIFICATION_SCHEMA,
     experiment_id: experiment.experiment_id,
     created_at: isoNow(),
-    isolation: {
+    isolation: probes.length === 0 ? {
+      verdict: 'not_run',
+      claim: 'not_claimed',
+      scope: 'session_level_procedural_isolation_not_technically_verified',
+      synthetic: null,
+      identity_separation: null,
+      network_isolated: null,
+      probes: 0,
+      checks_passed: []
+    } : {
       verdict: 'passed',
+      claim: 'technically_probed',
       scope: probes.every(p => p.synthetic) ? 'synthetic_fixture_plus_real_os_probe' : 'operator_probe',
       synthetic: probes.every(p => p.synthetic),
       identity_separation: probes.every(p => p.identity_separation),
@@ -574,6 +590,7 @@ export function finalizeExperiment(root, experimentRef, runDir, inputsRef, outDi
   };
   const limitations = [
     '程序校验只验证声明、覆盖、锚点、哈希和比较组合，不能证明评价者真的逐段阅读。',
+    ...(probes.length === 0 ? ['未执行技术隔离探针；流程级独立会话声明不等于 OS/网络隔离通过（not_claimed）。'] : []),
     '模型评价不等于真实读者体验或专业人工审定；单章、单模型、单次生成及主观性限制外推。',
     '未提供可靠真值时不声称审校召回率；未提供运行计量时不估造 token、费用或耗时。',
     ...experiment.evaluation.reviewers.flatMap(reviewer => reviewer.limitations),
@@ -584,6 +601,7 @@ export function finalizeExperiment(root, experimentRef, runDir, inputsRef, outDi
   if (costs.source === 'unknown') unknowns.push('costs');
   if (!changes) unknowns.push('draft_final_changes');
   if (!experiment.fixed_conditions.model.id) unknowns.push('model_identity');
+  if (probes.length === 0) unknowns.push('technical_isolation');
   const result = {
     schema_version: RESULT_SCHEMA,
     experiment_id: experiment.experiment_id,
