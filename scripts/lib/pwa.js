@@ -25,7 +25,7 @@ const SHELL_FILES = [
   'assets/style.css',
   'assets/catalog.js',
   'assets/reader.js',
-  'assets/favicon.svg',
+  'assets/favicon.ico',
   'assets/icon-192.png',
   'assets/icon-512.png',
   'assets/icon-maskable-512.png',

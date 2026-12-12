@@ -148,7 +148,8 @@ function layout({ title, content, reader = false }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(CONFIG.siteTagline)}">
-<link rel="icon" href="${asset('assets/favicon.svg')}" type="image/svg+xml">
+<!-- 标签页图标:一个 ICO 里装了 16–256 共七种尺寸,浏览器自己挑;地址带版本号,换了图标能及时更新 -->
+<link rel="icon" href="${asset('assets/favicon.ico')}" sizes="any">
 <link rel="manifest" href="${u('manifest.json')}">
 <meta name="theme-color" content="${PAPER}">
 <link rel="apple-touch-icon" href="${u('assets/apple-touch-icon.png')}">
