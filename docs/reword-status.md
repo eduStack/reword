@@ -26,7 +26,7 @@
 - MCW-01 专项研究（MCW-A accepted / B0 纳入 P01-B 待具体授权 / C deferred）：负责人集中接受 A–D；[专项 §7](translation/experiments/translation-lab/MCW-01.md)、[论文计划 v0.5 §10](translation/experiments/translation-lab/paper-driven-experiments-v0.5.md) 生效。RQ1/RQ4、Paper B；复用共同初稿与严格可比资产，能力感知型路线融入 P01-B/P02/P03/P07/P08；MCW-C 暂缓，B1 仅条件扩展。未批准具体样本、模型或运行；不改 PS-01、正式 Guide/Skill、质量门禁或出版。
 - MCW-01-FB01：全书中文及47段双语抽样均平局，已核验解盲并限定研究收尾；支持本书网页端完整翻译可行性，保留单书、同模型家族、预览及流程混杂等限制。详 [FB01-SUMMARY](translation/experiments/translation-lab/FB01-SUMMARY.md)。comparison_completed_limited / private_archive_registration_pending，不新增实验，私有长期归档待核验。
 - 网页执行配置 Web Profile v0.1：负责人同意新增 [候选配置](translation/web-workflow.md)，基于 FB01 与现行 V3.2；文件化恢复、滚动章节组质量闭环、集中独立审校及低人工交接。candidate / awaiting production validation；未启用 main、未授权新作品或模型运行，长篇及实际自动交接待验证。
-- WEB-LONG-01：中长篇网页翻译与持续上下文 [未来实验提案](translation/experiments/translation-lab/WEB-LONG-01.md)，负责人批准归档；W1 中篇5–8万词滚动章节组、W2 长篇15–25万词分卷及四层上下文，优先嵌入获准正常生产，关联 P02/P09，不新增 P 编号。proposed / deferred / awaiting specific authorization；不改变 Web Profile v0.1 或研究优先级，未启动运行。
+- WEB-LONG-01：中长篇翻译与持续上下文 [未来实验提案](translation/experiments/translation-lab/WEB-LONG-01.md)（§8 跨执行端扩展），保留 W1 中篇5–8万词、W2 长篇15–25万词及网页验证目的；T3/Web 共享四层上下文、滚动质量闭环、逻辑分卷与可替换恢复，优先嵌入获准正常生产，跨端接续按需另行具体授权。成果反哺统一 Guide/Skill 及各执行配置；关联 P02/P09，不新增 P 编号。proposed / deferred / awaiting specific authorization；不改变 Web Profile v0.1、正式基线或研究优先级，未启动运行。
 - 当前研究待办：TL-B04 集中研究评审；P00/P04/P05 [评价可信度综合研究方案 v1.0](translation/experiments/translation-lab/evaluation-reliability-plan-v1.0.md) 已准备，初步核验文献及访问条件；外部标签尚未取得，具体契约、合法样本及运行权限交 E 会话准备并按批次另行批准。不以 RAM-01 技术交付替代评价有效性验证；不自动启动实验、修改生产指南或提出正式论文结论。
 - 研究证据查找：[实验指南](translation/experiment-guide.md)、[决策](translation/experiments/translation-lab/decisions.md)、[历史研究参考](translation/research-references.md)。论文计划与研究协议为现行研究规划；具体运行以获准任务契约为准。
 
@@ -42,7 +42,7 @@
 | WCS-01 | 限定验收完成 / 正式启用 / 专项收尾 | [WCS-01 §10](translation/experiments/translation-lab/WCS-01.md)，PR #11/#14 已合并，#12 获准核验后关闭；不追加专项 |
 | MCW-01 | MCW-A 第一轮研究接受收尾 / B0 合入 P01-B 待具体授权 / C 暂缓 | [专项 §7](translation/experiments/translation-lab/MCW-01.md)，[路线 §10](translation/experiments/translation-lab/paper-driven-experiments-v0.5.md)；R01 承接后续具体契约；未运行模型、未改生产 |
 | MCW-01-FB01 | comparison_completed_limited / private_archive_registration_pending | [SUMMARY](translation/experiments/translation-lab/FB01-SUMMARY.md)，两阶段平局，限定完成；仅私有长期归档待核验 |
-| WEB-LONG-01 | proposed / deferred / awaiting specific authorization | [未来实验方案](translation/experiments/translation-lab/WEB-LONG-01.md)，W1 后按证据及独立授权决定 W2；尚无选书、运行或正式采纳授权 |
+| WEB-LONG-01 | proposed / deferred / awaiting specific authorization | [未来实验方案及 §8 跨端扩展](translation/experiments/translation-lab/WEB-LONG-01.md)，W1 后按证据及独立授权决定 W2；Web/T3 共同机制与条件性接续，不重复翻译；尚无选书、运行或正式采纳授权 |
 | P00/P04/P05 | prepared / 待具体批次授权 | [综合研究方案 v1.0](translation/experiments/translation-lab/evaluation-reliability-plan-v1.0.md)，外部许可与实际样本待核验，尚未启动 |
 
 新 E 会话按任务 ID 定向读取固定契约、适用规范和证据；新增任务按实际授权/交付更新本表，不把每个子步骤写成总状态。
