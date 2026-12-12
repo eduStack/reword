@@ -25,6 +25,7 @@
 - PS-01 研究准备：R01 已保存 [观察、样本与 U01 设计](translation/experiments/translation-lab/PS-01.md) §8；现行 PS-01 §16/#13 已接受 A/B 及暂定样本、授权全书正式翻译，U01 off，无额外受控 A/B；生产中自然积累质量证据，不强制计量或声称独立作品级留出。
 - MCW-01 专项研究（MCW-A accepted / B0 纳入 P01-B 待具体授权 / C deferred）：负责人集中接受 A–D；[专项 §7](translation/experiments/translation-lab/MCW-01.md)、[论文计划 v0.5 §10](translation/experiments/translation-lab/paper-driven-experiments-v0.5.md) 生效。RQ1/RQ4、Paper B；复用共同初稿与严格可比资产，能力感知型路线融入 P01-B/P02/P03/P07/P08；MCW-C 暂缓，B1 仅条件扩展。未批准具体样本、模型或运行；不改 PS-01、正式 Guide/Skill、质量门禁或出版。
 - MCW-01-FB01：全书中文及47段双语抽样均平局，已核验解盲并限定研究收尾；支持本书网页端完整翻译可行性，保留单书、同模型家族、预览及流程混杂等限制。详 [FB01-SUMMARY](translation/experiments/translation-lab/FB01-SUMMARY.md)。comparison_completed_limited / private_archive_registration_pending，不新增实验，私有长期归档待核验。
+- 网页执行配置 Web Profile v0.1：负责人同意新增 [候选配置](translation/web-workflow.md)，基于 FB01 与现行 V3.2；文件化恢复、滚动章节组质量闭环、集中独立审校及低人工交接。candidate / awaiting production validation；未启用 main、未授权新作品或模型运行，长篇及实际自动交接待验证。
 - 当前研究待办：TL-B04 集中研究评审；P00/P04/P05 [评价可信度综合研究方案 v1.0](translation/experiments/translation-lab/evaluation-reliability-plan-v1.0.md) 已准备，初步核验文献及访问条件；外部标签尚未取得，具体契约、合法样本及运行权限交 E 会话准备并按批次另行批准。不以 RAM-01 技术交付替代评价有效性验证；不自动启动实验、修改生产指南或提出正式论文结论。
 - 研究证据查找：[实验指南](translation/experiment-guide.md)、[决策](translation/experiments/translation-lab/decisions.md)、[历史研究参考](translation/research-references.md)。论文计划与研究协议为现行研究规划；具体运行以获准任务契约为准。
 
