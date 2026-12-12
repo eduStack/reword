@@ -1,0 +1,945 @@
+{
+  "schema_version": "reword-result/1.0",
+  "experiment_id": "TL-B01-SYNTHETIC-EXAMPLE",
+  "status": "finalized",
+  "experiment": {
+    "hypothesis": "Synthetic mechanism comparison only.",
+    "purpose": "Synthetic fixture for TL-B01 engineering tests.",
+    "source": {
+      "work_id": "synthetic-1400",
+      "first_id": "p000000",
+      "last_id": "p000003",
+      "paragraph_count": 4,
+      "source_sha256": "4d5fb921c099f53d114bdfd26eb065db3da53aaa2c7201b77b555c69a6052494"
+    },
+    "variants": [
+      {
+        "id": "A",
+        "role": "baseline",
+        "description": "synthetic variant A",
+        "mechanism": {
+          "context": "standard",
+          "review": "dual",
+          "edit": "active"
+        }
+      },
+      {
+        "id": "B",
+        "role": "variant",
+        "description": "synthetic variant B",
+        "mechanism": {
+          "context": "enhanced",
+          "review": "dual",
+          "edit": "active"
+        }
+      },
+      {
+        "id": "C",
+        "role": "variant",
+        "description": "synthetic variant C",
+        "mechanism": {
+          "context": "standard",
+          "review": "combined",
+          "edit": "active"
+        }
+      },
+      {
+        "id": "D",
+        "role": "variant",
+        "description": "synthetic variant D",
+        "mechanism": {
+          "context": "standard",
+          "review": "dual",
+          "edit": "findings_only"
+        }
+      }
+    ],
+    "fixed_conditions": {
+      "guide_version": "V3.0-synthetic",
+      "skill_version": "v0.4-synthetic",
+      "kb_version": "kb-synthetic",
+      "prompt_version": "prompt-synthetic",
+      "language_pair": "en-zh",
+      "model": {
+        "id": null,
+        "route": null,
+        "reasoning": null,
+        "unknown_fields": [
+          "id",
+          "route",
+          "reasoning"
+        ]
+      },
+      "slicing": "synthetic four-paragraph slice"
+    },
+    "tasks": [
+      {
+        "id": "drafts",
+        "phase": "draft",
+        "candidate_ids": [
+          "S",
+          "T"
+        ],
+        "expected_comparisons": 1,
+        "reviewers": 1
+      },
+      {
+        "id": "finals",
+        "phase": "final",
+        "candidate_ids": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "expected_comparisons": 6,
+        "reviewers": 2
+      }
+    ],
+    "authorization": {
+      "implementation_approved": true,
+      "run_approved": false,
+      "model_calls_authorized": false
+    }
+  },
+  "verification": {
+    "schema_version": "reword-verification/1.0",
+    "experiment_id": "TL-B01-SYNTHETIC-EXAMPLE",
+    "created_at": "2026-12-11T05:26:36.215Z",
+    "isolation": {
+      "verdict": "passed",
+      "scope": "synthetic_fixture_plus_real_os_probe",
+      "synthetic": true,
+      "identity_separation": true,
+      "network_isolated": true,
+      "probes": 3,
+      "checks_passed": [
+        "git_history_denied",
+        "management_mapping_denied",
+        "network_no_external_interface",
+        "parent_env_denied",
+        "report_write",
+        "secret_list_denied",
+        "secret_source_denied",
+        "stage_read",
+        "stage_read_only"
+      ]
+    },
+    "reviews": {
+      "expected": 3,
+      "validated": 3,
+      "reviewer_count": 2
+    },
+    "unblinding": {
+      "mapping_verified": true,
+      "one_to_one": true,
+      "seed_recomputed": true,
+      "package_hashes_verified": true
+    },
+    "model_calls": {
+      "authorized": false,
+      "calls_made_by_scripts": 0,
+      "note": "These scripts make no model calls and no external network requests. Actual model execution is outside this batch."
+    },
+    "contract_scope": "Programmatic validation of declared contracts and evidence only; it does not prove cognitive depth, semantic correctness or professional acceptance."
+  },
+  "coverage": {
+    "tasks": 2,
+    "candidates": 6,
+    "failed_candidates": 0,
+    "reviews": 3,
+    "comparisons": 7,
+    "reviewer_count": 2
+  },
+  "tasks": [
+    {
+      "task_id": "drafts",
+      "phase": "draft",
+      "candidate_ids": [
+        "S",
+        "T"
+      ],
+      "reviewer_count": 1,
+      "candidates": [
+        {
+          "candidate_id": "S",
+          "errors": {
+            "total": 0,
+            "Critical": 0,
+            "Major": 0,
+            "Minor": 0,
+            "by_category": {}
+          },
+          "possible_issues": 0,
+          "valid_alternatives": 0,
+          "preferences": 0,
+          "dimensions": {
+            "fidelity": {
+              "n": 1,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "by_reviewer": {
+                "reviewer_1": 3
+              }
+            },
+            "completeness": {
+              "n": 1,
+              "median": 4,
+              "min": 4,
+              "max": 4,
+              "by_reviewer": {
+                "reviewer_1": 4
+              }
+            },
+            "literary_quality": {
+              "n": 1,
+              "median": 5,
+              "min": 5,
+              "max": 5,
+              "by_reviewer": {
+                "reviewer_1": 5
+              }
+            },
+            "author_voice": {
+              "n": 1,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "by_reviewer": {
+                "reviewer_1": 3
+              }
+            },
+            "character_voice": {
+              "n": 1,
+              "median": 4,
+              "min": 4,
+              "max": 4,
+              "by_reviewer": {
+                "reviewer_1": 4
+              }
+            },
+            "narrative_rhythm": {
+              "n": 1,
+              "median": 5,
+              "min": 5,
+              "max": 5,
+              "by_reviewer": {
+                "reviewer_1": 5
+              }
+            },
+            "chapter_coherence": {
+              "n": 1,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "by_reviewer": {
+                "reviewer_1": 3
+              }
+            }
+          },
+          "cross_reviewer_confirmed_root_causes": 0,
+          "single_reviewer_root_causes": 0,
+          "reviewer_error_counts": {},
+          "root_causes": []
+        },
+        {
+          "candidate_id": "T",
+          "errors": {
+            "total": 1,
+            "Critical": 0,
+            "Major": 1,
+            "Minor": 0,
+            "by_category": {
+              "fidelity": 1
+            }
+          },
+          "possible_issues": 0,
+          "valid_alternatives": 0,
+          "preferences": 0,
+          "dimensions": {
+            "fidelity": {
+              "n": 1,
+              "median": 4,
+              "min": 4,
+              "max": 4,
+              "by_reviewer": {
+                "reviewer_1": 4
+              }
+            },
+            "completeness": {
+              "n": 1,
+              "median": 5,
+              "min": 5,
+              "max": 5,
+              "by_reviewer": {
+                "reviewer_1": 5
+              }
+            },
+            "literary_quality": {
+              "n": 1,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "by_reviewer": {
+                "reviewer_1": 3
+              }
+            },
+            "author_voice": {
+              "n": 1,
+              "median": 4,
+              "min": 4,
+              "max": 4,
+              "by_reviewer": {
+                "reviewer_1": 4
+              }
+            },
+            "character_voice": {
+              "n": 1,
+              "median": 5,
+              "min": 5,
+              "max": 5,
+              "by_reviewer": {
+                "reviewer_1": 5
+              }
+            },
+            "narrative_rhythm": {
+              "n": 1,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "by_reviewer": {
+                "reviewer_1": 3
+              }
+            },
+            "chapter_coherence": {
+              "n": 1,
+              "median": 4,
+              "min": 4,
+              "max": 4,
+              "by_reviewer": {
+                "reviewer_1": 4
+              }
+            }
+          },
+          "cross_reviewer_confirmed_root_causes": 0,
+          "single_reviewer_root_causes": 1,
+          "reviewer_error_counts": {
+            "reviewer_1": 1
+          },
+          "root_causes": [
+            {
+              "reviewer": "reviewer_1",
+              "root_cause_key": "rc_e751d6e42fc3",
+              "paragraph_ids": [
+                "p000000"
+              ],
+              "severity": "Major",
+              "category": "fidelity"
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "pair": [
+            "S",
+            "T"
+          ],
+          "outcomes": {
+            "S": 0,
+            "T": 0
+          },
+          "tie": 1,
+          "insufficient_evidence": 0,
+          "votes": [
+            {
+              "reviewer": "reviewer_1",
+              "preference": "tie"
+            }
+          ],
+          "outcomes_text": "none",
+          "disagreement": false
+        }
+      ]
+    },
+    {
+      "task_id": "finals",
+      "phase": "final",
+      "candidate_ids": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "reviewer_count": 2,
+      "candidates": [
+        {
+          "candidate_id": "A",
+          "errors": {
+            "total": 0,
+            "Critical": 0,
+            "Major": 0,
+            "Minor": 0,
+            "by_category": {}
+          },
+          "possible_issues": 0,
+          "valid_alternatives": 0,
+          "preferences": 0,
+          "dimensions": {
+            "fidelity": {
+              "n": 2,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "by_reviewer": {
+                "reviewer_1": 3,
+                "reviewer_2": 3
+              }
+            },
+            "completeness": {
+              "n": 2,
+              "median": 4,
+              "min": 4,
+              "max": 4,
+              "by_reviewer": {
+                "reviewer_1": 4,
+                "reviewer_2": 4
+              }
+            },
+            "literary_quality": {
+              "n": 2,
+              "median": 5,
+              "min": 5,
+              "max": 5,
+              "by_reviewer": {
+                "reviewer_1": 5,
+                "reviewer_2": 5
+              }
+            },
+            "author_voice": {
+              "n": 2,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "by_reviewer": {
+                "reviewer_1": 3,
+                "reviewer_2": 3
+              }
+            },
+            "character_voice": {
+              "n": 2,
+              "median": 4,
+              "min": 4,
+              "max": 4,
+              "by_reviewer": {
+                "reviewer_1": 4,
+                "reviewer_2": 4
+              }
+            },
+            "narrative_rhythm": {
+              "n": 2,
+              "median": 5,
+              "min": 5,
+              "max": 5,
+              "by_reviewer": {
+                "reviewer_1": 5,
+                "reviewer_2": 5
+              }
+            },
+            "chapter_coherence": {
+              "n": 2,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "by_reviewer": {
+                "reviewer_1": 3,
+                "reviewer_2": 3
+              }
+            }
+          },
+          "cross_reviewer_confirmed_root_causes": 0,
+          "single_reviewer_root_causes": 0,
+          "reviewer_error_counts": {},
+          "root_causes": []
+        },
+        {
+          "candidate_id": "B",
+          "errors": {
+            "total": 0,
+            "Critical": 0,
+            "Major": 0,
+            "Minor": 0,
+            "by_category": {}
+          },
+          "possible_issues": 0,
+          "valid_alternatives": 0,
+          "preferences": 1,
+          "dimensions": {
+            "fidelity": {
+              "n": 2,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "by_reviewer": {
+                "reviewer_1": 3,
+                "reviewer_2": 3
+              }
+            },
+            "completeness": {
+              "n": 2,
+              "median": 4,
+              "min": 4,
+              "max": 4,
+              "by_reviewer": {
+                "reviewer_1": 4,
+                "reviewer_2": 4
+              }
+            },
+            "literary_quality": {
+              "n": 2,
+              "median": 5,
+              "min": 5,
+              "max": 5,
+              "by_reviewer": {
+                "reviewer_1": 5,
+                "reviewer_2": 5
+              }
+            },
+            "author_voice": {
+              "n": 2,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "by_reviewer": {
+                "reviewer_1": 3,
+                "reviewer_2": 3
+              }
+            },
+            "character_voice": {
+              "n": 2,
+              "median": 4,
+              "min": 4,
+              "max": 4,
+              "by_reviewer": {
+                "reviewer_1": 4,
+                "reviewer_2": 4
+              }
+            },
+            "narrative_rhythm": {
+              "n": 2,
+              "median": 5,
+              "min": 5,
+              "max": 5,
+              "by_reviewer": {
+                "reviewer_1": 5,
+                "reviewer_2": 5
+              }
+            },
+            "chapter_coherence": {
+              "n": 2,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "by_reviewer": {
+                "reviewer_1": 3,
+                "reviewer_2": 3
+              }
+            }
+          },
+          "cross_reviewer_confirmed_root_causes": 0,
+          "single_reviewer_root_causes": 0,
+          "reviewer_error_counts": {},
+          "root_causes": []
+        },
+        {
+          "candidate_id": "C",
+          "errors": {
+            "total": 0,
+            "Critical": 0,
+            "Major": 0,
+            "Minor": 0,
+            "by_category": {}
+          },
+          "possible_issues": 0,
+          "valid_alternatives": 0,
+          "preferences": 0,
+          "dimensions": {
+            "fidelity": {
+              "n": 2,
+              "median": 5,
+              "min": 5,
+              "max": 5,
+              "by_reviewer": {
+                "reviewer_1": 5,
+                "reviewer_2": 5
+              }
+            },
+            "completeness": {
+              "n": 2,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "by_reviewer": {
+                "reviewer_1": 3,
+                "reviewer_2": 3
+              }
+            },
+            "literary_quality": {
+              "n": 2,
+              "median": 4,
+              "min": 4,
+              "max": 4,
+              "by_reviewer": {
+                "reviewer_1": 4,
+                "reviewer_2": 4
+              }
+            },
+            "author_voice": {
+              "n": 2,
+              "median": 5,
+              "min": 5,
+              "max": 5,
+              "by_reviewer": {
+                "reviewer_1": 5,
+                "reviewer_2": 5
+              }
+            },
+            "character_voice": {
+              "n": 2,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "by_reviewer": {
+                "reviewer_1": 3,
+                "reviewer_2": 3
+              }
+            },
+            "narrative_rhythm": {
+              "n": 2,
+              "median": 4,
+              "min": 4,
+              "max": 4,
+              "by_reviewer": {
+                "reviewer_1": 4,
+                "reviewer_2": 4
+              }
+            },
+            "chapter_coherence": {
+              "n": 2,
+              "median": 5,
+              "min": 5,
+              "max": 5,
+              "by_reviewer": {
+                "reviewer_1": 5,
+                "reviewer_2": 5
+              }
+            }
+          },
+          "cross_reviewer_confirmed_root_causes": 0,
+          "single_reviewer_root_causes": 0,
+          "reviewer_error_counts": {},
+          "root_causes": []
+        },
+        {
+          "candidate_id": "D",
+          "errors": {
+            "total": 2,
+            "Critical": 0,
+            "Major": 2,
+            "Minor": 0,
+            "by_category": {
+              "fidelity": 2
+            }
+          },
+          "possible_issues": 0,
+          "valid_alternatives": 0,
+          "preferences": 0,
+          "dimensions": {
+            "fidelity": {
+              "n": 2,
+              "median": 4,
+              "min": 4,
+              "max": 4,
+              "by_reviewer": {
+                "reviewer_1": 4,
+                "reviewer_2": 4
+              }
+            },
+            "completeness": {
+              "n": 2,
+              "median": 5,
+              "min": 5,
+              "max": 5,
+              "by_reviewer": {
+                "reviewer_1": 5,
+                "reviewer_2": 5
+              }
+            },
+            "literary_quality": {
+              "n": 2,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "by_reviewer": {
+                "reviewer_1": 3,
+                "reviewer_2": 3
+              }
+            },
+            "author_voice": {
+              "n": 2,
+              "median": 4,
+              "min": 4,
+              "max": 4,
+              "by_reviewer": {
+                "reviewer_1": 4,
+                "reviewer_2": 4
+              }
+            },
+            "character_voice": {
+              "n": 2,
+              "median": 5,
+              "min": 5,
+              "max": 5,
+              "by_reviewer": {
+                "reviewer_1": 5,
+                "reviewer_2": 5
+              }
+            },
+            "narrative_rhythm": {
+              "n": 2,
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "by_reviewer": {
+                "reviewer_1": 3,
+                "reviewer_2": 3
+              }
+            },
+            "chapter_coherence": {
+              "n": 2,
+              "median": 4,
+              "min": 4,
+              "max": 4,
+              "by_reviewer": {
+                "reviewer_1": 4,
+                "reviewer_2": 4
+              }
+            }
+          },
+          "cross_reviewer_confirmed_root_causes": 0,
+          "single_reviewer_root_causes": 2,
+          "reviewer_error_counts": {
+            "reviewer_1": 1,
+            "reviewer_2": 1
+          },
+          "root_causes": [
+            {
+              "reviewer": "reviewer_1",
+              "root_cause_key": "rc_390e280bd268",
+              "paragraph_ids": [
+                "p000000"
+              ],
+              "severity": "Major",
+              "category": "fidelity"
+            },
+            {
+              "reviewer": "reviewer_2",
+              "root_cause_key": "rc_cafd5a4f9f9a",
+              "paragraph_ids": [
+                "p000000"
+              ],
+              "severity": "Major",
+              "category": "fidelity"
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "pair": [
+            "B",
+            "D"
+          ],
+          "outcomes": {
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0
+          },
+          "tie": 0,
+          "insufficient_evidence": 2,
+          "votes": [
+            {
+              "reviewer": "reviewer_1",
+              "preference": "insufficient_evidence"
+            },
+            {
+              "reviewer": "reviewer_2",
+              "preference": "insufficient_evidence"
+            }
+          ],
+          "outcomes_text": "none",
+          "disagreement": false
+        },
+        {
+          "pair": [
+            "B",
+            "C"
+          ],
+          "outcomes": {
+            "A": 0,
+            "B": 1,
+            "C": 1,
+            "D": 0
+          },
+          "tie": 0,
+          "insufficient_evidence": 0,
+          "votes": [
+            {
+              "reviewer": "reviewer_1",
+              "preference": "C"
+            },
+            {
+              "reviewer": "reviewer_2",
+              "preference": "B"
+            }
+          ],
+          "outcomes_text": "B:1,C:1",
+          "disagreement": true
+        },
+        {
+          "pair": [
+            "A",
+            "B"
+          ],
+          "outcomes": {
+            "A": 1,
+            "B": 1,
+            "C": 0,
+            "D": 0
+          },
+          "tie": 0,
+          "insufficient_evidence": 0,
+          "votes": [
+            {
+              "reviewer": "reviewer_1",
+              "preference": "B"
+            },
+            {
+              "reviewer": "reviewer_2",
+              "preference": "A"
+            }
+          ],
+          "outcomes_text": "A:1,B:1",
+          "disagreement": true
+        },
+        {
+          "pair": [
+            "C",
+            "D"
+          ],
+          "outcomes": {
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0
+          },
+          "tie": 2,
+          "insufficient_evidence": 0,
+          "votes": [
+            {
+              "reviewer": "reviewer_1",
+              "preference": "tie"
+            },
+            {
+              "reviewer": "reviewer_2",
+              "preference": "tie"
+            }
+          ],
+          "outcomes_text": "none",
+          "disagreement": false
+        },
+        {
+          "pair": [
+            "A",
+            "D"
+          ],
+          "outcomes": {
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0
+          },
+          "tie": 0,
+          "insufficient_evidence": 2,
+          "votes": [
+            {
+              "reviewer": "reviewer_1",
+              "preference": "insufficient_evidence"
+            },
+            {
+              "reviewer": "reviewer_2",
+              "preference": "insufficient_evidence"
+            }
+          ],
+          "outcomes_text": "none",
+          "disagreement": false
+        },
+        {
+          "pair": [
+            "A",
+            "C"
+          ],
+          "outcomes": {
+            "A": 1,
+            "B": 0,
+            "C": 1,
+            "D": 0
+          },
+          "tie": 0,
+          "insufficient_evidence": 0,
+          "votes": [
+            {
+              "reviewer": "reviewer_1",
+              "preference": "A"
+            },
+            {
+              "reviewer": "reviewer_2",
+              "preference": "C"
+            }
+          ],
+          "outcomes_text": "A:1,C:1",
+          "disagreement": true
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "costs": {
+    "source": "unknown",
+    "calls_total": null,
+    "calls_completed": null,
+    "calls_failed": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "cost": null,
+    "currency": null,
+    "duration_ms": null,
+    "note": "No run metrics were supplied; values are not estimated."
+  },
+  "changes": null,
+  "limitations": [
+    "程序校验只验证声明、覆盖、锚点、哈希和比较组合，不能证明评价者真的逐段阅读。",
+    "模型评价不等于真实读者体验或专业人工审定；单章、单模型、单次生成及主观性限制外推。",
+    "未提供可靠真值时不声称审校召回率；未提供运行计量时不估造 token、费用或耗时。",
+    "synthetic reviewer fixture"
+  ],
+  "unknowns": [
+    "costs",
+    "draft_final_changes",
+    "model_identity"
+  ],
+  "no_forced_winner": true,
+  "scope": "Single-batch, single-model mechanism evidence only; no production change, publication, or professional human acceptance is claimed."
+}

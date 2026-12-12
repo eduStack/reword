@@ -1,0 +1,287 @@
+{
+  "schema_version": "reword-experiment/1.0",
+  "experiment_id": "TL-B01-SYNTHETIC-EXAMPLE",
+  "status": "prepared",
+  "purpose": "Synthetic fixture for TL-B01 engineering tests.",
+  "authorization": {
+    "implementation_approved": true,
+    "run_approved": false,
+    "model_calls_authorized": false,
+    "approved_by": "synthetic-fixture",
+    "approved_at": "2026-12-11T08:00:00.000Z",
+    "scope": [
+      "synthetic"
+    ],
+    "notes": "No real model calls are authorized or made."
+  },
+  "hypothesis": "Synthetic mechanism comparison only.",
+  "source": {
+    "work_id": "synthetic-1400",
+    "path": "source.json",
+    "sha256": "4d5fb921c099f53d114bdfd26eb065db3da53aaa2c7201b77b555c69a6052494",
+    "first_id": "p000000",
+    "last_id": "p000003",
+    "paragraph_count": 4
+  },
+  "fixed_conditions": {
+    "guide_version": "V3.0-synthetic",
+    "skill_version": "v0.4-synthetic",
+    "kb_version": "kb-synthetic",
+    "prompt_version": "prompt-synthetic",
+    "language_pair": "en-zh",
+    "model": {
+      "id": null,
+      "route": null,
+      "reasoning": null,
+      "unknown_fields": [
+        "id",
+        "route",
+        "reasoning"
+      ]
+    },
+    "slicing": "synthetic four-paragraph slice",
+    "notes": "synthetic only"
+  },
+  "variants": [
+    {
+      "id": "A",
+      "role": "baseline",
+      "description": "synthetic variant A",
+      "mechanism": {
+        "context": "standard",
+        "review": "dual",
+        "edit": "active"
+      }
+    },
+    {
+      "id": "B",
+      "role": "variant",
+      "description": "synthetic variant B",
+      "mechanism": {
+        "context": "enhanced",
+        "review": "dual",
+        "edit": "active"
+      }
+    },
+    {
+      "id": "C",
+      "role": "variant",
+      "description": "synthetic variant C",
+      "mechanism": {
+        "context": "standard",
+        "review": "combined",
+        "edit": "active"
+      }
+    },
+    {
+      "id": "D",
+      "role": "variant",
+      "description": "synthetic variant D",
+      "mechanism": {
+        "context": "standard",
+        "review": "dual",
+        "edit": "findings_only"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "S",
+      "task_id": "drafts",
+      "variant_id": null,
+      "path": "S.json",
+      "sha256": "f39bf1aa49d353cdb0334fe9c4ac2004c50e66c25311d0e4f8ab0586a5802695",
+      "status": "ready",
+      "note": "synthetic candidate"
+    },
+    {
+      "id": "T",
+      "task_id": "drafts",
+      "variant_id": null,
+      "path": "T.json",
+      "sha256": "c9b64461b30c6497a608ba4adbe4d4f6e6b1ca9e1d132fb8c3db69139797f547",
+      "status": "ready",
+      "note": "synthetic candidate"
+    },
+    {
+      "id": "A",
+      "task_id": "finals",
+      "variant_id": "A",
+      "path": "A.json",
+      "sha256": "01c81a219ac510e60c4285979ba61c479f3972b6c243bf37232655fafc6a3305",
+      "status": "ready",
+      "note": "synthetic candidate"
+    },
+    {
+      "id": "B",
+      "task_id": "finals",
+      "variant_id": "B",
+      "path": "B.json",
+      "sha256": "710623033c1a18c94f80474ec10fe991c4ee66d692394a24dfb2c836fff84a91",
+      "status": "ready",
+      "note": "synthetic candidate"
+    },
+    {
+      "id": "C",
+      "task_id": "finals",
+      "variant_id": "C",
+      "path": "C.json",
+      "sha256": "21b7bbafee8c84cc2c6e08bf6b2b8d72cd213e1bb5880c7d7fc3b86471a8365f",
+      "status": "ready",
+      "note": "synthetic candidate"
+    },
+    {
+      "id": "D",
+      "task_id": "finals",
+      "variant_id": "D",
+      "path": "D.json",
+      "sha256": "e88eb499f12dc02ac3f2e9b1e852c62ba3ef234073f07186a587c9f55b62072a",
+      "status": "ready",
+      "note": "synthetic candidate"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "drafts",
+      "phase": "draft",
+      "candidate_ids": [
+        "S",
+        "T"
+      ],
+      "reviewers": [
+        "r1"
+      ],
+      "expected_comparisons": 1,
+      "dimensions": [
+        "fidelity",
+        "completeness",
+        "literary_quality",
+        "author_voice",
+        "character_voice",
+        "narrative_rhythm",
+        "chapter_coherence"
+      ],
+      "random_seed": "seed-drafts-0001",
+      "anonymous": true,
+      "note": "synthetic drafts"
+    },
+    {
+      "id": "finals",
+      "phase": "final",
+      "candidate_ids": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "reviewers": [
+        "r1",
+        "r2"
+      ],
+      "expected_comparisons": 6,
+      "dimensions": [
+        "fidelity",
+        "completeness",
+        "literary_quality",
+        "author_voice",
+        "character_voice",
+        "narrative_rhythm",
+        "chapter_coherence"
+      ],
+      "random_seed": "seed-finals-0001",
+      "anonymous": true,
+      "note": "synthetic finals"
+    }
+  ],
+  "evaluation": {
+    "phases": [
+      "chinese",
+      "bilingual"
+    ],
+    "dimensions": [
+      "fidelity",
+      "completeness",
+      "literary_quality",
+      "author_voice",
+      "character_voice",
+      "narrative_rhythm",
+      "chapter_coherence"
+    ],
+    "classifications": [
+      "error",
+      "possible_issue",
+      "valid_alternative",
+      "preference"
+    ],
+    "severities": [
+      "Critical",
+      "Major",
+      "Minor"
+    ],
+    "confidences": [
+      "high",
+      "medium",
+      "low"
+    ],
+    "reviewers": [
+      {
+        "id": "r1",
+        "kind": "independent_evaluator",
+        "model": null,
+        "separate_model_from_generator": null,
+        "same_model_disclosure": "synthetic fixture does not identify a reviewer model",
+        "limitations": [
+          "synthetic reviewer fixture"
+        ]
+      },
+      {
+        "id": "r2",
+        "kind": "independent_evaluator",
+        "model": null,
+        "separate_model_from_generator": null,
+        "same_model_disclosure": "synthetic fixture does not identify a reviewer model",
+        "limitations": [
+          "synthetic reviewer fixture"
+        ]
+      }
+    ],
+    "comparison_policy": {
+      "allow_tie": true,
+      "allow_insufficient_evidence": true
+    },
+    "isolation": {
+      "required": true,
+      "mode": "os_user",
+      "source_hidden_in_chinese_pass": true,
+      "management_mapping_hidden": true,
+      "reviewers_isolated": true,
+      "network_isolated": true,
+      "git_history_hidden": true
+    }
+  },
+  "execution": {
+    "models": [
+      {
+        "id": "m1",
+        "max_in_flight": 2
+      }
+    ],
+    "global_max_in_flight": 4,
+    "local_low_capability_models": false,
+    "in_flight": [],
+    "model_calls_authorized": false
+  },
+  "budget": {
+    "model_calls": 0,
+    "tokens": null,
+    "cost": null,
+    "currency": null,
+    "notes": "synthetic; no calls"
+  },
+  "stop_conditions": [
+    "synthetic stop condition"
+  ],
+  "failures": [],
+  "created_at": "2026-12-11T08:00:00.000Z",
+  "extensions": {}
+}
