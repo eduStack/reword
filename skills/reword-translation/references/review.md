@@ -1,6 +1,6 @@
 # 章节双视角独立审校接口
 
-默认两方独立审校，统一章级交付，不固定模型或并发，不默认多轮全文复审。各自覆盖全部目标 ID；分批保存实际覆盖及发现，缺口补审。中文只读中文及必要中文前文；双语直接对照底本和译文。各自与译者隔离、彼此隔离，不见对方发现、初译推理或其他译本。各自冻结报告后最终编辑合并发现并保留来源，原文裁决中文发现；诊断候选后置。记录实际限制，目录分离或同会话换角色不等于独立。
+默认两方独立审校，统一章级交付，不固定模型或并发，不默认多轮全文复审。各自覆盖全部目标 ID；分批保存实际覆盖及发现，缺口补审。中文只读中文及必要中文前文；双语直接对照底本和译文。各自与译者隔离、彼此隔离，不见对方发现、初译推理或其他译本。各自冻结报告后最终编辑合并发现并保留来源，原文裁决中文发现；诊断候选后置。默认独立会话、指定材料和明确提示词禁读约束；记录流程级隔离及实际限制，不默认 OS 权限、网络隔离或探针，不宣称技术强制。目录分离或同会话换角色不等于独立；实际污染保留证据并处理受影响结果。
 
 ## 审校包工具
 
@@ -14,7 +14,7 @@ prepare-review.mjs 接收 WORKSPACE、固定 SOURCE_JSON、DRAFT、FIRST_ID、LA
 
 汇总报告沿用 source_sha256、draft_sha256、coverage.chinese_ids/bilingual_ids/unreviewed_ids、reading_observations、findings、limitations，新增 review_mode: "dual"、independence.separate_review_contexts: true、independence.other_review_hidden_until_frozen: true、independence.source_hidden_in_chinese_pass: true、independence.separate_from_translator: true，并通过 reports.chinese / reports.bilingual（各为工作区相对 path、sha256）引用两份冻结角色报告。合并发现使用不冲突 ID，保留 origin（chinese/bilingual，可多项）和原发现 ID；同根因去重保留来源。实际覆盖一致、无缺口；Agent 汇总，不新增服务。程序检查哈希、角色、覆盖和声明，不证明真实隔离或阅读质量。
 
-无法默认隔离则暂停；经维护者明确授权可采用 V2.1 式独立综合审校（先固定中文观察再看原文，或如实记录阶段隔离限制），沿用旧汇总结构，review_mode: "combined"（旧报告可无此字段）。章 manifest 条目另载 review_mode: "combined" 与 review_authorization（具体授权引用）；不得冒称双视角、自检不得冒称独立。
+无法建立独立会话或实际污染无法在原授权内处理则暂停；经维护者明确授权可采用 V2.1 式独立综合审校（先固定中文观察再看原文，或如实记录阶段隔离限制），沿用旧汇总结构，review_mode: "combined"（旧报告可无此字段）。章 manifest 条目另载 review_mode: "combined" 与 review_authorization（具体授权引用）；不得冒称双视角、自检不得冒称独立。
 
 最终编辑阅读完整章及必要相邻语境，严格裁决全部有效发现及诊断候选，并主动发现有实质影响的遗漏问题；在现有裁决记录中以唯一 ID、origin=editor 及原文/译文锚点记录新增发现，不改写冻结审校报告或冒称独立审校发现。局部、段落或场景最小充分修订。场景修订仍保留原 ID，以各段完整冻结文本或唯一锚点生成精确补丁；全部受影响段落和接缝回归，重大、争议、场景及失败独立定向复核。无行动项不重写。
 
