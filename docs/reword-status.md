@@ -9,7 +9,7 @@
 - 管理：负责人指定当前会话接管 M 类项目总控（逻辑编号 M01，active）；后续可用“启动项目总控会话”恢复并接管同一职责，不依赖旧聊天。四类会话 M/R/E/P、持续检查点；执行使用 T3 Claude Code/Codex + 既有 Skill，不新建 Agent/平台。R01 已接管研究主线，E/P 活动会话状态待核验，不代为创建或启动。
 - 资产：R01–R05 已批准；RAM-01 已获负责人限定验收，专项工程建设结束，R01–R05 转入日常使用；执行侧报告五项 implemented，登记 13 项资产（9 registered、2 partial、2 observed）、737 个文件条目，完成 TL-B02/B03/B04 三项只读查询和独立入口验证，无新增模型调用。详见 [RAM-01-SUMMARY](translation/experiments/translation-lab/RAM-01-SUMMARY.md) @ 9fbcf0fac14f67bf4da08e4b01b410638a704c48。管理侧仅核验公开交付，未独立读取服务器；验收仅覆盖交付范围，不等于历史实验或生产验收；R06 仍排除，备份/灾备未验证。
 - WCS-01 生产与研究协作规范收敛专项：S01–S07 限定验收、正式启用，专项实施结束。[PR #11](https://github.com/eduStack/reword/pull/11) 已合并 main，[PR #14](https://github.com/eduStack/reword/pull/14) 已合并研究管理分支 @ cadf22666c99467b4bb6d71e56b80db9e95cd23a；[WCS-01 §9–10](translation/experiments/translation-lab/WCS-01.md) 保存交付、研究候选测试29 pass/1 skip/0 fail及收尾源码级28/28断言（非重跑Node集成套件）。[#12](https://github.com/eduStack/reword/issues/12) 获准核验后关闭。PR #7 保持草稿，不启动实际模型、实验或生产，不改变 #13 授权。
-- 当前待决策：TL-B04 研究验收；PV-01 revised 候选验收（如仍需）；P00/P04/P05 综合方案及 MCW-01 具体研究批次待授权；PS-01-C 已独立获准正式翻译（#13），全书集中交付后待最终验收及出版授权，U01 与嵌入式实验未授权。研究与生产并行，不因规范收尾阻塞获准生产，不因本入口自动启动任务。
+- 当前待决策：TL-B04 研究验收；PV-01 revised 候选验收（如仍需）；P00/P04/P05 综合方案及 P01-B/MCW-B0 具体研究批次待授权（MCW-A 已接受，MCW-C 暂缓）；PS-01-C 已独立获准正式翻译（#13），全书集中交付后待最终验收及出版授权，U01 与嵌入式实验未授权。研究与生产并行，不因规范收尾阻塞获准生产，不因本入口自动启动任务。
 - 依据：[研究规范 V1.4](translation/experiments/translation-lab/research-protocol-v1.4.md)、[资产协议 V1.1/RAM-01](translation/experiments/translation-lab/collaboration-asset-protocol-v1.1.md)、[研究决策](translation/experiments/translation-lab/decisions.md)。
 
 ## R · 研究主线
@@ -19,11 +19,11 @@
 - 双循环：负责人批准 RP01–RP04，见 Research Protocol V1.4 §4.4–4.8；常规获准生产沉淀自然产生的过程数据、Tuning Guide 问题分级反馈，研究级机制交 E；P00/P04/P05 与获准生产并行，P01/P02/P03 优先评估新作品嵌入式实验，独立验证、试点与正式采纳分离。生产版本阶段固定，实验与出版稿分开冻结；不自动启动或扩大授权。
 - 样本与复验：负责人批准 RS01–RS04，Research Protocol V1.4 §2.4–2.7、论文驱动计划 v0.5 §8。Development/Benchmark/Holdout 逻辑分类，固定同源对照、跨章/跨作品复验、部分交叉嵌入实验及独立生产验证；历史三部作品不直接视为作品级留出，第四部作品已选定，具体研究样本及留出章节尚未冻结。P00/P04/P05 复用合法已有资产，不新增翻译；不要求每部作品执行全部 P，不自动启动。
 - 证据驱动：负责人批准 RE01–RE05（Research Protocol V1.4 §2.8、论文驱动计划 v0.5 §9）；外部证据和历史资产先复用，按 Evidence Gap 只做必要适配，以论文启发方法和现行生产方法作公平对照；重点研究边际收益、交互及最小工作流，不机械复现论文。必要独立验证、权限与质量底线不削弱。
-- 下一阶段：TL-B04 集中评审；P00/P04/P05 评价校准优先（可与获准生产并行），P01-B 优先补独立审校边际收益；P01-A 最小粒度适配，P02-A/B、P03 按缺口与依赖准备。P07/P08 为核心优先方向，相关证据充分即可准备，不必等待无关单机制任务收尾。P09 独立跨作品及生产适用性验证保留，P06 延期。实际运行逐批授权；不自动启动。
+- 下一阶段：TL-B04 集中评审；P00/P04/P05 评价校准优先（可与获准生产并行），P01-B/MCW-B0 优先补独立审校边际收益（共同初稿最小对照，待具体授权）；P01-A 最小粒度适配，P02-A/B、P03 按缺口与依赖准备。P07/P08 为核心优先方向，相关证据充分即可准备，不必等待无关单机制任务收尾。P09 独立跨作品及生产适用性验证保留，P06 延期。实际运行逐批授权；不自动启动。
 - 当前探索性证据：E03 双视角审校、E07 主动全文编辑在 TL-B03 得到支持；E02 增强动态上下文未见净胜；常设 Voice 不支持。TL-B04 E05 文学功能分析呈正向信号（B 胜 A/C，B 仍有语义反转），E04 外部高难多候选未显示整章净收益。不是普适因果结论，TL-B04 仍待负责人研究验收。单模型/单评价者、尺度漂移、原证据未独立复核等限制保留。
 - 研究资产：已读取 [RAM-01 集中交付](translation/experiments/translation-lab/RAM-01-SUMMARY.md) @ `9fbcf0fac14f67bf4da08e4b01b410638a704c48`；执行侧报告 13 项登记、TL-B02/B03/B04 三次只读重算及独立入口验证成功，负责人已接受限定验收，专项工程收尾，R06 仍排除。后续经批准的 Analysis 可按 `exp:TL-B02-PV01-REPLAY`、`exp:TL-B03-GE-CH08`、`exp:TL-B04-GE-CH09` 定向查询原证据。RAM-Q01 重算支持 TL-B03 A 改 16 段（20 为文字笔误），公开 changes=null 为副本置空；RAM-Q02 保留 TL-B04 B 漏记 p000557 改动、p000569 Minor 语义反转及一次失败评价 token 缺口。上述是执行侧报告，不冒充独立服务器核验或研究验收；不重跑既有批次。
 - PS-01 研究准备：R01 已保存 [观察、样本与 U01 设计](translation/experiments/translation-lab/PS-01.md) §8；现行 PS-01 §16/#13 已接受 A/B 及暂定样本、授权全书正式翻译，U01 off，无额外受控 A/B；生产中自然积累质量证据，不强制计量或声称独立作品级留出。
-- MCW-01 专项研究（MCW-A 第一轮只读研究已交付 / B0 proposed）：负责人提出研究模型能力演进与翻译工作流重叠；[专项准备方案](translation/experiments/translation-lab/MCW-01.md) 已保存。RQ1/RQ4、Paper B；专项 §6 已交付文献/能力映射，建议 B0 与 P01-B 合并，待负责人/R01 评议；模型×工作流交互须专项明确授权。复用 P01-B/P03/P07/P08，不改既有路线、PS-01 或质量门禁，不启动模型。
+- MCW-01 专项研究（MCW-A accepted / B0 纳入 P01-B 待具体授权 / C deferred）：负责人集中接受 A–D；[专项 §7](translation/experiments/translation-lab/MCW-01.md)、[论文计划 v0.5 §10](translation/experiments/translation-lab/paper-driven-experiments-v0.5.md) 生效。RQ1/RQ4、Paper B；复用共同初稿与严格可比资产，能力感知型路线融入 P01-B/P02/P03/P07/P08；MCW-C 暂缓，B1 仅条件扩展。未批准具体样本、模型或运行；不改 PS-01、正式 Guide/Skill、质量门禁或出版。
 - 当前研究待办：TL-B04 集中研究评审；P00/P04/P05 [评价可信度综合研究方案 v1.0](translation/experiments/translation-lab/evaluation-reliability-plan-v1.0.md) 已准备，初步核验文献及访问条件；外部标签尚未取得，具体契约、合法样本及运行权限交 E 会话准备并按批次另行批准。不以 RAM-01 技术交付替代评价有效性验证；不自动启动实验、修改生产指南或提出正式论文结论。
 - 研究证据查找：[实验指南](translation/experiment-guide.md)、[决策](translation/experiments/translation-lab/decisions.md)、[历史研究参考](translation/research-references.md)。论文计划与研究协议为现行研究规划；具体运行以获准任务契约为准。
 
@@ -37,7 +37,7 @@
 | TL-B04 | finalized / 待负责人研究评审 | [交付](translation/experiments/translation-lab/TL-B04-delivery.md)，[摘要](translation/experiments/translation-lab/TL-B04-SUMMARY.md)，不自行重跑 |
 | RAM-01 | 限定验收完成 / 专项收尾 | [实际交付](translation/experiments/translation-lab/RAM-01-SUMMARY.md)，R01–R05 转入日常使用；不追加专项工程，不自动扩大权限或开展 R06 |
 | WCS-01 | 限定验收完成 / 正式启用 / 专项收尾 | [WCS-01 §10](translation/experiments/translation-lab/WCS-01.md)，PR #11/#14 已合并，#12 获准核验后关闭；不追加专项 |
-| MCW-01 | MCW-A 第一轮只读研究交付 / MCW-B0 proposed 未授权 | [专项 §6](translation/experiments/translation-lab/MCW-01.md#6-mcw-a--emcw-01-只读研究检查点2026-12-12)，建议复用 P01-B，共同初稿分支，待 R01/负责人评议；未运行模型、未改生产 |
+| MCW-01 | MCW-A 第一轮研究接受收尾 / B0 合入 P01-B 待具体授权 / C 暂缓 | [专项 §7](translation/experiments/translation-lab/MCW-01.md)，[路线 §10](translation/experiments/translation-lab/paper-driven-experiments-v0.5.md)；R01 承接后续具体契约；未运行模型、未改生产 |
 | P00/P04/P05 | prepared / 待具体批次授权 | [综合研究方案 v1.0](translation/experiments/translation-lab/evaluation-reliability-plan-v1.0.md)，外部许可与实际样本待核验，尚未启动 |
 
 新 E 会话按任务 ID 定向读取固定契约、适用规范和证据；新增任务按实际授权/交付更新本表，不把每个子步骤写成总状态。

@@ -1,7 +1,7 @@
 # MCW-01 · Model Capability–Workflow Interaction
 ## 模型能力演进与文学翻译工作流边际价值专项研究（准备方案 v0.1）
 
-日期：2026-12-12。状态：proposed / research preparation / awaiting execution authorization。负责人提出开启专项研究；R01 保存研究问题及 E 会话入口，不代表 E 已接管或模型实验获准。依 [Research Protocol V1.4](research-protocol-v1.4.md)、[论文驱动计划 v0.5](paper-driven-experiments-v0.5.md)、[决策](decisions.md)、[资产协议 v1.1](collaboration-asset-protocol-v1.1.md)。专项服务 RQ1/RQ4、Paper B，复用 P01-B/P03/P07/P08，不另建 P10 或平行实验平台。当前正式生产基线 Guide V3.2 / Skill v0.6 / Tuning v0.5 @ main 23156693648a6f5d079d02a55ce1e4aeb69cf981；历史 V3.1 及 PS-01 已批准固定契约/执行权限不变。本准备方案不授权模型运行。
+日期：2026-12-12。状态：MCW-A accepted / MCW-B0 integrated with P01-B, awaiting individual launch authorization / MCW-C deferred。E/MCW-01 第一轮研究已获负责人接受；现行决策见 §7。原准备方案及 §6 提案保留追溯，不代表模型实验获准。依 [Research Protocol V1.4](research-protocol-v1.4.md)、[论文驱动计划 v0.5](paper-driven-experiments-v0.5.md)、[决策](decisions.md)、[资产协议 v1.1](collaboration-asset-protocol-v1.1.md)。专项服务 RQ1/RQ4、Paper B，复用 P01-B/P03/P07/P08，不另建 P10 或平行实验平台。当前正式生产基线 Guide V3.2 / Skill v0.6 / Tuning v0.5 @ main 23156693648a6f5d079d02a55ce1e4aeb69cf981；历史 V3.1 及 PS-01 已批准固定契约/执行权限不变。本准备方案不授权模型运行。
 
 ## 1. Evidence Gap
 
@@ -113,3 +113,18 @@ A/B 是研究候选，不符合现行独立审校门禁时不能用于生产接�
 ### 6.4 提交 R01 的最小路线调整建议（proposed）
 
 MCW 不新增 P 编号。P01-B 承载 B0；P03 聚焦强模型是否需要显式认知分解；P07 仅在已有信号后验证模型×工作流或信息辅助交互；P08 寻找最低有效认知组合（固定独立证据与治理门禁）；P02 仅处理真实信息依赖与记忆失败；P00/P04/P05 继续评价可信度，不阻塞已获准生产；P09 保留外部验证。建议将模型版本作为证据适用边界，未来升级时只对冻结代表案例做小桥接（另行授权），不默认重跑。模型能力可能替代的是认知步骤，不是外部信息和质量责任；目标是质量受约束的最小有效工作流，而非最少调用。当前尚无直接证据证明当期模型已替代任何正式独立审校门禁。未运行任何文学模型、未更改 Guide/Skill、PS-01、U01、原验收、PR #7 或出版状态。下一步：R01/负责人评议 B0 与已有 P01-B 合并及是否授权具体样本和模型；无明确增量则只归档/停止。
+
+## 7. 负责人集中研究决策（2026-12-12，现行）
+
+依据 [MCW-A 研究检查点](https://github.com/eduStack/reword/commit/56bc3eccd68365dca9a2151c4ae9b42dfbc6b0ee)，负责人明确决定：
+
+| 决策 | 结论 | 生效范围 |
+|---|---|---|
+| A | 接受 | MCW-A 第一轮文献与能力映射交付；保留原证据局限，不认定模型替代效应已实证成立 |
+| B | 接受 | MCW-B0 与 P01-B 合并，采用 §6.3 同一冻结初稿 A/B/C 最小比较，优先严格可比资产复用；不另立重复批次 |
+| C | 接受 | 能力感知型研究路线调整，按 §6.4 与论文计划 v0.5 增量执行；仅研究规划，不改变正式工作流 |
+| D | 接受 | MCW-C 模型×工作流交互实验暂缓；恢复须有明确新增证据缺口和专项授权，不默认随 B0 启动 |
+
+补充意见：无。§7 为现行有效决定，覆盖前文尚待评议的状态及 B0/B1/C 顺序建议；不追溯改写历史。MCW-A 研究阶段接受收尾；B0 移交 R01 纳入 P01-B，下一步为按既有授权准备实际样本、可复用资产匹配及具体契约；实际冻结样本、模型、运行、评价与任何新增付费均未获批准。B1 只在另行论证并批准时准备/运行；不自动触发。维持 P00/P04/P05、TL-B04 研究评审及 P09 独立验证等原约束。单章单评价者及摘要级文献、私有服务器原证据未独立核验、实际模型配置未知等限制不变。
+
+不启动模型实验、翻译、评价、校准、U01、PS-01 附加研究或新 Issue，不改变 PS-01 已有生产权限、正式 Guide/Skill/Tuning、质量门禁、历史验收与出版权限，不合并 PR #7。仅研究管理文档同步。具体运行另行批准。
