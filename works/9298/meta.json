@@ -42,5 +42,13 @@
   "checkedAt": "2026-12-12",
   "evidence": "出版年 1922(初版);作者卒年 1946;美国 95 年保护期已届满,中国卒于 1946 年,卒后 50 年保护期至 1996-12-31"
  },
- "published": true
+ "published": true,
+ "coverSource": {
+  "provider": "reword cover design (user-approved)",
+  "portrait": "May Sinclair, 1904 photograph; public domain (Wikimedia Commons: Picture of May Sinclair.jpg)",
+  "background": "19th-century handwriting sample; public domain (Wikimedia Commons: The Quimby Manuscripts - P. P. Q. handwriting sample.jpg)",
+  "design": "reword original layout; CC0",
+  "file": "works/9298/cover.jpg"
+ },
+ "coverCredit": "封面：reword 自制（May Sinclair 1904 肖像与 19 世纪手迹，均为公有领域）；负责人提供并确认。"
 }
