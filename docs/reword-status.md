@@ -9,7 +9,7 @@
 - 管理：负责人指定当前会话接管 M 类项目总控（逻辑编号 M01，active）；后续可用“启动项目总控会话”恢复并接管同一职责，不依赖旧聊天。四类会话 M/R/E/P、持续检查点；执行使用 T3 Claude Code/Codex + 既有 Skill，不新建 Agent/平台。R01 已接管研究主线，E/P 活动会话状态待核验，不代为创建或启动。
 - 资产：R01–R05 已批准；RAM-01 已获负责人限定验收，专项工程建设结束，R01–R05 转入日常使用；执行侧报告五项 implemented，登记 13 项资产（9 registered、2 partial、2 observed）、737 个文件条目，完成 TL-B02/B03/B04 三项只读查询和独立入口验证，无新增模型调用。详见 [RAM-01-SUMMARY](translation/experiments/translation-lab/RAM-01-SUMMARY.md) @ 9fbcf0fac14f67bf4da08e4b01b410638a704c48。管理侧仅核验公开交付，未独立读取服务器；验收仅覆盖交付范围，不等于历史实验或生产验收；R06 仍排除，备份/灾备未验证。
 - WCS-01 生产与研究协作规范收敛专项：S01–S07 限定验收、正式启用，专项实施结束。[PR #11](https://github.com/eduStack/reword/pull/11) 已合并 main，[PR #14](https://github.com/eduStack/reword/pull/14) 已合并研究管理分支 @ cadf22666c99467b4bb6d71e56b80db9e95cd23a；[WCS-01 §9–10](translation/experiments/translation-lab/WCS-01.md) 保存交付、研究候选测试29 pass/1 skip/0 fail及收尾源码级28/28断言（非重跑Node集成套件）。[#12](https://github.com/eduStack/reword/issues/12) 获准核验后关闭。PR #7 保持草稿，不启动实际模型、实验或生产，不改变 #13 授权。
-- 当前待决策：TL-B04 研究验收；PV-01 revised 候选验收（如仍需）；P00/P04/P05 综合方案及 P01-B/MCW-B0 具体研究批次待授权（MCW-A 已接受，MCW-C 暂缓）；PS-01 已最终接受、PR #15已合并及Pages部署成功，仅待实际公网回读后关闭#13，U01 与嵌入式实验未授权。研究与生产并行，不因规范收尾阻塞获准生产，不因本入口自动启动任务。
+- 当前待决策：TL-B04 研究验收；PV-01 revised 候选验收（如仍需）；P00/P04/P05 综合方案及 P01-B/MCW-B0 具体研究批次待授权（MCW-A 已接受，MCW-C 暂缓）；PS-01 已最终接受、PR #15 已合并、Pages 部署成功、实际公网回读通过，#13 已关闭，PS-01 结束；U01 与嵌入式实验未授权。研究与生产并行，不因规范收尾阻塞获准生产，不因本入口自动启动任务。
 - 依据：[研究规范 V1.4](translation/experiments/translation-lab/research-protocol-v1.4.md)、[资产协议 V1.1/RAM-01](translation/experiments/translation-lab/collaboration-asset-protocol-v1.1.md)、[研究决策](translation/experiments/translation-lab/decisions.md)。
 
 ## R · 研究主线
@@ -46,10 +46,10 @@
 
 ## P · 作品翻译
 
-- PS-01 P/PS-01 active；负责人最终验收及正式出版已批准（§20）；[PR #15](https://github.com/eduStack/reword/pull/15) 已合并 main @ acc4a8d，18作品文件与候选一致，[GitHub Pages运行48956145263](https://github.com/eduStack/reword/actions/runs/48956145263) 构建/部署成功。公网书籍/阅读页及译文资产回读因访问工具/DNS限制尚未确认；#13 保持open，待实际线上核验后关闭，不重复部署或翻译。详§21；无新增模型/实验，U01 off。
+- PS-01 P/PS-01 active；负责人最终验收及正式出版已批准（§20）；[PR #15](https://github.com/eduStack/reword/pull/15) 已合并 main @ acc4a8d，18作品文件与候选一致，[GitHub Pages运行48956145263](https://github.com/eduStack/reword/actions/runs/48956145263) 构建/部署成功。实际公网回读已通过：书籍页/中文阅读页（69页，末页“妈妈——”，分隔页68）、796段译文资产、封面、EPUB/TXT 均 200 且内容正确；#13 已关闭，PS-01 结束。详§22；无新增模型/实验，U01 off。
 - 正式生产入口：[Guide V3.2](https://github.com/eduStack/reword/blob/23156693648a6f5d079d02a55ce1e4aeb69cf981/docs/translation-guide.md)、[Skill v0.6](https://github.com/eduStack/reword/blob/23156693648a6f5d079d02a55ce1e4aeb69cf981/skills/reword-translation/SKILL.md)、[Tuning Guide v0.5](https://github.com/eduStack/reword/blob/23156693648a6f5d079d02a55ce1e4aeb69cf981/docs/translation/tuning-guide.md)、[出版契约](https://github.com/eduStack/reword/blob/23156693648a6f5d079d02a55ce1e4aeb69cf981/docs/translation/publication-contract.md)；实际读取 main 或获准固定提交。PS-01-C 的既有 V3.1 固定契约不变。
 - RAM-01 执行侧报告已登记三部上线作品资产：Work 1400《远大前程》（3899 段，prod:1400）、67138《太阳照常升起》（3316 段，prod:67138）、64317《了不起的盖茨比》（prod:64317）。保留历史质量限制：1400 无独立会话审校，64317 记录15段漏切用旧译补齐；TL-B03/B04 实验稿未并入生产。此为执行侧资产报告，不等于本轮独立核验网站或专业质量。
-- 第四部作品：《哈丽雅特·弗里恩的生与死》（May Sinclair，1922；PG #9298）。PS-01 final accepted / PR #15 merged / Pages deployment succeeded / live readback pending。main acc4a8d；原生产V3.1加精简、收尾V3.2，原冻结与后继资产分存，研究限制保留。[PS-01](translation/experiments/translation-lab/PS-01.md) §21；#13仅待公网实际回读后关闭，不重跑，U01 off。
+- 第四部作品：《哈丽雅特·弗里恩的生与死》（May Sinclair，1922；PG #9298）。PS-01 final accepted / PR #15 merged / Pages deployment succeeded / live readback verified / Issue #13 closed / PS-01 ended。main acc4a8d；原生产V3.1加精简、收尾V3.2，原冻结与后继资产分存，研究限制保留。[PS-01](translation/experiments/translation-lab/PS-01.md) §22；不重跑，U01 off。
 - 其他新增活动生产任务、各作品已接受章界/版本和下一批授权：unknown / 待对应 P 会话核验。PV-01 仍 revised；不能把实验候选视为正式译文。
 - 每部作品或生产阶段采用独立 P 会话与 T3 任务，复用现有作品记录；按 Research Protocol V1.4 的 RP01/RP02 登记自然产生的过程数据和最小问题反馈，嵌入式实验须另行批准；在取得真实状态后添加作品级状态链接及未完成事项，不复制整本 KB。
 
