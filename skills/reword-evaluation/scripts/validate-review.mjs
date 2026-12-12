@@ -226,7 +226,14 @@ export function validateExperiment(root, experimentRef) {
   need(model.reasoning === null || nonempty(model.reasoning), 'invalid_model_reasoning');
   assertStringArray(model.unknown_fields, 'invalid_model_unknown_fields');
   if (auth.model_calls_authorized) {
-    need(nonempty(model.id) && nonempty(model.route) && nonempty(model.reasoning) && model.unknown_fields.length === 0, 'model_configuration_not_frozen');
+    const isolationMode = experiment.evaluation?.isolation?.mode;
+    if (isolationMode === 'session') {
+      // Visible configuration is recorded; unobservable route/backend details remain unknown.
+      need(nonempty(model.id) && nonempty(model.reasoning), 'model_configuration_not_frozen');
+      need(model.unknown_fields.every(field => ['route', 'backend', 'provider_route'].includes(field)), 'invalid_model_unknown_fields');
+    } else {
+      need(nonempty(model.id) && nonempty(model.route) && nonempty(model.reasoning) && model.unknown_fields.length === 0, 'model_configuration_not_frozen');
+    }
   }
 
   need(Array.isArray(experiment.variants) && experiment.variants.length >= 2, 'invalid_variants');
@@ -314,11 +321,20 @@ export function validateExperiment(root, experimentRef) {
   const isolation = assertObject(evaluation.isolation, 'invalid_evaluation_isolation');
   assertKeys(isolation, ['required', 'mode', 'source_hidden_in_chinese_pass', 'management_mapping_hidden', 'reviewers_isolated', 'network_isolated', 'git_history_hidden'], 'invalid_evaluation_isolation');
   need(isolation.required === true, 'isolation_required');
-  need(['os_user', 'process', 'none'].includes(isolation.mode), 'invalid_isolation_mode');
-  for (const key of ['source_hidden_in_chinese_pass', 'management_mapping_hidden', 'reviewers_isolated', 'network_isolated', 'git_history_hidden']) {
+  need(['os_user', 'session'].includes(isolation.mode), 'invalid_isolation_mode');
+  const strictIsolation = isolation.mode === 'os_user';
+  for (const key of ['source_hidden_in_chinese_pass', 'management_mapping_hidden', 'reviewers_isolated']) {
     need(isolation[key] === true, `isolation_not_required:${key}`);
   }
-  need(isolation.mode === 'os_user', 'os_user_isolation_required_for_real_runs');
+  if (strictIsolation) {
+    for (const key of ['network_isolated', 'git_history_hidden']) {
+      need(isolation[key] === true, `isolation_not_required:${key}`);
+    }
+  } else {
+    // Session-level declarations are procedural, not technically enforced.
+    need(isolation.network_isolated === null, 'session_mode_must_not_claim_network_isolation');
+    need(isolation.git_history_hidden === true || isolation.git_history_hidden === null, 'invalid_git_history_declaration');
+  }
 
   need(Array.isArray(evaluation.reviewers) && evaluation.reviewers.length >= 1, 'invalid_reviewers');
   const reviewerIds = new Set();
@@ -338,16 +354,17 @@ export function validateExperiment(root, experimentRef) {
 
   const execution = assertObject(experiment.execution, 'invalid_execution');
   assertKeys(execution, ['models', 'global_max_in_flight', 'local_low_capability_models', 'in_flight', 'model_calls_authorized'], 'invalid_execution');
-  need(Array.isArray(execution.models) && execution.models.length >= 1 && execution.models.length <= 2, 'invalid_execution_model_count');
+  const sessionExecution = experiment.evaluation?.isolation?.mode === 'session';
+  need(Array.isArray(execution.models) && execution.models.length >= 1 && (sessionExecution || execution.models.length <= 2), 'invalid_execution_model_count');
   const executionModelIds = new Set();
   for (const record of execution.models) {
     assertKeys(record, ['id', 'max_in_flight'], 'invalid_execution_model');
     assertId(record.id, 'invalid_execution_model_id');
     need(!executionModelIds.has(record.id), 'duplicate_execution_model_id');
     executionModelIds.add(record.id);
-    need(Number.isInteger(record.max_in_flight) && record.max_in_flight >= 1 && record.max_in_flight <= 2, 'invalid_per_model_concurrency');
+    need(Number.isInteger(record.max_in_flight) && record.max_in_flight >= 1 && (sessionExecution || record.max_in_flight <= 2), 'invalid_per_model_concurrency');
   }
-  need(Number.isInteger(execution.global_max_in_flight) && execution.global_max_in_flight >= 1 && execution.global_max_in_flight <= 4, 'invalid_global_concurrency');
+  need(Number.isInteger(execution.global_max_in_flight) && execution.global_max_in_flight >= 1 && (sessionExecution || execution.global_max_in_flight <= 4), 'invalid_global_concurrency');
   need(execution.local_low_capability_models === false, 'local_low_capability_model_forbidden');
   need(execution.model_calls_authorized === auth.model_calls_authorized, 'execution_authorization_mismatch');
   need(Array.isArray(execution.in_flight), 'invalid_in_flight');
@@ -370,12 +387,15 @@ export function validateExperiment(root, experimentRef) {
 
   const budget = assertObject(experiment.budget, 'invalid_budget');
   assertKeys(budget, ['model_calls', 'tokens', 'cost', 'currency', 'notes'], 'invalid_budget');
-  need(Number.isInteger(budget.model_calls) && budget.model_calls >= 0, 'invalid_budget_model_calls');
+  const sessionBudget = experiment.evaluation?.isolation?.mode === 'session';
+  need(sessionBudget
+    ? (budget.model_calls === null || (Number.isInteger(budget.model_calls) && budget.model_calls >= 0))
+    : (Number.isInteger(budget.model_calls) && budget.model_calls >= 0), 'invalid_budget_model_calls');
   need(budget.tokens === null || (Number.isInteger(budget.tokens) && budget.tokens >= 0), 'invalid_budget_tokens');
   need(budget.cost === null || (typeof budget.cost === 'number' && budget.cost >= 0), 'invalid_budget_cost');
   need(budget.currency === null || nonempty(budget.currency), 'invalid_budget_currency');
   need(nonempty(budget.notes), 'missing_budget_notes');
-  if (!auth.model_calls_authorized) need(budget.model_calls === 0, 'budget_calls_without_authorization');
+  if (!auth.model_calls_authorized) need(budget.model_calls === 0 || (sessionBudget && budget.model_calls === null), 'budget_calls_without_authorization');
 
   assertStringArray(experiment.stop_conditions, 'invalid_stop_conditions', { nonemptyArray: true });
   need(Array.isArray(experiment.failures), 'invalid_failures');
@@ -644,7 +664,8 @@ function validateComparisons(comparisons, context) {
   need(seen.size === expected.size, 'comparison_coverage_incomplete');
 }
 
-function validateIsolation(isolation, stage) {
+function validateIsolation(isolation, stage, experimentMode) {
+  need(['os_user', 'session'].includes(experimentMode), 'invalid_isolation_mode');
   assertKeys(isolation, [
     'separate_process_or_session', 'source_hidden_in_chinese_pass', 'management_mapping_hidden',
     'other_reviewers_hidden', 'generation_logs_hidden', 'historical_scores_hidden',
@@ -656,10 +677,17 @@ function validateIsolation(isolation, stage) {
   need(isolation.other_reviewers_hidden === true, 'other_reviewers_not_hidden');
   need(isolation.generation_logs_hidden === true, 'generation_logs_not_hidden');
   need(isolation.historical_scores_hidden === true, 'historical_scores_not_hidden');
-  need(isolation.network_access === false, 'network_access_not_disabled');
-  need(['passed', 'not_run'].includes(isolation.probe_verdict), 'invalid_probe_verdict');
+  const strictIsolation = experimentMode === 'os_user';
+  if (strictIsolation) {
+    need(isolation.network_access === false, 'network_access_not_disabled');
+    need(['passed', 'not_run'].includes(isolation.probe_verdict), 'invalid_probe_verdict');
+    if (stage === 'bilingual') need(isolation.probe_verdict === 'passed', 'isolation_probe_not_passed');
+  } else {
+    need(isolation.network_access === null, 'session_mode_must_not_claim_network_access');
+    need(isolation.probe_verdict === 'not_run', 'session_mode_must_not_claim_probe_passed');
+  }
   assertStringArray(isolation.limitations, 'invalid_isolation_limitations');
-  if (stage === 'bilingual') need(isolation.probe_verdict === 'passed', 'isolation_probe_not_passed');
+  if (!strictIsolation) need(isolation.limitations.length > 0, 'session_mode_limitations_required');
 }
 
 export function validateReview(root, experimentRef, experimentSha256, runDir, reviewBytes, { stage1Only = false } = {}) {
@@ -678,7 +706,7 @@ export function validateReview(root, experimentRef, experimentSha256, runDir, re
   need(isIsoDate(review.created_at), 'invalid_review_created_at');
   need(review.extensions === undefined || (typeof review.extensions === 'object' && !Array.isArray(review.extensions)), 'invalid_review_extensions');
   assertStringArray(review.limitations, 'invalid_review_limitations');
-  validateIsolation(review.isolation, stage1Only ? 'chinese' : 'bilingual');
+  validateIsolation(review.isolation, stage1Only ? 'chinese' : 'bilingual', experimentRef.experiment.evaluation.isolation.mode);
 
   const run = loadRunState(root, { ...experimentRef, experimentSha256 }, runDir);
   const taskRun = run.tasks.get(task.id);

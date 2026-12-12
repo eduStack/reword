@@ -71,7 +71,7 @@ function packagePayload(meta) {
   const { package_sha256, ...payload } = meta;
   return payload;
 }
-function stage1TaskText(task, labels, order) {
+function stage1TaskText(task, labels, order, sessionIsolation = false) {
   return [
     '# 匿名评价 · 第一阶段：中文盲读',
     '',
@@ -87,11 +87,13 @@ function stage1TaskText(task, labels, order) {
     '4. 完成 phase1 后冻结，写入报告目录中的 review.json。冻结后不得再修改 phase1；将 phase1.frozen_sha256 一并保存。',
     '5. 在 stage1 记录校验通过并解冻第二阶段之前，不得进入双语核查。',
     '',
-    '禁止改稿、重译、发布或把本目录内容复制到其他位置。实际隔离、覆盖与缺口必须如实记录；无法隔离时标记 blocked，不得冒称盲评。',
+    sessionIsolation
+      ? '禁止改稿、重译、发布或把本目录内容复制到其他位置。本次采用流程级独立会话：只使用本目录指定材料；不要求 OS、独立 UID、网络隔离或探针，也不声称技术强制隔离。实际覆盖与缺口必须如实记录；无法保持独立会话时标记 blocked，不得冒称独立或盲评。'
+      : '禁止改稿、重译、发布或把本目录内容复制到其他位置。实际隔离、覆盖与缺口必须如实记录；无法隔离时标记 blocked，不得冒称盲评。',
     ''
   ].join('\n');
 }
-function stage2TaskText(task, labels, order) {
+function stage2TaskText(task, labels, order, sessionIsolation = false) {
   return [
     '# 匿名评价 · 第二阶段：双语逐段核查',
     '',
@@ -108,11 +110,14 @@ function stage2TaskText(task, labels, order) {
     '5. 完成七维评价（忠实度、完整性、中文文学性、作者声音、人物声音、叙事节奏、章节连贯性）及全部预定两两比较；允许平局或证据不足。',
     '6. 冻结并写入报告目录中的 review.json。不得按评价结果改稿或重译。',
     '',
-    '程序校验只检查声明与覆盖，不证明认知阅读、语义正确或专业审定。实际隔离、覆盖与限制必须如实记录。',
+    sessionIsolation
+      ? '程序校验只检查声明与覆盖，不证明认知阅读、语义正确或专业审定。本次采用流程级独立会话：只使用本目录指定材料；不要求 OS、网络隔离或探针，也不声称技术强制隔离。实际覆盖、污染与限制必须如实记录。'
+      : '程序校验只检查声明与覆盖，不证明认知阅读、语义正确或专业审定。实际隔离、覆盖与限制必须如实记录。',
     ''
   ].join('\n');
 }
 function reviewTemplate(stage, experiment, task, meta) {
+  const sessionIsolation = experiment.evaluation.isolation.mode === 'session';
   const base = {
     schema_version: SCHEMAS.review,
     review_id: '<fill-review-id>',
@@ -134,9 +139,9 @@ function reviewTemplate(stage, experiment, task, meta) {
       other_reviewers_hidden: true,
       generation_logs_hidden: true,
       historical_scores_hidden: true,
-      network_access: false,
-      probe_verdict: '<passed-or-not_run>',
-      limitations: []
+      network_access: sessionIsolation ? null : false,
+      probe_verdict: sessionIsolation ? 'not_run' : '<passed-or-not_run>',
+      limitations: sessionIsolation ? ['流程级独立会话；未执行技术隔离探针，不声称 OS/网络隔离。'] : []
     },
     phase1: {
       frozen: false,
@@ -197,9 +202,10 @@ function writePackage(dir, experiment, task, stage, candidates, sourceRows, sour
     paragraphs: candidate.paragraphs
   }));
   writeExclusive(join(dir, 'candidates.json'), encoded(candidatesJson), 0o444);
+  const sessionIsolation = experiment.evaluation.isolation.mode === 'session';
   writeExclusive(join(dir, 'task.md'), stage === 'chinese'
-    ? stage1TaskText(task, new Map(candidates.map(c => [c.anonymous_id, c.anonymous_id])), null)
-    : stage2TaskText(task, new Map(candidates.map(c => [c.anonymous_id, c.anonymous_id])), null), 0o444);
+    ? stage1TaskText(task, new Map(candidates.map(c => [c.anonymous_id, c.anonymous_id])), null, sessionIsolation)
+    : stage2TaskText(task, new Map(candidates.map(c => [c.anonymous_id, c.anonymous_id])), null, sessionIsolation), 0o444);
   if (stage === 'bilingual') {
     writeExclusive(join(dir, 'source.json'), encoded(sourceRows), 0o444);
   }

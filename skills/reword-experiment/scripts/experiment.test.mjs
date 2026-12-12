@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { encoded, sha } from '../../reword-translation/scripts/work-status.mjs';
-import { canonicalSha256, validateExperiment } from '../../reword-evaluation/scripts/validate-review.mjs';
+import { canonicalSha256, validateExperiment, validateReview } from '../../reword-evaluation/scripts/validate-review.mjs';
 import { prepareExperiment, openStage2 } from './prepare-experiment.mjs';
 import { finalizeExperiment } from './finalize-experiment.mjs';
 import {
@@ -202,6 +202,103 @@ test('an incomplete run is never treated as finalized', t => {
   state.status = 'incomplete';
   writeFileSync(statePath, encoded(state));
   expectCode(() => finalizeSynthetic(ws, experimentRef, inputs, 'final1'), 'run_incomplete');
+});
+
+test('session-mode run finalizes without probes or metrics and reports not_claimed', t => {
+  const ws = makeSyntheticWorkspace({ isolationMode: 'session', budgetModelCalls: null });
+  t.after(ws.cleanup);
+  const prepared = prepareSynthetic(ws);
+  const reviews = buildAllFullReviews(ws, prepared.experimentRef.experiment);
+  const inputs = makeFinalizeInputs(ws, prepared.experimentRef.experiment, reviews, null, { isolationEvidence: [] });
+  const result = finalizeSynthetic(ws, prepared.experimentRef, inputs, 'final-session');
+  assert.equal(result.ok, true);
+  assert.equal(result.isolation_verdict, 'not_run');
+  const parsed = JSON.parse(readFileSync(join(ws.root, 'final-session', 'result.json'), 'utf8'));
+  assert.equal(parsed.verification.isolation.verdict, 'not_run');
+  assert.equal(parsed.verification.isolation.claim, 'not_claimed');
+  assert.equal(parsed.costs.source, 'unknown');
+  assert.ok(parsed.unknowns.includes('technical_isolation'));
+  const summary = readFileSync(join(ws.root, 'final-session', 'SUMMARY.md'), 'utf8');
+  assert.ok(summary.includes('未做技术隔离'));
+});
+
+test('session mode rejects a claimed passed probe', t => {
+  const ws = makeSyntheticWorkspace({ isolationMode: 'session' });
+  t.after(ws.cleanup);
+  const prepared = prepareSynthetic(ws);
+  const isolation = {
+    separate_process_or_session: true,
+    source_hidden_in_chinese_pass: true,
+    management_mapping_hidden: true,
+    other_reviewers_hidden: true,
+    generation_logs_hidden: true,
+    historical_scores_hidden: true,
+    network_access: null,
+    probe_verdict: 'passed',
+    limitations: ['synthetic session-level declaration']
+  };
+  const review = buildStage1Review(ws, prepared.experimentRef.experiment, 'drafts', 'r1', { review: { isolation } });
+  const file = writeReview(ws, 'drafts', 'r1', review, '-session-fake');
+  expectCode(
+    () => validateReview(ws.root, prepared.experimentRef, prepared.experimentRef.experimentSha256, 'run1', readFileSync(file.path), { stage1Only: true }),
+    'session_mode_must_not_claim_probe_passed'
+  );
+});
+
+test('session mode rejects a claimed network-disabled declaration', t => {
+  const ws = makeSyntheticWorkspace({ isolationMode: 'session' });
+  t.after(ws.cleanup);
+  const prepared = prepareSynthetic(ws);
+  const isolation = {
+    separate_process_or_session: true,
+    source_hidden_in_chinese_pass: true,
+    management_mapping_hidden: true,
+    other_reviewers_hidden: true,
+    generation_logs_hidden: true,
+    historical_scores_hidden: true,
+    network_access: false,
+    probe_verdict: 'not_run',
+    limitations: ['synthetic session-level declaration']
+  };
+  const review = buildStage1Review(ws, prepared.experimentRef.experiment, 'drafts', 'r1', { review: { isolation } });
+  const file = writeReview(ws, 'drafts', 'r1', review, '-session-net');
+  expectCode(
+    () => validateReview(ws.root, prepared.experimentRef, prepared.experimentRef.experimentSha256, 'run1', readFileSync(file.path), { stage1Only: true }),
+    'session_mode_must_not_claim_network_access'
+  );
+});
+
+test('only session and os_user isolation modes are allowed', t => {
+  const ws = makeSyntheticWorkspace({ isolationMode: 'session' });
+  t.after(ws.cleanup);
+  for (const mode of ['none', 'process']) {
+    ws.experiment.evaluation.isolation.mode = mode;
+    writeFileSync(join(ws.root, 'experiment.json'), encoded(ws.experiment));
+    expectCode(() => validateExperiment(ws.root, ws.experimentPath), 'invalid_isolation_mode');
+  }
+});
+
+test('session mode rejects declared lack of independence or known input contamination', t => {
+  const ws = makeSyntheticWorkspace({ isolationMode: 'session' });
+  t.after(ws.cleanup);
+  const prepared = prepareSynthetic(ws);
+  const cases = [
+    ['separate_process_or_session', 'reviewer_not_separate_process'],
+    ['source_hidden_in_chinese_pass', 'source_not_hidden_in_chinese_pass'],
+    ['management_mapping_hidden', 'mapping_not_hidden'],
+    ['other_reviewers_hidden', 'other_reviewers_not_hidden'],
+    ['generation_logs_hidden', 'generation_logs_not_hidden'],
+    ['historical_scores_hidden', 'historical_scores_not_hidden']
+  ];
+  for (const [key, code] of cases) {
+    const review = buildStage1Review(ws, prepared.experimentRef.experiment, 'drafts', 'r1');
+    review.isolation[key] = false;
+    const file = writeReview(ws, 'drafts', 'r1', review, '-session-contaminated-' + key);
+    expectCode(
+      () => validateReview(ws.root, prepared.experimentRef, prepared.experimentRef.experimentSha256, 'run1', readFileSync(file.path), { stage1Only: true }),
+      code
+    );
+  }
 });
 
 test('CLI entry points implement init, open-stage2 and validate-review', t => {
