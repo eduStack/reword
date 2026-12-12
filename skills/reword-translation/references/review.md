@@ -8,7 +8,7 @@ prepare-review.mjs 接收 WORKSPACE、固定 SOURCE_JSON、DRAFT、FIRST_ID、LA
 
 ## 独立任务与章级汇总
 
-中文：完整阅读冻结中文稿，关注自然度、节奏、对白、人物差异、叙述声音及阅读体验；有锚点的疑似项亦可提出，不声称已核查原文。双语：逐段对照原著、译文，查语义、细节、遗漏增译、意象、反讽、文化、文学功能及声音、跨段连贯。均不得改稿、访问对方发现或发布；缺材料标 blocked。
+中文：完整阅读冻结中文稿，关注自然度、节奏、对白、人物差异、叙述声音及阅读体验；有锚点的疑似项亦可提出，不声称已核查原文。双语：逐段对照原著、译文，查语义、细节、遗漏增译、意象、反讽、文化、文学功能及声音、跨段连贯；结合原文核对语义方向（含隐喻、主体对象、心理/程度变化、否定限定）与主题词链的文学呼应，不机械同词同译。均不得改稿、访问对方发现或发布；缺材料标 blocked。
 
 两方报告包含 source_sha256、draft_sha256、review_role（chinese 或 bilingual）、reviewer_model（未知可 null）、independence（separate_from_translator、other_review_hidden_until_frozen；中文还须 source_hidden_in_chinese_pass）、coverage（reviewed_ids、unreviewed_ids）、reading_observations、findings、limitations。findings 保留 id、paragraph_ids、classification、category、severity、confidence、source_evidence（中文为 null，由编辑复核）、target_anchor、reason、minimal_suggestion。分类 error / possible_issue / valid_alternative / preference，Critical/Major/Minor 与置信度分开；合理替代及偏好通常 severity=null。高召回不制造问题。
 
@@ -16,7 +16,7 @@ prepare-review.mjs 接收 WORKSPACE、固定 SOURCE_JSON、DRAFT、FIRST_ID、LA
 
 无法默认隔离则暂停；经维护者明确授权可采用 V2.1 式独立综合审校（先固定中文观察再看原文，或如实记录阶段隔离限制），沿用旧汇总结构，review_mode: "combined"（旧报告可无此字段）。章 manifest 条目另载 review_mode: "combined" 与 review_authorization（具体授权引用）；不得冒称双视角、自检不得冒称独立。
 
-最终编辑阅读完整章及必要相邻语境，严格裁决全部有效发现及诊断候选；局部、段落或场景最小充分修订。场景修订仍保留原 ID，以各段完整冻结文本或唯一锚点生成精确补丁；全部受影响段落和接缝回归，重大、争议、场景及失败独立定向复核。无行动项不重写。
+最终编辑阅读完整章及必要相邻语境，严格裁决全部有效发现及诊断候选，并主动发现有实质影响的遗漏问题；在现有裁决记录中以唯一 ID、origin=editor 及原文/译文锚点记录新增发现，不改写冻结审校报告或冒称独立审校发现。局部、段落或场景最小充分修订。场景修订仍保留原 ID，以各段完整冻结文本或唯一锚点生成精确补丁；全部受影响段落和接缝回归，重大、争议、场景及失败独立定向复核。无行动项不重写。
 
 ## 补丁工具
 
@@ -44,6 +44,6 @@ apply-patches.mjs 接收 WORKSPACE、固定 SOURCE_JSON、DRAFT、FIRST_ID、LAS
 
 ## 修改回归
 
-编辑逐项记录发现 ID、accept/edit/reject/defer、证据和裁决理由/角色、旧/新稿哈希、实际修改前后锚点、回归执行者/类型、涉及的完整段落及相邻语境、原文依据、结果 pass/fail/pending、理由及后续动作。应用前确认冻结稿哈希、指定段落内锚点唯一、补丁不重叠且不改变 ID；单语发现结合原文复核，同根因去重保留来源。重大/争议/跨段影响或失败的回归交独立角色，只提供必要证据与实际修改稿；自检不能算独立复核。未通过不得关闭问题；不需要将普通修改扩大到整章重复审校。
+编辑逐项记录发现 ID、accept/edit/reject/defer、证据和裁决理由/角色、旧/新稿哈希、实际修改前后锚点、回归执行者/类型、涉及的完整段落及相邻语境、原文依据、结果 pass/fail/pending、理由及后续动作。应用前确认冻结稿哈希、指定段落内锚点唯一、补丁不重叠且不改变 ID；单语发现结合原文复核，同根因去重保留来源。重大/争议/跨段影响或失败的回归交独立角色，只提供必要证据与实际修改稿；自检不能算独立复核。按 ID 核对初稿至实际修订稿差异、补丁报告与回归记录；遗漏记录按实际证据补充，保留原始日志及差异。未通过不得关闭问题；不需要将普通修改扩大到整章重复审校。
 
 确认可重复缺陷后由编辑按已完成的授权译稿范围检索同类源词、译词或句式，逐处记录命中 ID、语境判断、无需修改的理由及修改回归。已接受/已发布版本另行按授权处理；不以全书机械替换代替裁决。诊断告警不是 findings 中的已确认错误，未核实只能标 possible_issue 或合理差异。
