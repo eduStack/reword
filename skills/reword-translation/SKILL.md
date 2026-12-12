@@ -5,11 +5,11 @@ description: Prepare, translate, independently review, revise and validate publi
 
 # Reword 文学翻译 Skill v0.5
 
-状态：v0.5 候选（2026-12-12），配套 Guide V3.1 候选、Tuning Guide v0.4 候选；待集中评审及正式启用批准，未进行真实作品端到端验证。模型与框架无关；Skill 是执行指令及确定性辅助工具，不是自动调度器。
+状态：v0.5（2026-12-12），配套 Guide V3.1、Tuning Guide v0.4；负责人集中限定验收并批准 PR #8 合并 main 后正式启用，未进行真实作品端到端验证。模型与框架无关；Skill 是执行指令及确定性辅助工具，不是自动调度器。
 
 ## 权威与启动
 
-在仓库根目录读取 `docs/translation-guide.md`（配套 V3.1 候选，正式运行须为已批准版本），`docs/translation/tuning-guide.md`、`docs/translation/publication-contract.md` 和本 Skill。以执行时固定的已批准 Git 提交和底本字节为准，不读取未批准的规则或现成译本作为翻译依据。历史规范仅按固定 Git 提交追溯，不作为执行依据。单独携带 Skill 时同时提供以上规范的固定版本；缺少权威底本或必需规则时标记 blocked，不猜测。
+在仓库根目录读取 `docs/translation-guide.md`（V3.1，唯一现行翻译规范，正式运行须为已批准合并版本），`docs/translation/tuning-guide.md`、`docs/translation/publication-contract.md` 和本 Skill。以执行时固定的已批准 Git 提交和底本字节为准，不读取未批准的规则或现成译本作为翻译依据。历史规范仅按固定 Git 提交追溯，不作为执行依据。单独携带 Skill 时同时提供以上规范的固定版本；缺少权威底本或必需规则时标记 blocked，不猜测。
 
 输入：work_id、合法底本（通常 `works/<id>/original.json`）、章节范围、目标语、执行授权、工作区。首次运行建立版本/状态记录；恢复时核对底本、指南、KB、提示词、模型、目标 ID、当前译稿及审校引用，复用有效记录，依赖变化则重查受影响部分。未知模型参数/成本如实记未知。模板见 [references/run-record.md](references/run-record.md)。
 

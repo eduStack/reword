@@ -1,6 +1,6 @@
 # Reword · Translation Tuning Guide v0.4
 
-状态：v0.4 候选（2026-12-12），配套 [Translation Guide V3.1](../translation-guide.md) 候选，待集中评审及正式启用批准；不替代翻译指南，不构成生产放行。沿用真实生产最小调优闭环，不新增每章强制评测。
+状态：v0.4（2026-12-12），配套 [Translation Guide V3.1](../translation-guide.md)，负责人集中限定验收并批准 PR #8 合并 main 后正式启用；不替代翻译指南，不构成生产放行。沿用真实生产最小调优闭环，不新增每章强制评测。
 
 ## 1. 调优目标
 
