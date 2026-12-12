@@ -2,7 +2,7 @@
 
 日期：2026-12-12。状态：负责人要求设计并同步，研究分支管理规范；不等于 ChatGPT Project 设置或服务器已实施。适用 Reword 的 ChatGPT 研究/生产管理，以及与 T3（Claude Code/Codex）的交接。配套入口：[当前项目状态](reword-status.md)。
 
-本规范补充 [Research Protocol V1.0](translation/experiments/translation-lab/research-protocol-v1.0.md) 和 [研究协作与资产管理规范 V1.0](translation/experiments/translation-lab/collaboration-asset-protocol-v1.0.md)，不替代其研究方法、实验授权、服务器资产、隔离、出版等规定。长期存在的是职责，不是对话；任何会话均可能在未知上下文位置突然不可继续。不以 token 余量预测、旧对话最后一次归档或 Project 记忆作为恢复前提。
+本规范补充 [Research Protocol V1.1](translation/experiments/translation-lab/research-protocol-v1.1.md) 和 [研究协作与资产管理规范 V1.0](translation/experiments/translation-lab/collaboration-asset-protocol-v1.0.md)，不替代其研究方法、实验授权、服务器资产、隔离、出版等规定。长期存在的是职责，不是对话；任何会话均可能在未知上下文位置突然不可继续。不以 token 余量预测、旧对话最后一次归档或 Project 记忆作为恢复前提。
 
 ## 1. 四类管理会话，两个执行轨道
 
@@ -26,7 +26,7 @@ M/R 保持职责连续，但会话可任意更换；E/P 可并行建立多个独
 | ChatGPT Project | 稳定的项目指令与入口地址，可作为便捷索引；不是状态或授权权威。不假设所有会话可以共享完整历史。 |
 | 当前 ChatGPT/T3 会话 | 临时工作空间，未持久化内容不保证可恢复。 |
 
-不新增数据库、平台、Agent、备份系统或自动后台任务。复用现有 research-protocol-v1.0.md、paper-driven-experiments-v0.2.md、experiment-guide.md、decisions.md、各批次契约/SUMMARY、正式 Guide、Tuning Guide 和实际作品记录。仅新增本规范和一个滚动入口 reword-status.md；不建立重复的全量研究综述/生产台账。需要作品级状态时优先用已有合法生产状态或最小任务摘要，状态入口仅放引用与当前待办。服务器物理路径、凭据、匿名映射、完整私有译稿和原始评价不得进入公开 GitHub。
+不新增数据库、平台、Agent、备份系统或自动后台任务。复用现有 research-protocol-v1.1.md、paper-driven-experiments-v0.2.md、experiment-guide.md、decisions.md、各批次契约/SUMMARY、正式 Guide、Tuning Guide 和实际作品记录。仅新增本规范和一个滚动入口 reword-status.md；不建立重复的全量研究综述/生产台账。需要作品级状态时优先用已有合法生产状态或最小任务摘要，状态入口仅放引用与当前待办。服务器物理路径、凭据、匿名映射、完整私有译稿和原始评价不得进入公开 GitHub。
 
 当前状态文件是可覆盖的短摘要（建议不超过 150 行），不是追加式历史日志；历史以 Git、原始契约、决策和 SUMMARY 保存。研究计划、项目状态与事实证据的引用不能代替原始授权或验收。若记录冲突，按有效负责人决策、固定契约及实际证据核对，标明待裁决，不自行把建议升级为事实或删除失败记录。
 
@@ -61,7 +61,7 @@ M/R 保持职责连续，但会话可任意更换；E/P 可并行建立多个独
 | 角色 | 新会话首批读取（除入口） | 按需读取 |
 |---|---|---|
 | M | 全局状态、研究与生产当前状态引用、近期负责人决策 | 相关研究路线/生产规范与待决事项证据 |
-| R | research-protocol-v1.0、paper-driven-experiments-v0.2、当前研究状态 | 特定 RQ/P/E、文献原文、批次 SUMMARY、原始证据查询 |
+| R | research-protocol-v1.1、paper-driven-experiments-v0.2、当前研究状态 | 特定 RQ/P/E、文献原文、批次 SUMMARY、原始证据查询 |
 | E | 当前任务固定契约、适用实验/研究规范、授权及最近 SUMMARY | 相关对照证据及服务器查询；不得加载不应见的匿名材料 |
 | P | main 或获准生产固定版本的 Guide/Skill/Tuning、作品级状态与任务契约 | 该作品合法 KB、必要前文、质量案例和生产资产 |
 
