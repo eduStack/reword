@@ -268,6 +268,39 @@ test('session mode rejects a claimed network-disabled declaration', t => {
   );
 });
 
+test('only session and os_user isolation modes are allowed', t => {
+  const ws = makeSyntheticWorkspace({ isolationMode: 'session' });
+  t.after(ws.cleanup);
+  for (const mode of ['none', 'process']) {
+    ws.experiment.evaluation.isolation.mode = mode;
+    writeFileSync(join(ws.root, 'experiment.json'), encoded(ws.experiment));
+    expectCode(() => validateExperiment(ws.root, ws.experimentPath), 'invalid_isolation_mode');
+  }
+});
+
+test('session mode rejects declared lack of independence or known input contamination', t => {
+  const ws = makeSyntheticWorkspace({ isolationMode: 'session' });
+  t.after(ws.cleanup);
+  const prepared = prepareSynthetic(ws);
+  const cases = [
+    ['separate_process_or_session', 'reviewer_not_separate_process'],
+    ['source_hidden_in_chinese_pass', 'source_not_hidden_in_chinese_pass'],
+    ['management_mapping_hidden', 'mapping_not_hidden'],
+    ['other_reviewers_hidden', 'other_reviewers_not_hidden'],
+    ['generation_logs_hidden', 'generation_logs_not_hidden'],
+    ['historical_scores_hidden', 'historical_scores_not_hidden']
+  ];
+  for (const [key, code] of cases) {
+    const review = buildStage1Review(ws, prepared.experimentRef.experiment, 'drafts', 'r1');
+    review.isolation[key] = false;
+    const file = writeReview(ws, 'drafts', 'r1', review, '-session-contaminated-' + key);
+    expectCode(
+      () => validateReview(ws.root, prepared.experimentRef, prepared.experimentRef.experimentSha256, 'run1', readFileSync(file.path), { stage1Only: true }),
+      code
+    );
+  }
+});
+
 test('CLI entry points implement init, open-stage2 and validate-review', t => {
   const prepareCli = fileURLToPath(new URL('./prepare-experiment.mjs', import.meta.url));
   const validateCli = fileURLToPath(new URL('../../reword-evaluation/scripts/validate-review.mjs', import.meta.url));

@@ -1,8 +1,8 @@
-# Reword Research Collaboration & Asset Management Protocol V1.1（WCS-01 候选）
+# Reword Research Collaboration & Asset Management Protocol V1.1（WCS-01）
 ## 研究协作与资产管理规范
 
 日期：2026-12-12
-状态：v1.1 候选（WCS-01 S01–S07 日常默认最小收敛，待正式启用评审）；V1.0 原件保留。R01–R05 已获负责人批准并落地，RAM-01-SUMMARY 与历史交付不重写。
+状态：v1.1（WCS-01 S01–S07 日常默认最小收敛，负责人限定验收并批准随 PR #14 合并研究管理分支正式启用）；V1.0 原件保留。R01–R05 已获负责人批准并落地，RAM-01-SUMMARY 与历史交付不重写。
 依据：[Research Protocol V1.0](research-protocol-v1.0.md)、[论文驱动实验计划 v0.2](paper-driven-experiments-v0.2.md)、[Translation Lab decisions](decisions.md)。
 负责人决定：除 R06 外，其他均按建议执行，继续下一步。本轮授权范围仅为 R01–R05 的最小协作和资产管理调整；不授权 R06 专项数据保护建设，不新增备份、备份调度、灾备或恢复演练，不因此撤销任何既有冻结、哈希、权限隔离和隐私要求。不修改已发布生产资产、不启动翻译/评价实验、不合并 PR #7。
 
@@ -126,7 +126,7 @@ ChatGPT 定义任务 → GitHub 固定契约 → 负责人启动 T3 → T3 恢�
 
 负责人要求设计并同步四类会话及被动上下文中断恢复机制，见 [四类会话与持续检查点协作规范](../../../reword-collaboration.md) 及 [当前项目状态](../../../reword-status.md)。M/R/E/P 是管理职责，与本协议 §5 的 T3 任务类型互补，不改变 R01–R05、RAM-01、服务器资产权威或 R06 排除项。此为管理规范同步，不是服务器实施或备份验证。
 
-## 11. WCS-01 日常默认（候选，待正式启用）
+## 11. WCS-01 日常默认（正式启用）
 
 - 研究资产复用现有 `reword-data` 根、manifest/索引与已核验哈希；不为每个任务重复全库/全服务器盘点或环境证明，只核对当前任务必要输入、可读性与实际加载。
 - 计量是可选背景：调用次数、token、费用、耗时自然可得时保留；不补采、不复算、不单独归集或作为接受条件。历史计量仍为历史事实，未知写 unknown。

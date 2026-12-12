@@ -1,11 +1,11 @@
 ---
 name: reword-evaluation
-description: Conduct independent anonymous literary evaluation for Reword Translation Lab experiments in Simplified Chinese, with a frozen Chinese-only read, a later bilingual paragraph check, seven literary dimensions, complete pairwise comparisons, evidence anchors and a deterministic review contract. Use only for approved research batches; never for production acceptance, publication or model capability comparison.
+description: Conduct independent anonymous literary evaluation for Reword Translation Lab experiments in Simplified Chinese, with a frozen Chinese-only read, a later bilingual paragraph check, seven literary dimensions, complete pairwise comparisons, evidence anchors and a deterministic review contract. Use only for approved research batches; never for production acceptance, publication or unauthorized model comparison.
 ---
 
-# Reword 匿名评价 Skill v0.2（WCS-01 候选）
+# Reword 匿名评价 Skill v0.2（WCS-01）
 
-状态：v0.2 候选（WCS-01 S01–S07 最小兼容，待正式启用评审）；v0.1 由 Git 历史保留。研究用途。Skill 是评价执行指令及确定性校验工具，不是自动调度器、模型或评分平台。
+状态：v0.2（WCS-01 S01–S07 最小兼容，负责人限定验收并批准随 PR #14 合并研究管理分支正式启用）；v0.1 由 Git 历史保留。研究用途。Skill 是评价执行指令及确定性校验工具，不是自动调度器、模型或评分平台。
 
 ## 权威与边界
 

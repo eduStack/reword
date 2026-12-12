@@ -1,16 +1,16 @@
 ---
 name: reword-experiment
-description: Prepare, anonymize, isolate, validate and finalize Reword Translation Lab experiment batches in a private workspace outside Git, using frozen experiment contracts, two-stage anonymous packages, real permission-isolation evidence, programmatic unblinding and aggregate results. Use only for approved research batches; never for production translation, model capability comparison or publication.
+description: Prepare, anonymize, isolate, validate and finalize Reword Translation Lab experiment batches in a private workspace outside Git, using frozen experiment contracts, two-stage anonymous packages, independent sessions and specified inputs (technical probes only for strict mode), programmatic unblinding and aggregate results. Use only for approved research batches; never for production translation, unauthorized model comparison or publication.
 ---
 
-# Reword 实验执行 Skill v0.2（WCS-01 候选）
+# Reword 实验执行 Skill v0.2（WCS-01）
 
-状态：v0.2 候选（WCS-01 S01–S07 最小兼容，待正式启用评审）；v0.1 由 Git 历史保留。研究用途；配套现行生产规范与 Translation Lab v0.4 候选。Skill 是执行指令及三个确定性辅助脚本，不是调度器、模型服务或实验平台。
+状态：v0.2（WCS-01 S01–S07 最小兼容，负责人限定验收并批准随 PR #14 合并研究管理分支正式启用）；v0.1 由 Git 历史保留。研究用途；配套现行生产规范与 Translation Lab v0.4。Skill 是执行指令及三个确定性辅助脚本，不是调度器、模型服务或实验平台。
 
 ## 权威与启动
 
 - 先读取 `docs/translation/experiment-guide.md`、`docs/translation/experiments/translation-lab/decisions.md`、本批次任务契约（如 TL-B01/B02/B03）与 [实验契约](references/experiment-contract.md)。批次契约优先；冲突或授权不明时 blocked。
-- 核验研究分支最新提交、负责人实施/运行授权、底本字节哈希、候选版本、模型/推理/预算配置与工作区。工作区必须在 Git 检出目录之外；不得覆盖他人未提交变更。
+- 核验研究分支最新提交、负责人实施/运行授权、底本字节哈希、候选版本、可见模型/推理配置及工作区。工作区必须在 Git 检出目录之外；不得覆盖他人未提交变更。
 - 工程实施授权不等于模型运行授权。`model_calls_authorized=false` 时脚本不做模型 API 请求、不发外部网络请求；真实模型执行只能在后续获授权运行中由执行端完成。
 
 ## 三个核心脚本
@@ -22,10 +22,10 @@ node skills/reword-experiment/scripts/prepare-experiment.mjs init WORKSPACE EXPE
 # 2. 中文冻结报告校验通过后开放双语阶段
 node skills/reword-experiment/scripts/prepare-experiment.mjs open-stage2 WORKSPACE EXPERIMENT_JSON RUN_DIR STAGE1_REVIEW_JSON
 
-# 3. 全部报告冻结、隔离证据通过后程序化解盲
+# 3. 全部报告冻结、流程级声明或严格模式证据校验后程序化解盲
 node skills/reword-experiment/scripts/finalize-experiment.mjs WORKSPACE EXPERIMENT_JSON RUN_DIR INPUTS_JSON NEW_OUTPUT_DIR
 
-# 非模型权限探针（合成 fixture 或真实运行目录）
+# 可选：仅 os_user 严格模式或明确专项授权的非模型权限探针
 node skills/reword-experiment/scripts/isolation-probe.mjs [--actual --stage DIR --secret DIR --source FILE --mapping FILE --reports DIR --git FILE]
 ```
 
@@ -55,7 +55,7 @@ RUN_DIR/
 3. **隔离门禁**：默认流程级独立会话——评价者只获指定阶段材料，任务说明明确白名单与禁读项，中文阶段不见原文，其他报告/译者推理/身份映射不可见；如实声明 session/procedural，不声称 OS/网络技术强制。旧 os_user/网络隔离/探针严格路径保留，按旧固定契约或专项需要使用。真正独立会话、禁止同会话换角冒充独立仍是硬条件；实际污染须隔离受影响结果。
 4. **解盲门禁**：全部任务/评价者报告齐全且哈希一致；解锁记录的 `phase1_frozen_sha256` 与最终报告一致；身份映射可由种子复算且一一对应；候选/包哈希一致。任一失败不得解盲。
 
-## 模型与资源（WCS-01 候选）
+## 模型与资源（WCS-01）
 
 - 指定模型在既有账户与已批准任务范围内正常使用；记录可见配置（模型标识、推理档、可得路由），不可观察的供应商细节记 unknown，不额外发探针。
 - 历史 D08 的“最多两个高级模型、每模型最多两个在途、全局最多四个”仅作为旧固定契约的执行约束保留，不推广为新任务普遍人工门禁；一般并发服从实际账户/执行器限制。
@@ -67,7 +67,7 @@ RUN_DIR/
 `finalize-experiment` 生成：
 
 - `result.json`：解盲后的组别、覆盖、确认错误、七维描述统计、完整比较、失败、自然可得的计量（不补采）、改动（如提供）、限制与 unknown；不含映射或私有路径；不使用单一加权总分。
-- `SUMMARY.md`：研究问题、核心对比表、证据、成本、失败、限制与待负责人决策；公开安全。
+- `SUMMARY.md`：研究问题、核心对比表、证据、失败、限制与待负责人决策（自然计量可选）；公开安全。
 - `verification.json`：契约、隔离声明/探针（session 模式无探针时明确 `not_run`/`not_claimed`）、报告覆盖与解盲校验摘要。
 - `private/unblinding-audit.json`、`private/provenance.json`：完整映射、报告引用、路径与运行来源；默认不上传。
 - `COMPLETE`：仅在全部写入成功后出现。

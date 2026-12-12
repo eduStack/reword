@@ -321,7 +321,7 @@ export function validateExperiment(root, experimentRef) {
   const isolation = assertObject(evaluation.isolation, 'invalid_evaluation_isolation');
   assertKeys(isolation, ['required', 'mode', 'source_hidden_in_chinese_pass', 'management_mapping_hidden', 'reviewers_isolated', 'network_isolated', 'git_history_hidden'], 'invalid_evaluation_isolation');
   need(isolation.required === true, 'isolation_required');
-  need(['os_user', 'session', 'process', 'none'].includes(isolation.mode), 'invalid_isolation_mode');
+  need(['os_user', 'session'].includes(isolation.mode), 'invalid_isolation_mode');
   const strictIsolation = isolation.mode === 'os_user';
   for (const key of ['source_hidden_in_chinese_pass', 'management_mapping_hidden', 'reviewers_isolated']) {
     need(isolation[key] === true, `isolation_not_required:${key}`);
@@ -331,7 +331,7 @@ export function validateExperiment(root, experimentRef) {
       need(isolation[key] === true, `isolation_not_required:${key}`);
     }
   } else {
-    // Session/process-level declarations are procedural, not technically enforced.
+    // Session-level declarations are procedural, not technically enforced.
     need(isolation.network_isolated === null, 'session_mode_must_not_claim_network_isolation');
     need(isolation.git_history_hidden === true || isolation.git_history_hidden === null, 'invalid_git_history_declaration');
   }
@@ -665,6 +665,7 @@ function validateComparisons(comparisons, context) {
 }
 
 function validateIsolation(isolation, stage, experimentMode) {
+  need(['os_user', 'session'].includes(experimentMode), 'invalid_isolation_mode');
   assertKeys(isolation, [
     'separate_process_or_session', 'source_hidden_in_chinese_pass', 'management_mapping_hidden',
     'other_reviewers_hidden', 'generation_logs_hidden', 'historical_scores_hidden',

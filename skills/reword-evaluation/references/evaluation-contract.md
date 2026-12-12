@@ -1,6 +1,6 @@
 # Reword · 匿名评价契约 v0.1
 
-状态：TL-B01 工程契约，研究用途。不是生产规范、评价结论或模型能力证明。配套现行 Guide V3.1、Translation Skill v0.5、Tuning Guide v0.4 与 Translation Lab v0.4（候选）。评价者只执行本契约，不修改候选稿、不重译、不发布。
+状态：TL-B01 工程契约，研究用途。不是生产规范、评价结论或模型能力证明。配套正式 Guide V3.2、Translation Skill v0.6、Tuning Guide v0.5（从已批准 main 固定提交读取）与 Translation Lab v0.4。评价者只执行本契约，不修改候选稿、不重译、不发布。
 
 ## 1. 文件与目录
 
