@@ -1,14 +1,14 @@
 # Reword · 当前项目状态（滚动恢复入口）
 
-更新：2026-12-12。适用研究分支 research/translation-lab-v0.1；[协作与检查点规范](reword-collaboration.md)。本文件为当前摘要，按实际状态变化更新，不追加全量历史；每次更新以 Git 提交留痕。本次总控检查点依据核验的管理 head 84ef50c1a172e222fbd255d0f5c493d21e08003c 和 main 08052d8178441f6c06a4c1c1c6e0676ce82504fc；本文件所在最新提交需实际读取。PR [#7](https://github.com/eduStack/reword/pull/7) 草稿未合并。仅状态/建议索引，不是运行、验收、公开或出版授权。
+更新：2026-12-12。适用研究分支 research/translation-lab-v0.1；[协作与检查点规范](reword-collaboration.md)。本文件为当前摘要，按实际状态变化更新，不追加全量历史；每次更新以 Git 提交留痕。本次总控检查点依据核验的管理 head fc075ccc60716311b682f0e8265f2d285c3fb8f3 和 main 84dc5e8fa7a9296c8321b12f56f0c0ab09945ba3；本文件所在最新提交需实际读取。PR [#7](https://github.com/eduStack/reword/pull/7) 草稿未合并。仅状态/建议索引，不是运行、验收、公开或出版授权。
 
 ## M · 项目总控
 
 - 定位：研究驱动的公有领域英译中文学翻译实践；研究与生产并行，不为实验停掉全部生产。
-- 正式基线：Translation Guide V3.0、Translation Skill v0.4、Tuning Guide v0.3（以 main/获准固定生产契约为准）；V3.1/V4.0 未批准发布。
+- 正式基线：Translation Guide V3.0、Translation Skill v0.4、Tuning Guide v0.3（以 main/获准固定生产契约为准）；V3.1 / Skill v0.5 / Tuning v0.4 最小候选已实施（[PR #8](https://github.com/eduStack/reword/pull/8)，固定 7495813809e2bd8108de08b8452bca97a3817e44），待既有回归测试、集中评审及正式启用批准；V4.0 未批准。
 - 管理：负责人指定当前会话接管 M 类项目总控（逻辑编号 M01，active）；后续可用“启动项目总控会话”恢复并接管同一职责，不依赖旧聊天。四类会话 M/R/E/P、持续检查点；执行使用 T3 Claude Code/Codex + 既有 Skill，不新建 Agent/平台。R01 已接管研究主线，E/P 活动会话状态待核验，不代为创建或启动。
 - 资产：R01–R05 已批准；RAM-01 已获负责人限定验收，专项工程建设结束，R01–R05 转入日常使用；执行侧报告五项 implemented，登记 13 项资产（9 registered、2 partial、2 observed）、737 个文件条目，完成 TL-B02/B03/B04 三项只读查询和独立入口验证，无新增模型调用。详见 [RAM-01-SUMMARY](translation/experiments/translation-lab/RAM-01-SUMMARY.md) @ 9fbcf0fac14f67bf4da08e4b01b410638a704c48。管理侧仅核验公开交付，未独立读取服务器；验收仅覆盖交付范围，不等于历史实验或生产验收；R06 仍排除，备份/灾备未验证。
-- 当前待决策：TL-B04 研究验收；PV-01 revised 候选验收（如仍需）；研究主线 P00/P04/P05 综合方案已准备，待具体批次授权；第四部作品已选定《哈丽特·弗里恩的生与死》，待作品生产准备与研究样本规划，实际运行另行批准。建议研究/生产并行，不因评价研究暂停获准的生产。不要因本入口自动运行任何任务。
+- 当前待决策：TL-B04 研究验收；PV-01 revised 候选验收（如仍需）；研究主线 P00/P04/P05 综合方案已准备，待具体批次授权；第四部作品与 V3.1 更新合并为 [PS-01 真实文学翻译生产研究](translation/experiments/translation-lab/PS-01.md)，负责人已批准登记及 U01–U06 最小候选实施。下一步完成 PR #8 回归及集中评审，P/R 并行准备作品与观察计划，实际翻译、U01 试行范围及嵌入式实验另行批准。建议研究/生产并行，不因评价研究暂停获准的生产。不要因本入口自动运行任何任务。
 - 依据：[研究规范](translation/experiments/translation-lab/research-protocol-v1.3.md)、[资产协议/RAM-01](translation/experiments/translation-lab/collaboration-asset-protocol-v1.0.md)、[研究决策](translation/experiments/translation-lab/decisions.md)。
 
 ## R · 研究主线
@@ -41,7 +41,7 @@
 
 - 正式生产入口：[Guide](translation-guide.md)、[Skill](../skills/reword-translation/SKILL.md)、[Tuning Guide](translation/tuning-guide.md)、[出版契约](translation/publication-contract.md)；实际读取 main 或获准固定提交。
 - RAM-01 执行侧报告已登记三部上线作品资产：Work 1400《远大前程》（3899 段，prod:1400）、67138《太阳照常升起》（3316 段，prod:67138）、64317《了不起的盖茨比》（prod:64317）。保留历史质量限制：1400 无独立会话审校，64317 记录15段漏切用旧译补齐；TL-B03/B04 实验稿未并入生产。此为执行侧资产报告，不等于本轮独立核验网站或专业质量。
-- 第四部作品（负责人已选定）：《哈丽特·弗里恩的生与死》（中文暂名，Life and Death of Harriett Frean，May Sinclair，1922；候选底本 [Project Gutenberg #9298](https://www.gutenberg.org/ebooks/9298)）。状态 selected / awaiting preparation；候选底本、目标地区版权、完整中译本查重、正式书名、作品 ID、章节及字数尚待 P 会话核验。使用正式 V3.0 基线作为准备依据；R 与 P 协作预先划分开发/对照/留出样本，重要机制试验须专项授权，不将整书变成实验。已接触的章节不得冒称独立留出；不宣称中文首译。具体生产契约及执行授权未批准。
+- 第四部作品（负责人已选定）：《哈丽特·弗里恩的生与死》（中文暂名，Life and Death of Harriett Frean，May Sinclair，1922；候选底本 [Project Gutenberg #9298](https://www.gutenberg.org/ebooks/9298)）。状态 PS-01 registered / awaiting preparation and version acceptance；候选底本、目标地区版权、完整中译本查重、正式书名、作品 ID、章节及字数尚待 P 会话核验。正式 V3.0 仍生效，拟在 V3.1 候选通过评审并正式启用后固定 PS-01 生产版本；R 与 P 协作预先划分开发/对照/留出样本，重要机制试验须专项授权，不将整书变成实验。已接触的章节不得冒称独立留出；不宣称中文首译。具体生产契约及执行授权未批准。PS-01 属纵向生产研究，非 TL 对照实验，完整生产数据自然积累；U01 仅为条件性试点，不预设所有章节启用。参见 [PS-01](translation/experiments/translation-lab/PS-01.md)。
 - 其他新增活动生产任务、各作品已接受章界/版本和下一批授权：unknown / 待对应 P 会话核验。PV-01 仍 revised；不能把实验候选视为正式译文。
 - 每部作品或生产阶段采用独立 P 会话与 T3 任务，复用现有作品记录；按 Research Protocol V1.3 的 RP01/RP02 登记自然产生的过程数据和最小问题反馈，嵌入式实验须另行批准；在取得真实状态后添加作品级状态链接及未完成事项，不复制整本 KB。
 
