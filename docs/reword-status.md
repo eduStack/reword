@@ -23,7 +23,7 @@
 - 当前探索性证据：E03 双视角审校、E07 主动全文编辑在 TL-B03 得到支持；E02 增强动态上下文未见净胜；常设 Voice 不支持。TL-B04 E05 文学功能分析呈正向信号（B 胜 A/C，B 仍有语义反转），E04 外部高难多候选未显示整章净收益。不是普适因果结论，TL-B04 仍待负责人研究验收。单模型/单评价者、尺度漂移、原证据未独立复核等限制保留。
 - 研究资产：已读取 [RAM-01 集中交付](translation/experiments/translation-lab/RAM-01-SUMMARY.md) @ `9fbcf0fac14f67bf4da08e4b01b410638a704c48`；执行侧报告 13 项登记、TL-B02/B03/B04 三次只读重算及独立入口验证成功，负责人已接受限定验收，专项工程收尾，R06 仍排除。后续经批准的 Analysis 可按 `exp:TL-B02-PV01-REPLAY`、`exp:TL-B03-GE-CH08`、`exp:TL-B04-GE-CH09` 定向查询原证据。RAM-Q01 重算支持 TL-B03 A 改 16 段（20 为文字笔误），公开 changes=null 为副本置空；RAM-Q02 保留 TL-B04 B 漏记 p000557 改动、p000569 Minor 语义反转及一次失败评价 token 缺口。上述是执行侧报告，不冒充独立服务器核验或研究验收；不重跑既有批次。
 - PS-01 研究准备：R01 已保存 [观察、样本与 U01 设计](translation/experiments/translation-lab/PS-01.md) §8；现行 PS-01 §16/#13 已接受 A/B 及暂定样本、授权全书正式翻译，U01 off，无额外受控 A/B；生产中自然积累质量证据，不强制计量或声称独立作品级留出。
-- MCW-01 专项研究（proposed / 准备）：负责人提出研究模型能力演进与翻译工作流重叠；[专项准备方案](translation/experiments/translation-lab/MCW-01.md) 已保存。RQ1/RQ4、Paper B，先文献与能力映射，再单模型最小对照；模型×工作流交互须专项明确授权。复用 P01-B/P03/P07/P08，不改既有路线、PS-01 或质量门禁，不启动模型。
+- MCW-01 专项研究（MCW-A 第一轮只读研究已交付 / B0 proposed）：负责人提出研究模型能力演进与翻译工作流重叠；[专项准备方案](translation/experiments/translation-lab/MCW-01.md) 已保存。RQ1/RQ4、Paper B；专项 §6 已交付文献/能力映射，建议 B0 与 P01-B 合并，待负责人/R01 评议；模型×工作流交互须专项明确授权。复用 P01-B/P03/P07/P08，不改既有路线、PS-01 或质量门禁，不启动模型。
 - 当前研究待办：TL-B04 集中研究评审；P00/P04/P05 [评价可信度综合研究方案 v1.0](translation/experiments/translation-lab/evaluation-reliability-plan-v1.0.md) 已准备，初步核验文献及访问条件；外部标签尚未取得，具体契约、合法样本及运行权限交 E 会话准备并按批次另行批准。不以 RAM-01 技术交付替代评价有效性验证；不自动启动实验、修改生产指南或提出正式论文结论。
 - 研究证据查找：[实验指南](translation/experiment-guide.md)、[决策](translation/experiments/translation-lab/decisions.md)、[历史研究参考](translation/research-references.md)。论文计划与研究协议为现行研究规划；具体运行以获准任务契约为准。
 
@@ -37,6 +37,7 @@
 | TL-B04 | finalized / 待负责人研究评审 | [交付](translation/experiments/translation-lab/TL-B04-delivery.md)，[摘要](translation/experiments/translation-lab/TL-B04-SUMMARY.md)，不自行重跑 |
 | RAM-01 | 限定验收完成 / 专项收尾 | [实际交付](translation/experiments/translation-lab/RAM-01-SUMMARY.md)，R01–R05 转入日常使用；不追加专项工程，不自动扩大权限或开展 R06 |
 | WCS-01 | 限定验收完成 / 正式启用 / 专项收尾 | [WCS-01 §10](translation/experiments/translation-lab/WCS-01.md)，PR #11/#14 已合并，#12 获准核验后关闭；不追加专项 |
+| MCW-01 | MCW-A 第一轮只读研究交付 / MCW-B0 proposed 未授权 | [专项 §6](translation/experiments/translation-lab/MCW-01.md#6-mcw-a--emcw-01-只读研究检查点2026-12-12)，建议复用 P01-B，共同初稿分支，待 R01/负责人评议；未运行模型、未改生产 |
 | P00/P04/P05 | prepared / 待具体批次授权 | [综合研究方案 v1.0](translation/experiments/translation-lab/evaluation-reliability-plan-v1.0.md)，外部许可与实际样本待核验，尚未启动 |
 
 新 E 会话按任务 ID 定向读取固定契约、适用规范和证据；新增任务按实际授权/交付更新本表，不把每个子步骤写成总状态。
