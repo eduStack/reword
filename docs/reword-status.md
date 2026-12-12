@@ -24,7 +24,7 @@
 - 研究资产：已读取 [RAM-01 集中交付](translation/experiments/translation-lab/RAM-01-SUMMARY.md) @ `9fbcf0fac14f67bf4da08e4b01b410638a704c48`；执行侧报告 13 项登记、TL-B02/B03/B04 三次只读重算及独立入口验证成功，负责人已接受限定验收，专项工程收尾，R06 仍排除。后续经批准的 Analysis 可按 `exp:TL-B02-PV01-REPLAY`、`exp:TL-B03-GE-CH08`、`exp:TL-B04-GE-CH09` 定向查询原证据。RAM-Q01 重算支持 TL-B03 A 改 16 段（20 为文字笔误），公开 changes=null 为副本置空；RAM-Q02 保留 TL-B04 B 漏记 p000557 改动、p000569 Minor 语义反转及一次失败评价 token 缺口。上述是执行侧报告，不冒充独立服务器核验或研究验收；不重跑既有批次。
 - PS-01 研究准备：R01 已保存 [观察、样本与 U01 设计](translation/experiments/translation-lab/PS-01.md) §8；现行 PS-01 §16/#13 已接受 A/B 及暂定样本、授权全书正式翻译，U01 off，无额外受控 A/B；生产中自然积累质量证据，不强制计量或声称独立作品级留出。
 - MCW-01 专项研究（MCW-A accepted / B0 纳入 P01-B 待具体授权 / C deferred）：负责人集中接受 A–D；[专项 §7](translation/experiments/translation-lab/MCW-01.md)、[论文计划 v0.5 §10](translation/experiments/translation-lab/paper-driven-experiments-v0.5.md) 生效。RQ1/RQ4、Paper B；复用共同初稿与严格可比资产，能力感知型路线融入 P01-B/P02/P03/P07/P08；MCW-C 暂缓，B1 仅条件扩展。未批准具体样本、模型或运行；不改 PS-01、正式 Guide/Skill、质量门禁或出版。
-- MCW-01-FB01：负责人要求收敛为网页端全书翻译可行性试验，附带轻量质量比较。[最小准备方案 §9](translation/experiments/translation-lab/MCW-01-FB01.md) 为现行范围；复用历史 V3.1、7批、初始规则/KB、正常双审校和编辑统稿；一次全书终稿中文盲读+前中后三个源文场景双语核查，不默认全量双语重评、初终稿多组比较或模型因果研究。实际任务包、模型、上传范围及运行/评价仍待授权，不替代 B0、不恢复 MCW-C、不影响 #13 既有验收/出版准备。
+- MCW-01-FB01：收到网页端全书集中交付（报告称83重点段累计通过，R3 最后1段通过，终稿冻结）；[§10 检查点](translation/experiments/translation-lab/MCW-01-FB01.md)，R2/R3 报告已核对，实际终稿与累计覆盖/归档及模型、环境待核验（R2 Codex、R3 ChatGPT Work，不冒称纯普通聊天）；建议停止翻译审校，待最小归档和 §9 匿名质量比较另行确认。非单变量因果，不恢复 MCW-C，不影响已出版 PS-01。
 - 当前研究待办：TL-B04 集中研究评审；P00/P04/P05 [评价可信度综合研究方案 v1.0](translation/experiments/translation-lab/evaluation-reliability-plan-v1.0.md) 已准备，初步核验文献及访问条件；外部标签尚未取得，具体契约、合法样本及运行权限交 E 会话准备并按批次另行批准。不以 RAM-01 技术交付替代评价有效性验证；不自动启动实验、修改生产指南或提出正式论文结论。
 - 研究证据查找：[实验指南](translation/experiment-guide.md)、[决策](translation/experiments/translation-lab/decisions.md)、[历史研究参考](translation/research-references.md)。论文计划与研究协议为现行研究规划；具体运行以获准任务契约为准。
 
@@ -39,7 +39,7 @@
 | RAM-01 | 限定验收完成 / 专项收尾 | [实际交付](translation/experiments/translation-lab/RAM-01-SUMMARY.md)，R01–R05 转入日常使用；不追加专项工程，不自动扩大权限或开展 R06 |
 | WCS-01 | 限定验收完成 / 正式启用 / 专项收尾 | [WCS-01 §10](translation/experiments/translation-lab/WCS-01.md)，PR #11/#14 已合并，#12 获准核验后关闭；不追加专项 |
 | MCW-01 | MCW-A 第一轮研究接受收尾 / B0 合入 P01-B 待具体授权 / C 暂缓 | [专项 §7](translation/experiments/translation-lab/MCW-01.md)，[路线 §10](translation/experiments/translation-lab/paper-driven-experiments-v0.5.md)；R01 承接后续具体契约；未运行模型、未改生产 |
-| MCW-01-FB01 | minimal feasibility pilot prepared / 待授权 | [§9 最小方案](translation/experiments/translation-lab/MCW-01-FB01.md)，未生成任务包、未运行文学模型或评价；不重跑 DeepSeek，不阻塞 #13 |
+| MCW-01-FB01 | delivered_reported / 待最小证据核验与匿名比较 | [§10 检查点](translation/experiments/translation-lab/MCW-01-FB01.md)，R3 通过；未核验最终稿实际字节/归档，未启动比较 |
 | P00/P04/P05 | prepared / 待具体批次授权 | [综合研究方案 v1.0](translation/experiments/translation-lab/evaluation-reliability-plan-v1.0.md)，外部许可与实际样本待核验，尚未启动 |
 
 新 E 会话按任务 ID 定向读取固定契约、适用规范和证据；新增任务按实际授权/交付更新本表，不把每个子步骤写成总状态。
