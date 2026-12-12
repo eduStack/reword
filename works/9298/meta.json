@@ -1,0 +1,46 @@
+{
+ "id": "9298",
+ "workKey": "harriett-frean",
+ "title": "Life and Death of Harriett Frean",
+ "titleZh": "哈丽雅特·弗里恩的生与死",
+ "author": "Sinclair, May",
+ "authorDeathYear": 1946,
+ "lang": "en",
+ "pubYear": 1922,
+ "subjects": [
+  "Repression (Psychology) -- Fiction",
+  "England -- Fiction",
+  "Psychological fiction",
+  "Single women -- Fiction",
+  "Women -- England -- Fiction"
+ ],
+ "source": {
+  "id": "gutenberg",
+  "ref": "9298",
+  "url": "https://www.gutenberg.org/ebooks/9298"
+ },
+ "originalDownloads": [
+  [
+   "EPUB",
+   "https://www.gutenberg.org/ebooks/9298.epub.noimages",
+   "无插图,适合大多数阅读器"
+  ],
+  [
+   "Kindle",
+   "https://www.gutenberg.org/ebooks/9298.kf8.images",
+   "MOBI / AZW3"
+  ],
+  [
+   "纯文本",
+   "https://www.gutenberg.org/cache/epub/9298/pg9298.txt",
+   "UTF-8"
+  ]
+ ],
+ "attribution": "英文原文取自 Project Gutenberg 第 9298 号电子书(据 1922 年初版),属公有领域。",
+ "copyright": {
+  "policy": "美国 ∩ 中国",
+  "checkedAt": "2026-12-12",
+  "evidence": "出版年 1922(初版);作者卒年 1946;美国 95 年保护期已届满,中国卒于 1946 年,卒后 50 年保护期至 1996-12-31"
+ },
+ "published": true
+}
