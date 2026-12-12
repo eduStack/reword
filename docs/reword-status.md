@@ -8,7 +8,7 @@
 - 正式基线：Translation Guide V3.1、Translation Skill v0.5、Tuning Guide v0.4，Publication Contract 适用 V3.1；负责人集中限定验收并批准启用，[PR #8](https://github.com/eduStack/reword/pull/8) 已合并 main @ ca6eec2f5293526f349826be10fae610ab9adad1。受验候选 7495813809e2bd8108de08b8452bca97a3817e44，T3 Node v22.22.0，67/67 通过；启用收尾 a62088814f7be666df1f94c4920417b75fef9c81 仅状态、出版适用版本及编号追溯，未重跑测试。正式生产须从 main 已批准固定提交读取，不能使用研究分支中的旧版生产文档。保留 U01 专项条件试点、未验证真实作品端到端质量、V4.0 未批准等限制。
 - 管理：负责人指定当前会话接管 M 类项目总控（逻辑编号 M01，active）；后续可用“启动项目总控会话”恢复并接管同一职责，不依赖旧聊天。四类会话 M/R/E/P、持续检查点；执行使用 T3 Claude Code/Codex + 既有 Skill，不新建 Agent/平台。R01 已接管研究主线，E/P 活动会话状态待核验，不代为创建或启动。
 - 资产：R01–R05 已批准；RAM-01 已获负责人限定验收，专项工程建设结束，R01–R05 转入日常使用；执行侧报告五项 implemented，登记 13 项资产（9 registered、2 partial、2 observed）、737 个文件条目，完成 TL-B02/B03/B04 三项只读查询和独立入口验证，无新增模型调用。详见 [RAM-01-SUMMARY](translation/experiments/translation-lab/RAM-01-SUMMARY.md) @ 9fbcf0fac14f67bf4da08e4b01b410638a704c48。管理侧仅核验公开交付，未独立读取服务器；验收仅覆盖交付范围，不等于历史实验或生产验收；R06 仍排除，备份/灾备未验证。
-- WCS-01 生产与研究协作规范收敛专项：负责人已授权专项准备；M01 完成最新管理分支/main、现行规范、活跃 Issue #10 及既有研究脚本冲突审查，[集中方案与修改清单](translation/experiments/translation-lab/WCS-01.md) S01–S04/S06–S07 实施获批，S05 待确认（同一负责人三次决策的含义已澄清）；进入候选实施与集中验证，#10 任务级修订见 PS-01 §13，不启动模型或生产。
+- WCS-01 生产与研究协作规范收敛专项：负责人已授权专项准备；M01 完成最新管理分支/main、现行规范、活跃 Issue #10 及既有研究脚本冲突审查，[集中方案与修改清单](translation/experiments/translation-lab/WCS-01.md) S01–S07 全部批准实施；同一负责人三个集中决策时点。候选实施与集中验证中，#10 已交付待验收（PS-01 §14），不重跑 B、不启动模型或生产。
 - 当前待决策：TL-B04 研究验收；PV-01 revised 候选验收（如仍需）；研究主线 P00/P04/P05 综合方案已准备，待具体批次授权；第四部作品与 V3.1 更新合并为 [PS-01 真实文学翻译生产研究](translation/experiments/translation-lab/PS-01.md)，负责人已批准登记及 U01–U06 最小更新正式启用。PR #8 已合并并核验；P/R 并行准备作品与观察计划，实际翻译、U01 试行范围及嵌入式实验另行批准。建议研究/生产并行，不因评价研究暂停获准的生产。不要因本入口自动运行任何任务。
 - 依据：[研究规范](translation/experiments/translation-lab/research-protocol-v1.3.md)、[资产协议/RAM-01](translation/experiments/translation-lab/collaboration-asset-protocol-v1.0.md)、[研究决策](translation/experiments/translation-lab/decisions.md)。
 
@@ -36,17 +36,17 @@
 | TL-B03 | finalized / 已集中研究评审 | [交付](translation/experiments/translation-lab/TL-B03-delivery.md)，RAM-01 执行侧重算 A 实际改16段（20为笔误）、公开 changes=null 为脱敏副本置空，私有数据完整；保留原报告及证据限制，不声称全部研究判断已正式接受 |
 | TL-B04 | finalized / 待负责人研究评审 | [交付](translation/experiments/translation-lab/TL-B04-delivery.md)，[摘要](translation/experiments/translation-lab/TL-B04-SUMMARY.md)，不自行重跑 |
 | RAM-01 | 限定验收完成 / 专项收尾 | [实际交付](translation/experiments/translation-lab/RAM-01-SUMMARY.md)，R01–R05 转入日常使用；不追加专项工程，不自动扩大权限或开展 R06 |
-| WCS-01 | implementation approved / S05 pending / formal activation pending | [规范收敛方案及决定](translation/experiments/translation-lab/WCS-01.md)，优先 #10 任务级修订；不启动文学任务 |
+| WCS-01 | implementation approved / S01–S07 / formal activation pending | [规范收敛方案及决定](translation/experiments/translation-lab/WCS-01.md)，优先处理 #10 已交付状态与后续规则；不启动文学任务 |
 | P00/P04/P05 | prepared / 待具体批次授权 | [综合研究方案 v1.0](translation/experiments/translation-lab/evaluation-reliability-plan-v1.0.md)，外部许可与实际样本待核验，尚未启动 |
 
 新 E 会话按任务 ID 定向读取固定契约、适用规范和证据；新增任务按实际授权/交付更新本表，不把每个子步骤写成总状态。
 
 ## P · 作品翻译
 
-- PS-01 P 类会话 P/PS-01 active；A01–A06 执行侧已交付并获负责人限定验收，[Issue #9](https://github.com/eduStack/reword/issues/9) 已关闭；详见 PS-01 §9–12。冻结底本796段/15章/21343正文词获接受，固定测试67/67，文学任务0，私有资产 src:pg-9298、prod:9298-ps01a-prep；保留查重/计量/版权日期修正及服务器未独立核验、R06 排除。负责人另行指定 DeepSeek Flash，条件批准 [PS-01-B / Issue #10](https://github.com/eduStack/reword/issues/10) 最小校准；单模型、最多5文学逻辑任务、I–II 最多3场景约900词，WCS-01 已批准撤销费用额度预检、默认技术隔离证明及重复准备（PS-01 §13），实际 #10 更新及运行状态待核验；不自动认领或重跑；正式生产、U01、嵌入实验、出版未授权。
+- PS-01 P 类会话 P/PS-01 active；A01–A06 执行侧已交付并获负责人限定验收，[Issue #9](https://github.com/eduStack/reword/issues/9) 已关闭；详见 PS-01 §9–12。冻结底本796段/15章/21343正文词获接受，固定测试67/67，文学任务0，私有资产 src:pg-9298、prod:9298-ps01a-prep；保留查重/计量/版权日期修正及服务器未独立核验、R06 排除。负责人另行指定 DeepSeek Flash，条件批准 [PS-01-B / Issue #10](https://github.com/eduStack/reword/issues/10) 最小校准；单模型、最多5文学逻辑任务、I–II 最多3场景约900词，执行侧已交付 B00–B05（#10 评论；4文学任务、29段/886词、授权综合审校降级而非双视角、两处修订、结构回归3/3），见 PS-01 §14；待集中校准验收，不重跑；正式生产、U01、嵌入实验、出版未授权。
 - 正式生产入口：[Guide](translation-guide.md)、[Skill](../skills/reword-translation/SKILL.md)、[Tuning Guide](translation/tuning-guide.md)、[出版契约](translation/publication-contract.md)；实际读取 main 或获准固定提交。
 - RAM-01 执行侧报告已登记三部上线作品资产：Work 1400《远大前程》（3899 段，prod:1400）、67138《太阳照常升起》（3316 段，prod:67138）、64317《了不起的盖茨比》（prod:64317）。保留历史质量限制：1400 无独立会话审校，64317 记录15段漏切用旧译补齐；TL-B03/B04 实验稿未并入生产。此为执行侧资产报告，不等于本轮独立核验网站或专业质量。
-- 第四部作品：《哈丽特·弗里恩的生与死》（中文暂名，Life and Death of Harriett Frean，May Sinclair，1922；PG #9298）。PS-01 A limited accepted / B contract simplification approved / production not authorized；底本及暂定样本已接受，I–II 校准、XII–XIII 方法特定留出候选（保留源文暴露），非作品级留出，不宣称首译。正式生产规范固定 main @ ca6eec2f5293526f349826be10fae610ab9adad1（Guide V3.1 / Skill v0.5 / Tuning v0.4），不随 main 自动升级。PS-01 为纵向生产研究，非 TL 对照实验；U01 默认 off。依据 [PS-01](translation/experiments/translation-lab/PS-01.md) §12–13；核对 #10 最新契约和实际运行状态后按原范围接续，集中接受后再授权实际翻译。
+- 第四部作品：《哈丽特·弗里恩的生与死》（中文暂名，Life and Death of Harriett Frean，May Sinclair，1922；PG #9298）。PS-01 A limited accepted / B delivered / review / production not authorized；底本及暂定样本已接受，I–II 校准、XII–XIII 方法特定留出候选（保留源文暴露），非作品级留出，不宣称首译。正式生产规范固定 main @ ca6eec2f5293526f349826be10fae610ab9adad1（Guide V3.1 / Skill v0.5 / Tuning v0.4），不随 main 自动升级。PS-01 为纵向生产研究，非 TL 对照实验；U01 默认 off。依据 [PS-01](translation/experiments/translation-lab/PS-01.md) §12–14；B 已交付，P 集中评审校准及规则，待负责人接受及正式翻译授权。
 - 其他新增活动生产任务、各作品已接受章界/版本和下一批授权：unknown / 待对应 P 会话核验。PV-01 仍 revised；不能把实验候选视为正式译文。
 - 每部作品或生产阶段采用独立 P 会话与 T3 任务，复用现有作品记录；按 Research Protocol V1.3 的 RP01/RP02 登记自然产生的过程数据和最小问题反馈，嵌入式实验须另行批准；在取得真实状态后添加作品级状态链接及未完成事项，不复制整本 KB。
 
