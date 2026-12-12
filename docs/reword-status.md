@@ -1,14 +1,14 @@
 # Reword · 当前项目状态（滚动恢复入口）
 
-更新：2026-12-12。适用研究分支 research/translation-lab-v0.1；[协作与检查点规范](reword-collaboration.md)。本文件为当前摘要，按实际状态变化更新，不追加全量历史；每次更新以 Git 提交留痕。本次总控检查点依据核验的管理 head fc075ccc60716311b682f0e8265f2d285c3fb8f3 和 main 84dc5e8fa7a9296c8321b12f56f0c0ab09945ba3；本文件所在最新提交需实际读取。PR [#7](https://github.com/eduStack/reword/pull/7) 草稿未合并。仅状态/建议索引，不是运行、验收、公开或出版授权。
+更新：2026-12-12。适用研究分支 research/translation-lab-v0.1；[协作与检查点规范](reword-collaboration.md)。本文件为当前摘要，按实际状态变化更新，不追加全量历史；每次更新以 Git 提交留痕。本次总控检查点依据核验的管理 head 06071a0ae6660f37149d8a0156a1298fa419730f 和 main 84dc5e8fa7a9296c8321b12f56f0c0ab09945ba3；本文件所在最新提交需实际读取。PR [#7](https://github.com/eduStack/reword/pull/7) 草稿未合并。仅状态/建议索引，不是运行、验收、公开或出版授权。
 
 ## M · 项目总控
 
 - 定位：研究驱动的公有领域英译中文学翻译实践；研究与生产并行，不为实验停掉全部生产。
-- 正式基线：Translation Guide V3.0、Translation Skill v0.4、Tuning Guide v0.3（以 main/获准固定生产契约为准）；V3.1 / Skill v0.5 / Tuning v0.4 最小候选已实施（[PR #8](https://github.com/eduStack/reword/pull/8)，固定 7495813809e2bd8108de08b8452bca97a3817e44），待既有回归测试、集中评审及正式启用批准；V4.0 未批准。
+- 正式基线：Translation Guide V3.0、Translation Skill v0.4、Tuning Guide v0.3（以 main/获准固定生产契约为准）；V3.1 / Skill v0.5 / Tuning v0.4 最小候选已实施（[PR #8](https://github.com/eduStack/reword/pull/8)，固定 7495813809e2bd8108de08b8452bca97a3817e44），T3 已完成独立工程与规范验证（Node v22.22.0，67/67 通过，无阻塞），M01 集中只读评审建议限定通过；待负责人正式启用批准；V4.0 未批准。
 - 管理：负责人指定当前会话接管 M 类项目总控（逻辑编号 M01，active）；后续可用“启动项目总控会话”恢复并接管同一职责，不依赖旧聊天。四类会话 M/R/E/P、持续检查点；执行使用 T3 Claude Code/Codex + 既有 Skill，不新建 Agent/平台。R01 已接管研究主线，E/P 活动会话状态待核验，不代为创建或启动。
 - 资产：R01–R05 已批准；RAM-01 已获负责人限定验收，专项工程建设结束，R01–R05 转入日常使用；执行侧报告五项 implemented，登记 13 项资产（9 registered、2 partial、2 observed）、737 个文件条目，完成 TL-B02/B03/B04 三项只读查询和独立入口验证，无新增模型调用。详见 [RAM-01-SUMMARY](translation/experiments/translation-lab/RAM-01-SUMMARY.md) @ 9fbcf0fac14f67bf4da08e4b01b410638a704c48。管理侧仅核验公开交付，未独立读取服务器；验收仅覆盖交付范围，不等于历史实验或生产验收；R06 仍排除，备份/灾备未验证。
-- 当前待决策：TL-B04 研究验收；PV-01 revised 候选验收（如仍需）；研究主线 P00/P04/P05 综合方案已准备，待具体批次授权；第四部作品与 V3.1 更新合并为 [PS-01 真实文学翻译生产研究](translation/experiments/translation-lab/PS-01.md)，负责人已批准登记及 U01–U06 最小候选实施。下一步完成 PR #8 回归及集中评审，P/R 并行准备作品与观察计划，实际翻译、U01 试行范围及嵌入式实验另行批准。建议研究/生产并行，不因评价研究暂停获准的生产。不要因本入口自动运行任何任务。
+- 当前待决策：TL-B04 研究验收；PV-01 revised 候选验收（如仍需）；研究主线 P00/P04/P05 综合方案已准备，待具体批次授权；第四部作品与 V3.1 更新合并为 [PS-01 真实文学翻译生产研究](translation/experiments/translation-lab/PS-01.md)，负责人已批准登记及 U01–U06 最小候选实施。PR #8 回归及管理侧集中评审已完成，待负责人批准正式启用及必要状态/出版适用版本标记同步；P/R 并行准备作品与观察计划，实际翻译、U01 试行范围及嵌入式实验另行批准。建议研究/生产并行，不因评价研究暂停获准的生产。不要因本入口自动运行任何任务。
 - 依据：[研究规范](translation/experiments/translation-lab/research-protocol-v1.3.md)、[资产协议/RAM-01](translation/experiments/translation-lab/collaboration-asset-protocol-v1.0.md)、[研究决策](translation/experiments/translation-lab/decisions.md)。
 
 ## R · 研究主线
