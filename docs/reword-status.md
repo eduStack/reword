@@ -45,6 +45,7 @@
 | MCW-01-FB01 | comparison_completed_limited / private_archive_registration_pending | [SUMMARY](translation/experiments/translation-lab/FB01-SUMMARY.md)，两阶段平局，限定完成；仅私有长期归档待核验 |
 | WEB-LONG-01 | W1 natural observation / PS-02 production active / final evidence pending | [研究方案](translation/experiments/translation-lab/WEB-LONG-01.md)，[PS-02](translation/experiments/translation-lab/PS-02.md) 已登记选题；随正常生产积累证据，W2 待独立授权，不重复翻译 |
 | REV-01 | active / PS-01 review completed_limited / R01 synthesis pending | [首次复盘与后续观察建议](translation/experiments/translation-lab/REV-01.md)；下一次 PS-02 集中交付后复盘，不改变生产/研究授权 |
+| OTW-01 | proposed / 待负责人集中评审 | [Open Translation Workflow v0.1](translation/experiments/translation-lab/OTW-01.md)，开放贡献与许可、质量及最小工程研究；未授权实施、模型实验或公开入口 |
 | P00/P04/P05 | prepared / 待具体批次授权 | [综合研究方案 v1.0](translation/experiments/translation-lab/evaluation-reliability-plan-v1.0.md)，外部许可与实际样本待核验，尚未启动 |
 
 新 E 会话按任务 ID 定向读取固定契约、适用规范和证据；新增任务按实际授权/交付更新本表，不把每个子步骤写成总状态。
