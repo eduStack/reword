@@ -1,0 +1,44 @@
+{
+  "id": "2604",
+  "workKey": "longest-journey",
+  "title": "The Longest Journey",
+  "titleZh": "最漫长的旅程",
+  "author": "Forster, E. M. (Edward Morgan)",
+  "authorDeathYear": 1970,
+  "lang": "en",
+  "pubYear": 1907,
+  "subjects": [
+    "Bildungsromans",
+    "England -- Fiction",
+    "Psychological fiction"
+  ],
+  "source": {
+    "id": "gutenberg",
+    "ref": "2604",
+    "url": "https://www.gutenberg.org/ebooks/2604"
+  },
+  "originalDownloads": [
+    [
+      "EPUB",
+      "https://www.gutenberg.org/ebooks/2604.epub.noimages",
+      "无插图,适合大多数阅读器"
+    ],
+    [
+      "Kindle",
+      "https://www.gutenberg.org/ebooks/2604.kf8.images",
+      "MOBI / AZW3"
+    ],
+    [
+      "纯文本",
+      "https://www.gutenberg.org/cache/epub/2604/pg2604.txt",
+      "UTF-8"
+    ]
+  ],
+  "attribution": "英文原文取自 Project Gutenberg 第 2604 号电子书（1907 年初版作品），按本站美国与中国双公有领域规则收录。",
+  "copyright": {
+    "policy": "美国 ∩ 中国",
+    "checkedAt": "2026-12-14",
+    "evidence": "1907 年初版；作者 1970 年卒；Project Gutenberg #2604 标记美国公有领域，中国原作财产权保护期至 2020-12-31；不推定其他地区或现代译本许可。"
+  },
+  "published": true
+}
