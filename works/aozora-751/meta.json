@@ -1,0 +1,38 @@
+{
+  "id": "aozora-751",
+  "workKey": "nihyakutoka",
+  "title": "二百十日",
+  "titleZh": "二百十日",
+  "author": "夏目漱石",
+  "authorDeathYear": 1916,
+  "lang": "ja",
+  "pubYear": 1906,
+  "subjects": [
+    "日本近代文学",
+    "小说"
+  ],
+  "source": {
+    "id": "aozora",
+    "ref": "751",
+    "url": "https://www.aozora.gr.jp/cards/000148/card751.html"
+  },
+  "originalDownloads": [
+    [
+      "原文网页",
+      "https://www.aozora.gr.jp/cards/000148/files/751_14958.html",
+      "青空文库 XHTML"
+    ],
+    [
+      "原文 ZIP",
+      "https://www.aozora.gr.jp/cards/000148/files/751_ruby_1539.zip",
+      "带注音的日文文本"
+    ]
+  ],
+  "attribution": "日文原著取自青空文库 No.751（1906年10月初刊）。底本《夏目漱石全集3》ちくま文庫；输入：柴田卓治，校正：伊藤时也。原文阅读版不含电子版注音标记。中文译文为 Reword 日汉直译。",
+  "copyright": {
+    "policy": "美国 ∩ 中国",
+    "checkedAt": "2026-12-14",
+    "evidence": "1906年初刊，作者1916年卒；符合本站美国与中国公有领域年代规则。青空文库公有领域原文可自由复制、再分发与改编；不推定现代译本及其他地区权利。"
+  },
+  "published": true
+}
