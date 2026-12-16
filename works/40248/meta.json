@@ -1,0 +1,39 @@
+{
+  "id": "40248",
+  "workKey": "voyage-autour-de-ma-chambre",
+  "title": "Voyage autour de ma chambre",
+  "titleZh": "环游我的房间",
+  "author": "Xavier de Maistre",
+  "authorDeathYear": 1852,
+  "lang": "fr",
+  "pubYear": 1795,
+  "subjects": [
+    "法国文学",
+    "哲理随笔",
+    "旅行文学"
+  ],
+  "source": {
+    "id": "gutenberg",
+    "ref": "40248",
+    "url": "https://www.gutenberg.org/ebooks/40248"
+  },
+  "originalDownloads": [
+    [
+      "原文网页",
+      "https://www.gutenberg.org/cache/epub/40248/pg40248-images.html",
+      "法语原文 HTML"
+    ],
+    [
+      "EPUB",
+      "https://www.gutenberg.org/ebooks/40248.epub3.images",
+      "原文 EPUB"
+    ]
+  ],
+  "attribution": "法语原著取自 Project Gutenberg #40248，1828 年巴黎 Dondey-Dupré 出版的作者修订版。作品首版年代有1794/1795两种著录。中文为 Reword 法汉直译。作者原注以带圈数字对应标示；第十二章六行点列单独分段以保留原作形式。",
+  "copyright": {
+    "policy": "美国 ∩ 中国",
+    "checkedAt": "2026-12-16",
+    "evidence": "原作1794/1795年，底本1828年，作者1852年卒；Project Gutenberg #40248 标记美国公有领域，符合本站美中双公有领域年代规则。未采用现代译本或未经权利核实的插画。"
+  },
+  "published": true
+}
