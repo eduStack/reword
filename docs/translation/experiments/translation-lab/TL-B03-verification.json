@@ -1,0 +1,41 @@
+{
+  "schema_version": "reword-verification/1.0",
+  "experiment_id": "TL-B03-GE-CH08",
+  "created_at": "2026-12-11T10:46:42.542Z",
+  "isolation": {
+    "verdict": "passed",
+    "scope": "operator_probe",
+    "synthetic": false,
+    "identity_separation": true,
+    "network_isolated": true,
+    "probes": 2,
+    "checks_passed": [
+      "git_history_denied",
+      "management_mapping_denied",
+      "network_no_external_interface",
+      "parent_env_denied",
+      "report_write",
+      "secret_list_denied",
+      "secret_source_denied",
+      "stage_read",
+      "stage_read_only"
+    ]
+  },
+  "reviews": {
+    "expected": 2,
+    "validated": 2,
+    "reviewer_count": 2
+  },
+  "unblinding": {
+    "mapping_verified": true,
+    "one_to_one": true,
+    "seed_recomputed": true,
+    "package_hashes_verified": true
+  },
+  "model_calls": {
+    "authorized": true,
+    "calls_made_by_scripts": 0,
+    "note": "These scripts make no model calls and no external network requests. Actual model execution is outside this batch."
+  },
+  "contract_scope": "Programmatic validation of declared contracts and evidence only; it does not prove cognitive depth, semantic correctness or professional acceptance."
+}

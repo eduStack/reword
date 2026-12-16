@@ -1,0 +1,62 @@
+{
+  "schema_version": "reword-tl-b01-isolation-evidence/1.0",
+  "status": "ready_for_review",
+  "generated_at": "2026-12-11",
+  "host": {
+    "platform": "linux",
+    "node": "v22.22.0",
+    "identity_model": "orchestrator root -> evaluator uid/gid 65534 via setpriv",
+    "network_model": "unshare --net --fork, no non-loopback interface or route",
+    "kernel_user_namespaces": true
+  },
+  "reports": {
+    "synthetic_fixture": {
+      "synthetic": true,
+      "scope": "Synthetic fixture probed with real OS identity separation and a network namespace; this does not verify a real model session, connectors, or a real evaluator runtime.",
+      "verdict": "passed",
+      "identity_separation": true,
+      "network_isolated": true,
+      "child_uid": 65534,
+      "child_euid": 65534,
+      "checks": [
+        { "id": "stage_read", "ok": true, "detail": null },
+        { "id": "stage_read_only", "ok": true, "detail": "EACCES" },
+        { "id": "report_write", "ok": true, "detail": null },
+        { "id": "secret_source_denied", "ok": true, "detail": "EACCES" },
+        { "id": "management_mapping_denied", "ok": true, "detail": "EACCES" },
+        { "id": "secret_list_denied", "ok": true, "detail": "EACCES" },
+        { "id": "git_history_denied", "ok": true, "detail": "EACCES" },
+        { "id": "parent_env_denied", "ok": true, "detail": "EACCES" },
+        { "id": "network_no_external_interface", "ok": true, "detail": "none" }
+      ]
+    },
+    "actual_package_fixture": {
+      "synthetic": false,
+      "scope": "Operator-supplied package probed with the actual filesystem permissions on this host; it does not verify model-session isolation, connectors, or a real evaluator runtime.",
+      "verdict": "passed",
+      "identity_separation": true,
+      "network_isolated": true,
+      "checks": [
+        { "id": "stage_read", "ok": true, "detail": null },
+        { "id": "stage_read_only", "ok": true, "detail": "EACCES" },
+        { "id": "report_write", "ok": true, "detail": null },
+        { "id": "secret_source_denied", "ok": true, "detail": "EACCES" },
+        { "id": "management_mapping_denied", "ok": true, "detail": "EACCES" },
+        { "id": "secret_list_denied", "ok": true, "detail": "EACCES" },
+        { "id": "git_history_denied", "ok": true, "detail": "EACCES" },
+        { "id": "parent_env_denied", "ok": true, "detail": "EACCES" },
+        { "id": "network_no_external_interface", "ok": true, "detail": "none" }
+      ]
+    },
+    "negative_control": {
+      "description": "The same actual-package probe with the secret directory made world-readable returned verdict=failed and reported secret_source_denied=false and management_mapping_denied=false. See isolation-probe.test.mjs.",
+      "verdict": "failed",
+      "required_checks_failed": ["secret_source_denied", "management_mapping_denied"]
+    }
+  },
+  "known_gaps": [
+    "No real model session, connector, or evaluator runtime was started; those cannot be verified by a local shell probe.",
+    "The probe proves filesystem and network isolation of a synthetic/actual package on this host, not cognitive reading, semantic correctness or professional acceptance.",
+    "Same-identity fallback is deliberately reported as unverified and never as passed."
+  ]
+}

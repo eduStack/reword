@@ -1,0 +1,293 @@
+{
+  "schema_version": "reword-review/1.0",
+  "review_id": "review-drafts-r1",
+  "experiment_id": "TL-B01-SYNTHETIC-EXAMPLE",
+  "task_id": "drafts",
+  "reviewer_id": "r1",
+  "created_at": "2026-12-11T08:00:00.000Z",
+  "anonymization": {
+    "stage1_package_sha256": "7026aa0ee5cb2af8c1447eeb2e9cd92b1003de8776edc455c40300db36d80663",
+    "stage2_package_sha256": "00f2dbe3c03649c1b27b5c0fea8a9d32b4af5bf92efcc6c512927a31febd62b9",
+    "anonymous_ids": [
+      "D5ZW",
+      "HFB5"
+    ],
+    "display_order": [
+      "D5ZW",
+      "HFB5"
+    ],
+    "candidate_hashes": {
+      "D5ZW": "4d15418ec01d00f48816b672dc8ef8ecd90ef9ef797649efa410a317b2285b3a",
+      "HFB5": "3a027b55ec1d958b7c001f62c3ab860bf40c81689d813708f958391973253c03"
+    }
+  },
+  "isolation": {
+    "separate_process_or_session": true,
+    "source_hidden_in_chinese_pass": true,
+    "management_mapping_hidden": true,
+    "other_reviewers_hidden": true,
+    "generation_logs_hidden": true,
+    "historical_scores_hidden": true,
+    "network_access": false,
+    "probe_verdict": "passed",
+    "limitations": []
+  },
+  "phase1": {
+    "frozen": true,
+    "frozen_at": "2026-12-11T08:00:00.000Z",
+    "read_complete": true,
+    "read_order": [
+      "D5ZW",
+      "HFB5"
+    ],
+    "candidates": {
+      "D5ZW": {
+        "read": true,
+        "paragraph_ids": [
+          "p000000",
+          "p000001",
+          "p000002",
+          "p000003"
+        ],
+        "naturalness": {
+          "rating": 4,
+          "evidence": "synthetic naturalness D5ZW",
+          "confidence": "high"
+        },
+        "literary_quality": {
+          "rating": 4,
+          "evidence": "synthetic literary D5ZW",
+          "confidence": "high"
+        },
+        "author_voice": {
+          "rating": 4,
+          "evidence": "synthetic author D5ZW",
+          "confidence": "high"
+        },
+        "character_voice": {
+          "rating": 4,
+          "evidence": "synthetic character D5ZW",
+          "confidence": "high"
+        },
+        "narrative_rhythm": {
+          "rating": 4,
+          "evidence": "synthetic rhythm D5ZW",
+          "confidence": "high"
+        },
+        "chapter_coherence": {
+          "rating": 4,
+          "evidence": "synthetic coherence D5ZW",
+          "confidence": "high"
+        },
+        "notes": "synthetic notes D5ZW"
+      },
+      "HFB5": {
+        "read": true,
+        "paragraph_ids": [
+          "p000000",
+          "p000001",
+          "p000002",
+          "p000003"
+        ],
+        "naturalness": {
+          "rating": 4,
+          "evidence": "synthetic naturalness HFB5",
+          "confidence": "high"
+        },
+        "literary_quality": {
+          "rating": 4,
+          "evidence": "synthetic literary HFB5",
+          "confidence": "high"
+        },
+        "author_voice": {
+          "rating": 4,
+          "evidence": "synthetic author HFB5",
+          "confidence": "high"
+        },
+        "character_voice": {
+          "rating": 4,
+          "evidence": "synthetic character HFB5",
+          "confidence": "high"
+        },
+        "narrative_rhythm": {
+          "rating": 4,
+          "evidence": "synthetic rhythm HFB5",
+          "confidence": "high"
+        },
+        "chapter_coherence": {
+          "rating": 4,
+          "evidence": "synthetic coherence HFB5",
+          "confidence": "high"
+        },
+        "notes": "synthetic notes HFB5"
+      }
+    },
+    "experience_notes": [
+      "synthetic Chinese read"
+    ],
+    "findings": [
+      {
+        "id": "zh-1",
+        "candidate": "D5ZW",
+        "paragraph_ids": [
+          "p000000"
+        ],
+        "classification": "possible_issue",
+        "category": "naturalness",
+        "severity": null,
+        "confidence": "medium",
+        "source_evidence": null,
+        "target_anchor": "S男孩站",
+        "reason": "synthetic Chinese-phase possible issue",
+        "root_cause_key": "zh-drafts-r1"
+      }
+    ],
+    "limitations": [],
+    "frozen_sha256": "a4d7ed0af7b0c5b2f0d5e5d89ba2f0aff86277670c178642182142fc428081e9"
+  },
+  "phase2": {
+    "started_at": "2026-12-11T08:00:00.000Z",
+    "source_sha256": "4d5fb921c099f53d114bdfd26eb065db3da53aaa2c7201b77b555c69a6052494",
+    "stage1_frozen_sha256": "a4d7ed0af7b0c5b2f0d5e5d89ba2f0aff86277670c178642182142fc428081e9",
+    "coverage": {
+      "method": "synthetic full pass",
+      "candidates": {
+        "D5ZW": {
+          "reviewed_ids": [
+            "p000000",
+            "p000001",
+            "p000002",
+            "p000003"
+          ],
+          "unreviewed_ids": []
+        },
+        "HFB5": {
+          "reviewed_ids": [
+            "p000000",
+            "p000001",
+            "p000002",
+            "p000003"
+          ],
+          "unreviewed_ids": []
+        }
+      }
+    },
+    "findings": [
+      {
+        "id": "bi-1",
+        "candidate": "HFB5",
+        "paragraph_ids": [
+          "p000000"
+        ],
+        "classification": "error",
+        "category": "fidelity",
+        "severity": "Major",
+        "confidence": "high",
+        "source_evidence": {
+          "paragraph_id": "p000000",
+          "quote": "waited for the carriage"
+        },
+        "target_anchor": "T男孩站",
+        "reason": "synthetic bilingual mismatch",
+        "root_cause_key": "bi-drafts-r1"
+      }
+    ],
+    "dimensions": {
+      "D5ZW": {
+        "fidelity": {
+          "rating": 3,
+          "evidence": "synthetic fidelity evidence",
+          "confidence": "medium"
+        },
+        "completeness": {
+          "rating": 4,
+          "evidence": "synthetic completeness evidence",
+          "confidence": "medium"
+        },
+        "literary_quality": {
+          "rating": 5,
+          "evidence": "synthetic literary_quality evidence",
+          "confidence": "medium"
+        },
+        "author_voice": {
+          "rating": 3,
+          "evidence": "synthetic author_voice evidence",
+          "confidence": "medium"
+        },
+        "character_voice": {
+          "rating": 4,
+          "evidence": "synthetic character_voice evidence",
+          "confidence": "medium"
+        },
+        "narrative_rhythm": {
+          "rating": 5,
+          "evidence": "synthetic narrative_rhythm evidence",
+          "confidence": "medium"
+        },
+        "chapter_coherence": {
+          "rating": 3,
+          "evidence": "synthetic chapter_coherence evidence",
+          "confidence": "medium"
+        }
+      },
+      "HFB5": {
+        "fidelity": {
+          "rating": 4,
+          "evidence": "synthetic fidelity evidence",
+          "confidence": "medium"
+        },
+        "completeness": {
+          "rating": 5,
+          "evidence": "synthetic completeness evidence",
+          "confidence": "medium"
+        },
+        "literary_quality": {
+          "rating": 3,
+          "evidence": "synthetic literary_quality evidence",
+          "confidence": "medium"
+        },
+        "author_voice": {
+          "rating": 4,
+          "evidence": "synthetic author_voice evidence",
+          "confidence": "medium"
+        },
+        "character_voice": {
+          "rating": 5,
+          "evidence": "synthetic character_voice evidence",
+          "confidence": "medium"
+        },
+        "narrative_rhythm": {
+          "rating": 3,
+          "evidence": "synthetic narrative_rhythm evidence",
+          "confidence": "medium"
+        },
+        "chapter_coherence": {
+          "rating": 4,
+          "evidence": "synthetic chapter_coherence evidence",
+          "confidence": "medium"
+        }
+      }
+    },
+    "comparisons": [
+      {
+        "left": "D5ZW",
+        "right": "HFB5",
+        "preference": "tie",
+        "dimensions": {
+          "fidelity": "tie",
+          "completeness": "tie",
+          "literary_quality": "tie",
+          "author_voice": "tie",
+          "character_voice": "tie",
+          "narrative_rhythm": "tie",
+          "chapter_coherence": "tie"
+        },
+        "rationale": "synthetic comparison D5ZW/HFB5",
+        "evidence": []
+      }
+    ],
+    "limitations": []
+  },
+  "limitations": [],
+  "extensions": {}
+}
